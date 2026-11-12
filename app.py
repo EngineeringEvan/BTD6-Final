@@ -1,0 +1,356 @@
+"""
+Flask Web Application & REST API for Bloons TD 6 Database System.
+Provides:
+  - Full CRUD Web GUI Front-End (Extra Credit Requirement 7a)
+  - Natural Language LLM to SQL Query Assistant (Extra Credit Requirement 7b)
+  - REST API Endpoints (Requirement 6e)
+  - Interactive ERD & View / Stored Procedure Explorer
+"""
+
+import os
+from flask import Flask, render_template, request, jsonify, send_file
+from sqlalchemy.exc import IntegrityError, OperationalError
+from database import SessionFactory, init_views_and_procedures
+from models import Tower, Hero, Bloon, GameMap, Category
+from crud import (
+    get_all_towers, create_tower, update_tower, delete_tower, get_tower_by_id,
+    get_all_heroes, create_hero, update_hero, delete_hero, get_hero_by_id,
+    get_all_bloons, create_bloon, update_bloon, delete_bloon, get_bloon_by_id,
+    get_all_maps, create_map, update_map, delete_map, get_map_by_id,
+    query_multi_join_round_danger, query_tower_upgrades_summary_view,
+    query_moab_class_view, call_sp_calculate_tower_cost, call_sp_get_round_danger_report
+)
+from import_data import get_total_row_count
+from nl_sql import execute_nl_query
+
+app = Flask(__name__)
+app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "btd6_secret_key_super_monkey_2026")
+
+
+# =====================================================================
+# HTML Web Pages
+# =====================================================================
+
+@app.route("/")
+def index():
+    return render_template("index.html")
+
+
+@app.route("/erd")
+def erd_page():
+    return render_template("erd.html")
+
+
+@app.route("/download-drawio")
+def download_drawio():
+    path = os.path.abspath("btd6_erd.drawio")
+    return send_file(path, as_attachment=True, download_name="btd6_erd.drawio")
+
+
+# =====================================================================
+# REST API: Stats
+# =====================================================================
+
+@app.route("/api/stats", methods=["GET"])
+def get_stats():
+    session = SessionFactory()
+    try:
+        total = get_total_row_count(session)
+        return jsonify({"total_rows": total})
+    finally:
+        session.close()
+
+
+# =====================================================================
+# REST API: Towers (CRUD)
+# =====================================================================
+
+@app.route("/api/towers", methods=["GET"])
+def api_get_towers():
+    session = SessionFactory()
+    try:
+        towers = get_all_towers(session)
+        out = []
+        for t in towers:
+            out.append({
+                "tower_id": t.tower_id,
+                "name": t.name,
+                "category_id": t.category_id,
+                "category_name": t.category.category_name if t.category else "Unknown",
+                "base_cost": t.base_cost,
+                "attack_type": t.attack_type,
+                "range_val": float(t.range_val),
+                "footprint": t.footprint,
+                "description": t.description
+            })
+        return jsonify(out)
+    finally:
+        session.close()
+
+
+@app.route("/api/towers", methods=["POST"])
+def api_create_tower():
+    data = request.get_json() or {}
+    session = SessionFactory()
+    try:
+        t = create_tower(
+            db=session,
+            name=data.get("name", "").strip(),
+            category_id=int(data.get("category_id", 1)),
+            base_cost=int(data.get("base_cost", 0)),
+            attack_type=data.get("attack_type", "Darts").strip(),
+            range_val=float(data.get("range_val", 32.0)),
+            footprint=data.get("footprint", "Small"),
+            description=data.get("description")
+        )
+        return jsonify({"success": True, "tower_id": t.tower_id}), 201
+    except (IntegrityError, OperationalError) as e:
+        session.rollback()
+        return jsonify({"success": False, "error": str(e.orig)}), 400
+    except Exception as e:
+        session.rollback()
+        return jsonify({"success": False, "error": str(e)}), 500
+    finally:
+        session.close()
+
+
+@app.route("/api/towers/<int:tower_id>", methods=["PUT"])
+def api_update_tower(tower_id):
+    data = request.get_json() or {}
+    session = SessionFactory()
+    try:
+        updated = update_tower(
+            db=session,
+            tower_id=tower_id,
+            base_cost=int(data["base_cost"]) if "base_cost" in data else None,
+            range_val=float(data["range_val"]) if "range_val" in data else None,
+            description=data.get("description")
+        )
+        if not updated:
+            return jsonify({"success": False, "error": "Tower not found"}), 404
+        return jsonify({"success": True, "tower_id": updated.tower_id})
+    except (IntegrityError, OperationalError) as e:
+        session.rollback()
+        return jsonify({"success": False, "error": str(e.orig)}), 400
+    except Exception as e:
+        session.rollback()
+        return jsonify({"success": False, "error": str(e)}), 500
+    finally:
+        session.close()
+
+
+@app.route("/api/towers/<int:tower_id>", methods=["DELETE"])
+def api_delete_tower(tower_id):
+    session = SessionFactory()
+    try:
+        ok = delete_tower(session, tower_id)
+        return jsonify({"success": ok})
+    finally:
+        session.close()
+
+
+# =====================================================================
+# REST API: Heroes (CRUD)
+# =====================================================================
+
+@app.route("/api/heroes", methods=["GET"])
+def api_get_heroes():
+    session = SessionFactory()
+    try:
+        heroes = get_all_heroes(session)
+        out = [{
+            "hero_id": h.hero_id,
+            "name": h.name,
+            "base_cost": h.base_cost,
+            "leveling_speed": h.leveling_speed,
+            "default_attack_type": h.default_attack_type,
+            "description": h.description
+        } for h in heroes]
+        return jsonify(out)
+    finally:
+        session.close()
+
+
+@app.route("/api/heroes/<int:hero_id>", methods=["DELETE"])
+def api_delete_hero(hero_id):
+    session = SessionFactory()
+    try:
+        ok = delete_hero(session, hero_id)
+        return jsonify({"success": ok})
+    finally:
+        session.close()
+
+
+# =====================================================================
+# REST API: Bloons (CRUD)
+# =====================================================================
+
+@app.route("/api/bloons", methods=["GET"])
+def api_get_bloons():
+    session = SessionFactory()
+    try:
+        bloons = get_all_bloons(session)
+        out = [{
+            "bloon_id": b.bloon_id,
+            "name": b.name,
+            "speed": float(b.speed),
+            "rbe": b.rbe,
+            "is_camo_default": b.is_camo_default,
+            "is_moab_class": b.is_moab_class,
+            "is_boss": b.is_boss
+        } for b in bloons]
+        return jsonify(out)
+    finally:
+        session.close()
+
+
+@app.route("/api/bloons/<int:bloon_id>", methods=["DELETE"])
+def api_delete_bloon(bloon_id):
+    session = SessionFactory()
+    try:
+        ok = delete_bloon(session, bloon_id)
+        return jsonify({"success": ok})
+    finally:
+        session.close()
+
+
+# =====================================================================
+# REST API: Maps (CRUD)
+# =====================================================================
+
+@app.route("/api/maps", methods=["GET"])
+def api_get_maps():
+    session = SessionFactory()
+    try:
+        maps = get_all_maps(session)
+        out = [{
+            "map_id": m.map_id,
+            "name": m.name,
+            "difficulty": m.difficulty,
+            "track_length_meters": float(m.track_length_meters),
+            "number_of_entrances": m.number_of_entrances,
+            "number_of_exits": m.number_of_exits
+        } for m in maps]
+        return jsonify(out)
+    finally:
+        session.close()
+
+
+@app.route("/api/maps/<int:map_id>", methods=["DELETE"])
+def api_delete_map(map_id):
+    session = SessionFactory()
+    try:
+        ok = delete_map(session, map_id)
+        return jsonify({"success": ok})
+    finally:
+        session.close()
+
+
+# =====================================================================
+# REST API: Multi-Join Query (Req 6b)
+# =====================================================================
+
+@app.route("/api/queries/multi-join", methods=["GET"])
+def api_multi_join():
+    min_rbe = int(request.args.get("min_rbe", 3000))
+    session = SessionFactory()
+    try:
+        data = query_multi_join_round_danger(session, min_rbe=min_rbe)
+        # convert Decimal to float for JSON
+        for r in data:
+            if "max_bloon_speed" in r and r["max_bloon_speed"] is not None:
+                r["max_bloon_speed"] = float(r["max_bloon_speed"])
+            if "total_bloons_spawned" in r and r["total_bloons_spawned"] is not None:
+                r["total_bloons_spawned"] = int(r["total_bloons_spawned"])
+            if "total_camo_bloons" in r and r["total_camo_bloons"] is not None:
+                r["total_camo_bloons"] = int(r["total_camo_bloons"])
+            if "total_fortified_bloons" in r and r["total_fortified_bloons"] is not None:
+                r["total_fortified_bloons"] = int(r["total_fortified_bloons"])
+        return jsonify(data)
+    finally:
+        session.close()
+
+
+# =====================================================================
+# REST API: Views (Req 6c)
+# =====================================================================
+
+@app.route("/api/views/tower-upgrades", methods=["GET"])
+def api_view_towers():
+    session = SessionFactory()
+    try:
+        data = query_tower_upgrades_summary_view(session)
+        for r in data:
+            if "range_val" in r and r["range_val"] is not None:
+                r["range_val"] = float(r["range_val"])
+            if "avg_upgrade_cost" in r and r["avg_upgrade_cost"] is not None:
+                r["avg_upgrade_cost"] = float(r["avg_upgrade_cost"])
+        return jsonify(data)
+    finally:
+        session.close()
+
+
+@app.route("/api/views/moab-class", methods=["GET"])
+def api_view_moab():
+    session = SessionFactory()
+    try:
+        data = query_moab_class_view(session)
+        for r in data:
+            if "speed" in r and r["speed"] is not None:
+                r["speed"] = float(r["speed"])
+        return jsonify(data)
+    finally:
+        session.close()
+
+
+# =====================================================================
+# REST API: Stored Procedures (Req 6d)
+# =====================================================================
+
+@app.route("/api/procedures/tower-cost", methods=["POST"])
+def api_sp_tower_cost():
+    data = request.get_json() or {}
+    tower_name = data.get("tower_name", "Super Monkey")
+    session = SessionFactory()
+    try:
+        res = call_sp_calculate_tower_cost(session, tower_name)
+        return jsonify(res)
+    finally:
+        session.close()
+
+
+@app.route("/api/procedures/round-danger", methods=["POST"])
+def api_sp_round_danger():
+    data = request.get_json() or {}
+    round_number = int(data.get("round_number", 63))
+    session = SessionFactory()
+    try:
+        res = call_sp_get_round_danger_report(session, round_number)
+        return jsonify(res)
+    finally:
+        session.close()
+
+
+# =====================================================================
+# REST API: Natural Language LLM Query (Req 7b Extra Credit)
+# =====================================================================
+
+@app.route("/api/ai/query", methods=["POST"])
+def api_ai_query():
+    data = request.get_json() or {}
+    prompt = data.get("prompt", "")
+    if not prompt:
+        return jsonify({"success": False, "error": "Prompt cannot be empty"}), 400
+    res = execute_nl_query(prompt)
+    return jsonify(res)
+
+
+if __name__ == "__main__":
+    init_views_and_procedures()
+    port = int(os.getenv("PORT", 5000))
+    print(f"\n==================================================================")
+    print(f" Starting Bloons TD 6 Control Center on http://127.0.0.1:{port}")
+    print(f" Web GUI: http://127.0.0.1:{port}/")
+    print(f" Interactive ERD: http://127.0.0.1:{port}/erd")
+    print(f"==================================================================\n")
+    app.run(host="0.0.0.0", port=port, debug=False)

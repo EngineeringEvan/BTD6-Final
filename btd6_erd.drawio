@@ -1,0 +1,344 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="BTD6-Database-Modeler" version="21.0.0">
+  <diagram id="btd6_3nf_erd" name="BTD6 ERD (3NF Normalized)">
+    <mxGraphModel dx="1900" dy="1300" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="tbl_categories" value="&lt;b&gt;CATEGORIES&lt;/b&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalFlip=0;fillColor=#1e293b;fontColor=#ffffff;strokeColor=#334155;rounded=1;shadow=1;arcSize=8;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="60" y="60" width="280" height="108" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_categories_col_0" value="category_id : INT [PK, AUTO_INC]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#38bdf8;fontSize=11;fontStyle=1;fontFamily=Consolas;" vertex="1" parent="tbl_categories">
+          <mxGeometry y="30" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_categories_col_1" value="category_name : VARCHAR(50) [UNIQUE, NOT NULL]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_categories">
+          <mxGeometry y="54" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_categories_col_2" value="description : VARCHAR(255)" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_categories">
+          <mxGeometry y="78" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_damage_types" value="&lt;b&gt;DAMAGE_TYPES&lt;/b&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalFlip=0;fillColor=#1e293b;fontColor=#ffffff;strokeColor=#334155;rounded=1;shadow=1;arcSize=8;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="60" y="260" width="280" height="108" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_damage_types_col_0" value="damage_type_id : INT [PK, AUTO_INC]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#38bdf8;fontSize=11;fontStyle=1;fontFamily=Consolas;" vertex="1" parent="tbl_damage_types">
+          <mxGeometry y="30" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_damage_types_col_1" value="type_name : VARCHAR(50) [UNIQUE, NOT NULL]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_damage_types">
+          <mxGeometry y="54" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_damage_types_col_2" value="description : VARCHAR(255)" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_damage_types">
+          <mxGeometry y="78" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_towers" value="&lt;b&gt;TOWERS&lt;/b&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalFlip=0;fillColor=#1e293b;fontColor=#ffffff;strokeColor=#334155;rounded=1;shadow=1;arcSize=8;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="380" y="60" width="280" height="228" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_towers_col_0" value="tower_id : INT [PK, AUTO_INC]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#38bdf8;fontSize=11;fontStyle=1;fontFamily=Consolas;" vertex="1" parent="tbl_towers">
+          <mxGeometry y="30" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_towers_col_1" value="name : VARCHAR(100) [UNIQUE, NOT NULL]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_towers">
+          <mxGeometry y="54" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_towers_col_2" value="category_id : INT [FK -&gt; categories, NOT NULL]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#f43f5e;fontSize=11;fontStyle=1;fontFamily=Consolas;" vertex="1" parent="tbl_towers">
+          <mxGeometry y="78" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_towers_col_3" value="base_cost : INT [CHECK &gt;= 0]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_towers">
+          <mxGeometry y="102" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_towers_col_4" value="attack_type : VARCHAR(50) [NOT NULL]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_towers">
+          <mxGeometry y="126" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_towers_col_5" value="range_val : DECIMAL(6,2) [CHECK &gt;= 0]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_towers">
+          <mxGeometry y="150" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_towers_col_6" value="footprint : VARCHAR(50) [NOT NULL]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_towers">
+          <mxGeometry y="174" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_towers_col_7" value="description : TEXT" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_towers">
+          <mxGeometry y="198" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_upgrade_paths" value="&lt;b&gt;UPGRADE_PATHS&lt;/b&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalFlip=0;fillColor=#1e293b;fontColor=#ffffff;strokeColor=#334155;rounded=1;shadow=1;arcSize=8;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="720" y="60" width="280" height="108" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_upgrade_paths_col_0" value="path_id : INT [PK, AUTO_INC]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#38bdf8;fontSize=11;fontStyle=1;fontFamily=Consolas;" vertex="1" parent="tbl_upgrade_paths">
+          <mxGeometry y="30" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_upgrade_paths_col_1" value="path_number : INT [CHECK 1..3, UNIQUE]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_upgrade_paths">
+          <mxGeometry y="54" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_upgrade_paths_col_2" value="path_name : VARCHAR(50) [NOT NULL]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_upgrade_paths">
+          <mxGeometry y="78" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_tower_upgrades" value="&lt;b&gt;TOWER_UPGRADES&lt;/b&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalFlip=0;fillColor=#1e293b;fontColor=#ffffff;strokeColor=#334155;rounded=1;shadow=1;arcSize=8;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="720" y="240" width="280" height="204" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_tower_upgrades_col_0" value="upgrade_id : INT [PK, AUTO_INC]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#38bdf8;fontSize=11;fontStyle=1;fontFamily=Consolas;" vertex="1" parent="tbl_tower_upgrades">
+          <mxGeometry y="30" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_tower_upgrades_col_1" value="tower_id : INT [FK -&gt; towers, NOT NULL]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#f43f5e;fontSize=11;fontStyle=1;fontFamily=Consolas;" vertex="1" parent="tbl_tower_upgrades">
+          <mxGeometry y="54" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_tower_upgrades_col_2" value="path_id : INT [FK -&gt; upgrade_paths, NOT NULL]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#f43f5e;fontSize=11;fontStyle=1;fontFamily=Consolas;" vertex="1" parent="tbl_tower_upgrades">
+          <mxGeometry y="78" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_tower_upgrades_col_3" value="tier : INT [CHECK 1..5, NOT NULL]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_tower_upgrades">
+          <mxGeometry y="102" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_tower_upgrades_col_4" value="upgrade_name : VARCHAR(100) [NOT NULL]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_tower_upgrades">
+          <mxGeometry y="126" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_tower_upgrades_col_5" value="cost_medium : INT [CHECK &gt;= 0, INDEX]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_tower_upgrades">
+          <mxGeometry y="150" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_tower_upgrades_col_6" value="description : TEXT" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_tower_upgrades">
+          <mxGeometry y="174" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_tower_damage_types" value="&lt;b&gt;TOWER_DAMAGE_TYPES&lt;/b&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalFlip=0;fillColor=#1e293b;fontColor=#ffffff;strokeColor=#334155;rounded=1;shadow=1;arcSize=8;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="380" y="360" width="280" height="108" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_tower_damage_types_col_0" value="tower_id : INT [PK, FK -&gt; towers]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#38bdf8;fontSize=11;fontStyle=1;fontFamily=Consolas;" vertex="1" parent="tbl_tower_damage_types">
+          <mxGeometry y="30" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_tower_damage_types_col_1" value="damage_type_id : INT [PK, FK -&gt; damage_types]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#38bdf8;fontSize=11;fontStyle=1;fontFamily=Consolas;" vertex="1" parent="tbl_tower_damage_types">
+          <mxGeometry y="54" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_tower_damage_types_col_2" value="is_innate : BOOLEAN [DEFAULT TRUE]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_tower_damage_types">
+          <mxGeometry y="78" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_heroes" value="&lt;b&gt;HEROES&lt;/b&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalFlip=0;fillColor=#1e293b;fontColor=#ffffff;strokeColor=#334155;rounded=1;shadow=1;arcSize=8;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="60" y="520" width="280" height="180" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_heroes_col_0" value="hero_id : INT [PK, AUTO_INC]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#38bdf8;fontSize=11;fontStyle=1;fontFamily=Consolas;" vertex="1" parent="tbl_heroes">
+          <mxGeometry y="30" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_heroes_col_1" value="name : VARCHAR(100) [UNIQUE, NOT NULL]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_heroes">
+          <mxGeometry y="54" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_heroes_col_2" value="base_cost : INT [CHECK &gt;= 0]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_heroes">
+          <mxGeometry y="78" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_heroes_col_3" value="leveling_speed : VARCHAR(50) [NOT NULL]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_heroes">
+          <mxGeometry y="102" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_heroes_col_4" value="default_attack_type : VARCHAR(50) [NOT NULL]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_heroes">
+          <mxGeometry y="126" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_heroes_col_5" value="description : TEXT" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_heroes">
+          <mxGeometry y="150" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_hero_levels" value="&lt;b&gt;HERO_LEVELS&lt;/b&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalFlip=0;fillColor=#1e293b;fontColor=#ffffff;strokeColor=#334155;rounded=1;shadow=1;arcSize=8;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="380" y="520" width="280" height="156" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_hero_levels_col_0" value="hero_level_id : INT [PK, AUTO_INC]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#38bdf8;fontSize=11;fontStyle=1;fontFamily=Consolas;" vertex="1" parent="tbl_hero_levels">
+          <mxGeometry y="30" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_hero_levels_col_1" value="hero_id : INT [FK -&gt; heroes, NOT NULL]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#f43f5e;fontSize=11;fontStyle=1;fontFamily=Consolas;" vertex="1" parent="tbl_hero_levels">
+          <mxGeometry y="54" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_hero_levels_col_2" value="level : INT [CHECK 1..20, NOT NULL]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_hero_levels">
+          <mxGeometry y="78" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_hero_levels_col_3" value="xp_required : INT [CHECK &gt;= 0]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_hero_levels">
+          <mxGeometry y="102" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_hero_levels_col_4" value="benefits : TEXT [NOT NULL]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_hero_levels">
+          <mxGeometry y="126" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_hero_skins" value="&lt;b&gt;HERO_SKINS&lt;/b&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalFlip=0;fillColor=#1e293b;fontColor=#ffffff;strokeColor=#334155;rounded=1;shadow=1;arcSize=8;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="60" y="780" width="280" height="156" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_hero_skins_col_0" value="skin_id : INT [PK, AUTO_INC]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#38bdf8;fontSize=11;fontStyle=1;fontFamily=Consolas;" vertex="1" parent="tbl_hero_skins">
+          <mxGeometry y="30" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_hero_skins_col_1" value="hero_id : INT [FK -&gt; heroes, NOT NULL]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#f43f5e;fontSize=11;fontStyle=1;fontFamily=Consolas;" vertex="1" parent="tbl_hero_skins">
+          <mxGeometry y="54" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_hero_skins_col_2" value="skin_name : VARCHAR(100) [NOT NULL]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_hero_skins">
+          <mxGeometry y="78" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_hero_skins_col_3" value="monkey_money_cost : INT [CHECK &gt;= 0]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_hero_skins">
+          <mxGeometry y="102" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_hero_skins_col_4" value="release_version : VARCHAR(50)" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_hero_skins">
+          <mxGeometry y="126" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_bloons" value="&lt;b&gt;BLOONS&lt;/b&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalFlip=0;fillColor=#1e293b;fontColor=#ffffff;strokeColor=#334155;rounded=1;shadow=1;arcSize=8;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="60" width="280" height="204" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_bloons_col_0" value="bloon_id : INT [PK, AUTO_INC]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#38bdf8;fontSize=11;fontStyle=1;fontFamily=Consolas;" vertex="1" parent="tbl_bloons">
+          <mxGeometry y="30" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_bloons_col_1" value="name : VARCHAR(100) [UNIQUE, NOT NULL]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_bloons">
+          <mxGeometry y="54" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_bloons_col_2" value="speed : DECIMAL(6,2) [CHECK &gt; 0]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_bloons">
+          <mxGeometry y="78" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_bloons_col_3" value="rbe : INT [CHECK &gt; 0]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_bloons">
+          <mxGeometry y="102" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_bloons_col_4" value="is_camo_default : BOOLEAN [DEFAULT FALSE]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_bloons">
+          <mxGeometry y="126" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_bloons_col_5" value="is_moab_class : BOOLEAN [INDEX, NOT NULL]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_bloons">
+          <mxGeometry y="150" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_bloons_col_6" value="is_boss : BOOLEAN [NOT NULL]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_bloons">
+          <mxGeometry y="174" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_bloon_immunities" value="&lt;b&gt;BLOON_IMMUNITIES&lt;/b&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalFlip=0;fillColor=#1e293b;fontColor=#ffffff;strokeColor=#334155;rounded=1;shadow=1;arcSize=8;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="320" width="280" height="108" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_bloon_immunities_col_0" value="bloon_id : INT [PK, FK -&gt; bloons]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#38bdf8;fontSize=11;fontStyle=1;fontFamily=Consolas;" vertex="1" parent="tbl_bloon_immunities">
+          <mxGeometry y="30" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_bloon_immunities_col_1" value="damage_type_id : INT [PK, FK -&gt; damage_types]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#38bdf8;fontSize=11;fontStyle=1;fontFamily=Consolas;" vertex="1" parent="tbl_bloon_immunities">
+          <mxGeometry y="54" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_bloon_immunities_col_2" value="immunity_notes : VARCHAR(255)" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_bloon_immunities">
+          <mxGeometry y="78" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_maps" value="&lt;b&gt;MAPS&lt;/b&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalFlip=0;fillColor=#1e293b;fontColor=#ffffff;strokeColor=#334155;rounded=1;shadow=1;arcSize=8;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="720" y="520" width="280" height="180" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_maps_col_0" value="map_id : INT [PK, AUTO_INC]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#38bdf8;fontSize=11;fontStyle=1;fontFamily=Consolas;" vertex="1" parent="tbl_maps">
+          <mxGeometry y="30" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_maps_col_1" value="name : VARCHAR(100) [UNIQUE, NOT NULL]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_maps">
+          <mxGeometry y="54" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_maps_col_2" value="difficulty : VARCHAR(50) [CHECK IN (...), INDEX]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_maps">
+          <mxGeometry y="78" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_maps_col_3" value="track_length_meters : DECIMAL(6,2) [CHECK &gt; 0]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_maps">
+          <mxGeometry y="102" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_maps_col_4" value="number_of_entrances : INT [CHECK &gt;= 1]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_maps">
+          <mxGeometry y="126" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_maps_col_5" value="number_of_exits : INT [CHECK &gt;= 1]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_maps">
+          <mxGeometry y="150" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_game_modes" value="&lt;b&gt;GAME_MODES&lt;/b&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalFlip=0;fillColor=#1e293b;fontColor=#ffffff;strokeColor=#334155;rounded=1;shadow=1;arcSize=8;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="720" y="780" width="280" height="180" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_game_modes_col_0" value="mode_id : INT [PK, AUTO_INC]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#38bdf8;fontSize=11;fontStyle=1;fontFamily=Consolas;" vertex="1" parent="tbl_game_modes">
+          <mxGeometry y="30" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_game_modes_col_1" value="mode_name : VARCHAR(100) [UNIQUE, NOT NULL]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_game_modes">
+          <mxGeometry y="54" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_game_modes_col_2" value="difficulty_category : VARCHAR(50) [NOT NULL]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_game_modes">
+          <mxGeometry y="78" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_game_modes_col_3" value="starting_cash : INT [CHECK &gt;= 0]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_game_modes">
+          <mxGeometry y="102" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_game_modes_col_4" value="starting_lives : INT [CHECK &gt;= 1]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_game_modes">
+          <mxGeometry y="126" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_game_modes_col_5" value="end_round : INT [CHECK &gt;= 1]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_game_modes">
+          <mxGeometry y="150" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_game_rounds" value="&lt;b&gt;GAME_ROUNDS&lt;/b&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalFlip=0;fillColor=#1e293b;fontColor=#ffffff;strokeColor=#334155;rounded=1;shadow=1;arcSize=8;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="60" width="280" height="132" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_game_rounds_col_0" value="round_id : INT [PK, AUTO_INC]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#38bdf8;fontSize=11;fontStyle=1;fontFamily=Consolas;" vertex="1" parent="tbl_game_rounds">
+          <mxGeometry y="30" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_game_rounds_col_1" value="round_number : INT [CHECK 1..200, UNIQUE]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_game_rounds">
+          <mxGeometry y="54" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_game_rounds_col_2" value="total_rbe : INT [CHECK &gt;= 0]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_game_rounds">
+          <mxGeometry y="78" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_game_rounds_col_3" value="is_freeplay : BOOLEAN [NOT NULL]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_game_rounds">
+          <mxGeometry y="102" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_round_bloon_spawns" value="&lt;b&gt;ROUND_BLOON_SPAWNS&lt;/b&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalFlip=0;fillColor=#1e293b;fontColor=#ffffff;strokeColor=#334155;rounded=1;shadow=1;arcSize=8;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="260" width="280" height="228" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_round_bloon_spawns_col_0" value="spawn_id : INT [PK, AUTO_INC]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#38bdf8;fontSize=11;fontStyle=1;fontFamily=Consolas;" vertex="1" parent="tbl_round_bloon_spawns">
+          <mxGeometry y="30" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_round_bloon_spawns_col_1" value="round_id : INT [FK -&gt; game_rounds, INDEX]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#f43f5e;fontSize=11;fontStyle=1;fontFamily=Consolas;" vertex="1" parent="tbl_round_bloon_spawns">
+          <mxGeometry y="54" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_round_bloon_spawns_col_2" value="bloon_id : INT [FK -&gt; bloons, INDEX]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#f43f5e;fontSize=11;fontStyle=1;fontFamily=Consolas;" vertex="1" parent="tbl_round_bloon_spawns">
+          <mxGeometry y="78" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_round_bloon_spawns_col_3" value="count : INT [CHECK &gt; 0]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_round_bloon_spawns">
+          <mxGeometry y="102" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_round_bloon_spawns_col_4" value="spacing_seconds : DECIMAL(6,2) [CHECK &gt;= 0]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_round_bloon_spawns">
+          <mxGeometry y="126" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_round_bloon_spawns_col_5" value="is_camo : BOOLEAN [DEFAULT FALSE]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_round_bloon_spawns">
+          <mxGeometry y="150" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_round_bloon_spawns_col_6" value="is_regrow : BOOLEAN [DEFAULT FALSE]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_round_bloon_spawns">
+          <mxGeometry y="174" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_round_bloon_spawns_col_7" value="is_fortified : BOOLEAN [DEFAULT FALSE]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_round_bloon_spawns">
+          <mxGeometry y="198" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_monkey_knowledge" value="&lt;b&gt;MONKEY_KNOWLEDGE&lt;/b&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalFlip=0;fillColor=#1e293b;fontColor=#ffffff;strokeColor=#334155;rounded=1;shadow=1;arcSize=8;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="380" y="780" width="280" height="180" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_monkey_knowledge_col_0" value="knowledge_id : INT [PK, AUTO_INC]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#38bdf8;fontSize=11;fontStyle=1;fontFamily=Consolas;" vertex="1" parent="tbl_monkey_knowledge">
+          <mxGeometry y="30" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_monkey_knowledge_col_1" value="category_id : INT [FK -&gt; categories, NOT NULL]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#f43f5e;fontSize=11;fontStyle=1;fontFamily=Consolas;" vertex="1" parent="tbl_monkey_knowledge">
+          <mxGeometry y="54" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_monkey_knowledge_col_2" value="name : VARCHAR(100) [UNIQUE, NOT NULL]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_monkey_knowledge">
+          <mxGeometry y="78" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_monkey_knowledge_col_3" value="tier : INT [CHECK 1..5]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_monkey_knowledge">
+          <mxGeometry y="102" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_monkey_knowledge_col_4" value="monkey_money_cost : INT [CHECK &gt;= 0]" style="text;strokeColor=none;fillColor=#0f172a;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_monkey_knowledge">
+          <mxGeometry y="126" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="tbl_monkey_knowledge_col_5" value="effect_description : TEXT [NOT NULL]" style="text;strokeColor=none;fillColor=#1e293b;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#e2e8f0;fontSize=11;fontStyle=0;fontFamily=Consolas;" vertex="1" parent="tbl_monkey_knowledge">
+          <mxGeometry y="150" width="280" height="24" as_="geometry" />
+        </mxCell>
+        <mxCell id="edge_500" value="1 : N (has)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#06b6d4;strokeWidth=2;fontSize=10;fontColor=#38bdf8;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" source="tbl_categories" target="tbl_towers" parent="1">
+          <mxGeometry relative="1" as_="geometry" />
+        </mxCell>
+        <mxCell id="edge_501" value="1 : N (categorizes)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#06b6d4;strokeWidth=2;fontSize=10;fontColor=#38bdf8;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" source="tbl_categories" target="tbl_monkey_knowledge" parent="1">
+          <mxGeometry relative="1" as_="geometry" />
+        </mxCell>
+        <mxCell id="edge_502" value="1 : N (possesses)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#06b6d4;strokeWidth=2;fontSize=10;fontColor=#38bdf8;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" source="tbl_towers" target="tbl_tower_upgrades" parent="1">
+          <mxGeometry relative="1" as_="geometry" />
+        </mxCell>
+        <mxCell id="edge_503" value="1 : N (defines)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#06b6d4;strokeWidth=2;fontSize=10;fontColor=#38bdf8;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" source="tbl_upgrade_paths" target="tbl_tower_upgrades" parent="1">
+          <mxGeometry relative="1" as_="geometry" />
+        </mxCell>
+        <mxCell id="edge_504" value="1 : N (inflicts)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#06b6d4;strokeWidth=2;fontSize=10;fontColor=#38bdf8;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" source="tbl_towers" target="tbl_tower_damage_types" parent="1">
+          <mxGeometry relative="1" as_="geometry" />
+        </mxCell>
+        <mxCell id="edge_505" value="1 : N (applied_to)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#06b6d4;strokeWidth=2;fontSize=10;fontColor=#38bdf8;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" source="tbl_damage_types" target="tbl_tower_damage_types" parent="1">
+          <mxGeometry relative="1" as_="geometry" />
+        </mxCell>
+        <mxCell id="edge_506" value="1 : N (progresses)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#06b6d4;strokeWidth=2;fontSize=10;fontColor=#38bdf8;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" source="tbl_heroes" target="tbl_hero_levels" parent="1">
+          <mxGeometry relative="1" as_="geometry" />
+        </mxCell>
+        <mxCell id="edge_507" value="1 : N (customizes)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#06b6d4;strokeWidth=2;fontSize=10;fontColor=#38bdf8;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" source="tbl_heroes" target="tbl_hero_skins" parent="1">
+          <mxGeometry relative="1" as_="geometry" />
+        </mxCell>
+        <mxCell id="edge_508" value="1 : N (immune_to)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#06b6d4;strokeWidth=2;fontSize=10;fontColor=#38bdf8;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" source="tbl_bloons" target="tbl_bloon_immunities" parent="1">
+          <mxGeometry relative="1" as_="geometry" />
+        </mxCell>
+        <mxCell id="edge_509" value="1 : N (resisted_by)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#06b6d4;strokeWidth=2;fontSize=10;fontColor=#38bdf8;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" source="tbl_damage_types" target="tbl_bloon_immunities" parent="1">
+          <mxGeometry relative="1" as_="geometry" />
+        </mxCell>
+        <mxCell id="edge_510" value="1 : N (spawns)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#06b6d4;strokeWidth=2;fontSize=10;fontColor=#38bdf8;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" source="tbl_game_rounds" target="tbl_round_bloon_spawns" parent="1">
+          <mxGeometry relative="1" as_="geometry" />
+        </mxCell>
+        <mxCell id="edge_511" value="1 : N (appears_in)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#06b6d4;strokeWidth=2;fontSize=10;fontColor=#38bdf8;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" edge="1" source="tbl_bloons" target="tbl_round_bloon_spawns" parent="1">
+          <mxGeometry relative="1" as_="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>BTD6 Database Presentation - CMSC 4323</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Reveal.js CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/black.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/highlight/monokai.min.css">
+  <style>
+    .reveal h1, .reveal h2, .reveal h3 { text-transform: none; color: #f59e0b; font-weight: 800; }
+    .badge { background: #3b82f6; color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.6em; vertical-align: middle; }
+    .highlight-box { background: rgba(30, 41, 59, 0.8); border: 1px solid #334155; padding: 15px; border-radius: 8px; margin: 10px 0; text-align: left; font-size: 0.75em; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 0.7em; text-align: left; }
+    code { color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- SLIDE 1: Title -->
+      <section>
+        <h2>Bloons TD 6 Database System</h2>
+        <h4 style="color:#94a3b8; font-weight:400;">A 3NF Relational Model & Full-Stack Implementation</h4>
+        <p style="font-size: 0.8em; margin-top: 30px;">
+          <strong>Course:</strong> CMSC 4323 - Database Systems<br>
+          <strong>Team:</strong> EngineeringEvan (<a href="https://github.com/EngineeringEvan/BTD6-Final" target="_blank" style="color:#38bdf8;">github.com/EngineeringEvan/BTD6-Final</a>)<br>
+          <strong>Presentation Time:</strong> 4 - 7 Minutes
+        </p>
+      </section>
+
+      <!-- SLIDE 2: Project Overview & Scope -->
+      <section>
+        <h3>Project Scope & Topic</h3>
+        <div class="highlight-box">
+          <p><strong>Fandom Wiki:</strong> <a href="https://bloons.fandom.com/wiki/Bloons_TD_6" style="color:#f59e0b;">Bloons TD 6 (Ninja Kiwi)</a></p>
+          <p>BTD6 is a deeply strategic tower defense game with towers, 3-path upgrades, damage type affinities, hero abilities, skins, bloon archetypes with immunities, map layouts, and round-by-round spawn waves.</p>
+        </div>
+        <div class="grid-2">
+          <div>
+            <h4 style="color:#38bdf8;">Core Deliverables</h4>
+            <ul>
+              <li>16 Normalized Tables (3NF)</li>
+              <li>SQLAlchemy ORM + MySQL 8.0+</li>
+              <li>Constraints (CHECK, UNIQUE) & Indexes</li>
+              <li>Multi-Join Query, Views & Stored Procedures</li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="color:#10b981;">Extra Credits Achieved (+27%)</h4>
+            <ul>
+              <li><strong>7a (+6%):</strong> Full CRUD Web GUI Front-End</li>
+              <li><strong>7b (+6%):</strong> Natural Language LLM Query Assistant</li>
+              <li><strong>7c (+6%):</strong> Docker & Cloud Deployment Ready</li>
+              <li><strong>7d (+6%):</strong> 2,397 Legitimate Game Rows</li>
+              <li><strong>8a (+3%):</strong> Public GitHub Repository</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: 3NF Relational Architecture -->
+      <section>
+        <h3>Relational Model & 3NF Normalization</h3>
+        <p style="font-size:0.65em; color:#cbd5e1;">Designed in Draw.io (<code>btd6_erd.drawio</code>) & Visual Paradigm with 16 Tables</p>
+        <div class="grid-2" style="font-size:0.65em;">
+          <div class="highlight-box">
+            <h5 style="color:#f59e0b; margin-top:0;">Normalization Stages</h5>
+            <p><strong>1NF:</strong> Multi-valued attributes (upgrades, hero levels, skins, immunities) extracted into separate atomic child tables.</p>
+            <p><strong>2NF:</strong> Composite primary keys (<code>tower_damage_types</code>, <code>bloon_immunities</code>) eliminate partial dependencies.</p>
+            <p><strong>3NF:</strong> Transitive dependencies eliminated (e.g. <code>categories</code>, <code>upgrade_paths</code>, <code>damage_types</code> segregated into lookup tables).</p>
+          </div>
+          <div class="highlight-box">
+            <h5 style="color:#38bdf8; margin-top:0;">16 Entity Tables</h5>
+            <ol style="columns: 2; -webkit-columns: 2;">
+              <li>categories</li>
+              <li>damage_types</li>
+              <li>towers</li>
+              <li>upgrade_paths</li>
+              <li>tower_upgrades</li>
+              <li>tower_damage_types</li>
+              <li>heroes</li>
+              <li>hero_levels</li>
+              <li>hero_skins</li>
+              <li>bloons</li>
+              <li>bloon_immunities</li>
+              <li>maps</li>
+              <li>game_modes</li>
+              <li>game_rounds</li>
+              <li>round_bloon_spawns</li>
+              <li>monkey_knowledge</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Constraints & Indexing -->
+      <section>
+        <h3>Integrity Constraints & Indexing</h3>
+        <div class="grid-2">
+          <div class="highlight-box">
+            <h4 style="color:#f59e0b;">CHECK & UNIQUE Constraints</h4>
+            <ul>
+              <li><code>CHECK(base_cost >= 0)</code> on towers & heroes</li>
+              <li><code>CHECK(tier BETWEEN 1 AND 5)</code> on upgrades</li>
+              <li><code>CHECK(difficulty IN ('Beginner','Intermediate','Advanced','Expert'))</code></li>
+              <li><code>CHECK(speed > 0 AND rbe > 0)</code></li>
+              <li><code>UNIQUE(tower_id, path_id, tier)</code></li>
+              <li><code>UNIQUE(hero_id, level)</code> & <code>UNIQUE(hero_id, skin_name)</code></li>
+            </ul>
+          </div>
+          <div class="highlight-box">
+            <h4 style="color:#38bdf8;">Indexing Optimization</h4>
+            <ul>
+              <li><code>idx_towers_category</code>: Fast category filtering</li>
+              <li><code>idx_upgrades_cost</code>: Accelerated range scans on costs</li>
+              <li><code>idx_bloons_moab</code>: Fast filter for blimp wave analysis</li>
+              <li><code>idx_maps_diff</code>: Instant map difficulty grouping</li>
+              <li><code>idx_spawns_round</code> & <code>idx_spawns_bloon</code>: Optimizes wave spawns</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Multi-Join Query -->
+      <section>
+        <h3>Complex Query with Multiple Joins</h3>
+        <p style="font-size:0.65em;">Requirement 6b: 5 Tables Joined with Aggregation</p>
+        <pre><code class="language-sql" style="font-size:0.55em; max-height:300px;">SELECT 
+    r.round_number,
+    r.total_rbe,
+    COUNT(DISTINCT s.spawn_id) AS total_spawn_groups,
+    SUM(s.count) AS total_bloons_spawned,
+    MAX(b.speed) AS max_bloon_speed,
+    SUM(CASE WHEN s.is_camo = 1 THEN s.count ELSE 0 END) AS total_camo_bloons,
+    COALESCE(GROUP_CONCAT(DISTINCT dt.type_name SEPARATOR ', '), 'None') AS resisted_damage_types
+FROM game_rounds r
+JOIN round_bloon_spawns s ON r.round_id = s.round_id
+JOIN bloons b ON s.bloon_id = b.bloon_id
+LEFT JOIN bloon_immunities bi ON b.bloon_id = bi.bloon_id
+LEFT JOIN damage_types dt ON bi.damage_type_id = dt.damage_type_id
+WHERE r.total_rbe >= 3000
+GROUP BY r.round_number, r.total_rbe, r.is_freeplay
+ORDER BY r.round_number ASC;</code></pre>
+      </section>
+
+      <!-- SLIDE 6: Views & Stored Procedures -->
+      <section>
+        <h3>SQL Views & Stored Procedures</h3>
+        <div class="grid-2">
+          <div class="highlight-box">
+            <h4 style="color:#a855f7;">Views (Requirement 6c)</h4>
+            <p><strong>1. vw_tower_upgrades_summary:</strong> Joins towers, categories, and upgrades with <code>AVG()</code> and <code>MAX()</code> cost calculations.</p>
+            <p><strong>2. vw_moab_class_bloons:</strong> Aggregates blimps, RBE threat scores, and total active damage immunities.</p>
+          </div>
+          <div class="highlight-box">
+            <h4 style="color:#10b981;">Stored Procedures (Req 6d)</h4>
+            <p><strong>1. sp_calculate_tower_cost:</strong> Computes base cost, sum of all 15 upgrade tiers, and grand total investment via OUT parameters.</p>
+            <p><strong>2. sp_get_round_danger_report:</strong> Accepts round number (e.g. 63) and returns wave composition and immunities.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Live Demo Checklist (4-7 Min) -->
+      <section>
+        <h3>Live Demonstration Checklist</h3>
+        <div class="highlight-box">
+          <table style="width:100%; font-size:0.75em; border-collapse: collapse;">
+            <tr style="border-bottom: 1px solid #334155;">
+              <th style="padding: 6px;">Feature</th>
+              <th style="padding: 6px;">Demo Action</th>
+              <th style="padding: 6px;">Expected Output</th>
+            </tr>
+            <tr style="border-bottom: 1px solid #334155;">
+              <td style="color:#f59e0b;">Constraint</td>
+              <td>Attempt negative base cost (-500)</td>
+              <td>MySQL Error 3819 (CHECK violated)</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #334155;">
+              <td style="color:#38bdf8;">UPDATE Query</td>
+              <td>Edit Dart Monkey range from 32 to 38</td>
+              <td>Database persists updated range</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #334155;">
+              <td style="color:#a855f7;">Multi-Join</td>
+              <td>Filter rounds with RBE >= 5000</td>
+              <td>5-table aggregated results</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #334155;">
+              <td style="color:#10b981;">Stored Procedure</td>
+              <td>Run sp_calculate_tower_cost('Super Monkey')</td>
+              <td>Grand total: $1,059,700 computed</td>
+            </tr>
+            <tr>
+              <td style="color:#ec4899;">Natural Language LLM</td>
+              <td>"What bloons are immune to explosive?"</td>
+              <td>Synthesizes SQL & returns Black/Zebra/DDT</td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Lessons Learned & Conclusion -->
+      <section>
+        <h3>Lessons Learned & Conclusion</h3>
+        <div class="grid-2">
+          <div class="highlight-box">
+            <h4 style="color:#f59e0b;">Engineering Challenges</h4>
+            <ul>
+              <li><strong>Relational Normalization:</strong> Separating multi-tiered path hierarchies without losing upgrade sequencing.</li>
+              <li><strong>Big Data Ingestion:</strong> Concurrently parsing hundreds of round waves into 2,397 legitimate rows.</li>
+              <li><strong>LLM Grounding:</strong> Strict schema prompts preventing SQL injection while answering plain-English questions.</li>
+            </ul>
+          </div>
+          <div class="highlight-box">
+            <h4 style="color:#10b981;">Summary</h4>
+            <ul>
+              <li>Full 3NF Normalized schema with 16 tables.</li>
+              <li>Python SQLAlchemy ORM + MySQL 8.0+.</li>
+              <li>Interactive GUI front end + Terminal CLI.</li>
+              <li>Natural Language LLM query integration.</li>
+              <li>GitHub: <code>EngineeringEvan/BTD6-Final</code></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/highlight/highlight.min.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      slideNumber: true,
+      plugins: [ RevealHighlight ]
+    });
+  </script>
+</body>
+</html>

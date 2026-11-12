@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bloons TD 6 - Database Control Center (CMSC 4323)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { background-color: #0b0f19; color: #e2e8f0; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .glass-panel { background: rgba(17, 24, 39, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .btd-gradient { background: linear-gradient(135deg, #f59e0b 0%, #ef4444 50%, #8b5cf6 100%); }
+    .table-container::-webkit-scrollbar { height: 8px; width: 8px; }
+    .table-container::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP HEADER -->
+  <header class="border-b border-slate-800 bg-slate-900/90 sticky top-0 z-50 px-6 py-4 flex flex-wrap items-center justify-between gap-4 glass-panel">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl btd-gradient flex items-center justify-center shadow-lg shadow-amber-500/20 text-white font-extrabold text-xl">
+        <i class="fa-solid fa-bullseye"></i>
+      </div>
+      <div>
+        <h1 class="font-black text-xl tracking-tight text-white flex items-center gap-2">
+          BLOONS TD 6 <span class="text-amber-400 text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/30">3NF RDBMS</span>
+        </h1>
+        <p class="text-xs text-slate-400">CMSC 4323 Final Project &bull; Team EngineeringEvan</p>
+      </div>
+    </div>
+
+    <!-- Quick Stat Badges -->
+    <div class="flex items-center gap-3 text-xs">
+      <div class="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 px-3 py-1.5 rounded-lg flex items-center gap-2">
+        <i class="fa-solid fa-database animate-pulse"></i>
+        <span>Live DB: <strong id="stat-total-rows">2,397</strong> Rows</span>
+      </div>
+      <a href="https://github.com/EngineeringEvan/BTD6-Final" target="_blank" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg border border-slate-700 flex items-center gap-2 transition">
+        <i class="fa-brands fa-github text-amber-400"></i>
+        <span>GitHub Repository</span>
+      </a>
+      <a href="/erd" target="_blank" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition shadow">
+        <i class="fa-solid fa-diagram-project"></i>
+        <span>View Draw.io ERD</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- NAVIGATION TABS -->
+  <nav class="bg-slate-900 border-b border-slate-800 px-6 overflow-x-auto">
+    <div class="flex space-x-1 py-2 text-sm font-medium">
+      <button onclick="switchTab('towers')" id="tab-towers" class="nav-tab px-4 py-2 rounded-lg text-amber-400 bg-slate-800 flex items-center gap-2">
+        <i class="fa-solid fa-crosshairs"></i> Towers CRUD
+      </button>
+      <button onclick="switchTab('heroes')" id="tab-heroes" class="nav-tab px-4 py-2 rounded-lg text-slate-400 hover:text-white flex items-center gap-2">
+        <i class="fa-solid fa-shield-halved"></i> Heroes CRUD
+      </button>
+      <button onclick="switchTab('bloons')" id="tab-bloons" class="nav-tab px-4 py-2 rounded-lg text-slate-400 hover:text-white flex items-center gap-2">
+        <i class="fa-solid fa-circle-dot"></i> Bloons & MOABs
+      </button>
+      <button onclick="switchTab('maps')" id="tab-maps" class="nav-tab px-4 py-2 rounded-lg text-slate-400 hover:text-white flex items-center gap-2">
+        <i class="fa-solid fa-map-location-dot"></i> Maps CRUD
+      </button>
+      <button onclick="switchTab('multijoin')" id="tab-multijoin" class="nav-tab px-4 py-2 rounded-lg text-slate-400 hover:text-white flex items-center gap-2">
+        <i class="fa-solid fa-network-wired text-cyan-400"></i> Multi-Join Query
+      </button>
+      <button onclick="switchTab('views')" id="tab-views" class="nav-tab px-4 py-2 rounded-lg text-slate-400 hover:text-white flex items-center gap-2">
+        <i class="fa-solid fa-table-columns text-purple-400"></i> SQL Views
+      </button>
+      <button onclick="switchTab('procedures')" id="tab-procedures" class="nav-tab px-4 py-2 rounded-lg text-slate-400 hover:text-white flex items-center gap-2">
+        <i class="fa-solid fa-calculator text-emerald-400"></i> Stored Procedures
+      </button>
+      <button onclick="switchTab('ai')" id="tab-ai" class="nav-tab px-4 py-2 rounded-lg text-amber-300 bg-amber-500/10 border border-amber-500/30 flex items-center gap-2">
+        <i class="fa-solid fa-robot text-amber-400"></i> Natural Language LLM (7b)
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 p-6 max-w-7xl w-full mx-auto space-y-6">
+
+    <!-- 1. TOWERS TAB -->
+    <section id="panel-towers" class="tab-panel space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-crosshairs text-amber-400"></i> Towers Management
+          </h2>
+          <p class="text-sm text-slate-400">Create, Read, Update, and Delete towers in <code>bloons_td6_db.towers</code></p>
+        </div>
+        <button onclick="openCreateTowerModal()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-4 py-2 rounded-lg flex items-center gap-2 transition shadow">
+          <i class="fa-solid fa-plus"></i> Add New Tower
+        </button>
+      </div>
+
+      <div class="glass-panel rounded-xl overflow-hidden border border-slate-800 shadow">
+        <div class="table-container overflow-x-auto max-h-[600px]">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead class="bg-slate-800/80 sticky top-0 text-slate-300 font-semibold uppercase text-xs tracking-wider border-b border-slate-700">
+              <tr>
+                <th class="p-3">ID</th>
+                <th class="p-3">Tower Name</th>
+                <th class="p-3">Category</th>
+                <th class="p-3">Base Cost</th>
+                <th class="p-3">Range</th>
+                <th class="p-3">Attack Type</th>
+                <th class="p-3">Footprint</th>
+                <th class="p-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="towers-table-body" class="divide-y divide-slate-800/60">
+              <!-- Loaded via JavaScript -->
+              <tr><td colspan="8" class="p-6 text-center text-slate-500">Loading towers...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HEROES TAB -->
+    <section id="panel-heroes" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-shield-halved text-purple-400"></i> Heroes Management
+          </h2>
+          <p class="text-sm text-slate-400">Standalone Hero monkeys with 1-20 level scaling and cosmetic skins</p>
+        </div>
+        <button onclick="openCreateHeroModal()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold px-4 py-2 rounded-lg flex items-center gap-2 transition shadow">
+          <i class="fa-solid fa-plus"></i> Add New Hero
+        </button>
+      </div>
+
+      <div class="glass-panel rounded-xl overflow-hidden border border-slate-800 shadow">
+        <div class="table-container overflow-x-auto max-h-[600px]">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead class="bg-slate-800/80 sticky top-0 text-slate-300 font-semibold uppercase text-xs tracking-wider border-b border-slate-700">
+              <tr>
+                <th class="p-3">ID</th>
+                <th class="p-3">Hero Name</th>
+                <th class="p-3">Base Cost</th>
+                <th class="p-3">Leveling Speed</th>
+                <th class="p-3">Default Attack</th>
+                <th class="p-3">Description</th>
+                <th class="p-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="heroes-table-body" class="divide-y divide-slate-800/60"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BLOONS & MOABS TAB -->
+    <section id="panel-bloons" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-circle-dot text-rose-500"></i> Bloons, MOABs & Bosses
+          </h2>
+          <p class="text-sm text-slate-400">Bloon archetypes with speed, RBE (Red Bloon Equivalent), and immunities</p>
+        </div>
+        <button onclick="openCreateBloonModal()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-4 py-2 rounded-lg flex items-center gap-2 transition shadow">
+          <i class="fa-solid fa-plus"></i> Add New Bloon
+        </button>
+      </div>
+
+      <div class="glass-panel rounded-xl overflow-hidden border border-slate-800 shadow">
+        <div class="table-container overflow-x-auto max-h-[600px]">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead class="bg-slate-800/80 sticky top-0 text-slate-300 font-semibold uppercase text-xs tracking-wider border-b border-slate-700">
+              <tr>
+                <th class="p-3">ID</th>
+                <th class="p-3">Bloon Name</th>
+                <th class="p-3">Speed</th>
+                <th class="p-3">RBE (Health)</th>
+                <th class="p-3">Class</th>
+                <th class="p-3">Default Camo</th>
+                <th class="p-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="bloons-table-body" class="divide-y divide-slate-800/60"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MAPS TAB -->
+    <section id="panel-maps" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-map-location-dot text-emerald-400"></i> Maps Management
+          </h2>
+          <p class="text-sm text-slate-400">Track lengths, difficulties, and path entrances/exits</p>
+        </div>
+        <button onclick="openCreateMapModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-lg flex items-center gap-2 transition shadow">
+          <i class="fa-solid fa-plus"></i> Add New Map
+        </button>
+      </div>
+
+      <div class="glass-panel rounded-xl overflow-hidden border border-slate-800 shadow">
+        <div class="table-container overflow-x-auto max-h-[600px]">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead class="bg-slate-800/80 sticky top-0 text-slate-300 font-semibold uppercase text-xs tracking-wider border-b border-slate-700">
+              <tr>
+                <th class="p-3">ID</th>
+                <th class="p-3">Map Name</th>
+                <th class="p-3">Difficulty</th>
+                <th class="p-3">Track Length (m)</th>
+                <th class="p-3">Entrances</th>
+                <th class="p-3">Exits</th>
+                <th class="p-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="maps-table-body" class="divide-y divide-slate-800/60"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MULTI-JOIN QUERY TAB -->
+    <section id="panel-multijoin" class="tab-panel hidden space-y-4">
+      <div class="glass-panel p-5 rounded-xl border border-cyan-500/20 bg-gradient-to-br from-slate-900 to-slate-950">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-network-wired text-cyan-400"></i> Multi-Table Relational Join Query (Req 6b)
+            </h2>
+            <p class="text-xs text-slate-400 mt-1">
+              Executes a 5-table join: <code>game_rounds</code> &rarr; <code>round_bloon_spawns</code> &rarr; <code>bloons</code> &rarr; <code>bloon_immunities</code> &rarr; <code>damage_types</code> with aggregations.
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <label class="text-xs text-slate-300">Minimum RBE:</label>
+            <input type="number" id="multijoin-rbe" value="3000" class="bg-slate-800 border border-slate-700 rounded px-2.5 py-1 text-sm w-24 text-white">
+            <button onclick="loadMultiJoinQuery()" class="bg-cyan-600 hover:bg-cyan-500 text-white font-semibold px-4 py-1.5 rounded-lg text-sm flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-play"></i> Run Join Query
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-xl overflow-hidden border border-slate-800 shadow">
+        <div class="table-container overflow-x-auto max-h-[550px]">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead class="bg-slate-800/80 sticky top-0 text-slate-300 font-semibold uppercase text-xs tracking-wider border-b border-slate-700">
+              <tr>
+                <th class="p-3">Round #</th>
+                <th class="p-3">Total RBE</th>
+                <th class="p-3">Spawn Groups</th>
+                <th class="p-3">Total Bloons</th>
+                <th class="p-3">Max Speed</th>
+                <th class="p-3">Camo Bloons</th>
+                <th class="p-3">Fortified Bloons</th>
+                <th class="p-3">Resisted Damage Types</th>
+              </tr>
+            </thead>
+            <tbody id="multijoin-table-body" class="divide-y divide-slate-800/60"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SQL VIEWS TAB -->
+    <section id="panel-views" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-table-columns text-purple-400"></i> SQL Views Access (Req 6c)
+          </h2>
+          <p class="text-sm text-slate-400">Pre-computed database views accessed natively through the ORM</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="loadView('towers')" id="btn-view-towers" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-purple-600 text-white">
+            vw_tower_upgrades_summary
+          </button>
+          <button onclick="loadView('moab')" id="btn-view-moab" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-slate-800 text-slate-300 hover:text-white">
+            vw_moab_class_bloons
+          </button>
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-xl overflow-hidden border border-slate-800 shadow">
+        <div class="table-container overflow-x-auto max-h-[600px]">
+          <table id="views-table" class="w-full text-left border-collapse text-sm">
+            <thead id="views-table-head" class="bg-slate-800/80 sticky top-0 text-slate-300 font-semibold uppercase text-xs tracking-wider border-b border-slate-700"></thead>
+            <tbody id="views-table-body" class="divide-y divide-slate-800/60"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. STORED PROCEDURES TAB -->
+    <section id="panel-procedures" class="tab-panel hidden space-y-6">
+      <div>
+        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-calculator text-emerald-400"></i> Stored Procedures Execution (Req 6d)
+        </h2>
+        <p class="text-sm text-slate-400">Invoke compiled MySQL stored procedures with input parameters and receive structured output</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Procedure 1 Card -->
+        <div class="glass-panel p-5 rounded-xl border border-slate-800 space-y-4">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center font-bold">1</div>
+            <h3 class="font-bold text-white">sp_calculate_tower_cost</h3>
+          </div>
+          <p class="text-xs text-slate-400">Calculates base cost, all upgrade costs (15 upgrades), and grand total investment for any monkey.</p>
+
+          <div class="space-y-3">
+            <div>
+              <label class="text-xs text-slate-300 block mb-1">Select Tower:</label>
+              <select id="sp-tower-select" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-sm text-white">
+                <option value="Super Monkey">Super Monkey</option>
+                <option value="Dart Monkey">Dart Monkey</option>
+                <option value="Boomerang Monkey">Boomerang Monkey</option>
+                <option value="Bomb Shooter">Bomb Shooter</option>
+                <option value="Alchemist">Alchemist</option>
+                <option value="Banana Farm">Banana Farm</option>
+                <option value="Spike Factory">Spike Factory</option>
+              </select>
+            </div>
+            <button onclick="executeTowerCostSP()" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-2 rounded-lg text-sm transition">
+              Call sp_calculate_tower_cost
+            </button>
+            <div id="sp-cost-result" class="hidden bg-slate-800/80 p-3 rounded-lg border border-slate-700 text-xs space-y-1.5 font-mono"></div>
+          </div>
+        </div>
+
+        <!-- Procedure 2 Card -->
+        <div class="glass-panel p-5 rounded-xl border border-slate-800 space-y-4">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold">2</div>
+            <h3 class="font-bold text-white">sp_get_round_danger_report</h3>
+          </div>
+          <p class="text-xs text-slate-400">Generates complete spawn composition, camo/regrow/fortified tags, and damage immunities for any round.</p>
+
+          <div class="space-y-3">
+            <div>
+              <label class="text-xs text-slate-300 block mb-1">Round Number (1 - 140):</label>
+              <input type="number" id="sp-round-input" value="63" min="1" max="140" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-sm text-white">
+            </div>
+            <button onclick="executeRoundReportSP()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 rounded-lg text-sm transition">
+              Call sp_get_round_danger_report
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SP2 Results Container -->
+      <div id="sp-round-results-card" class="hidden glass-panel rounded-xl overflow-hidden border border-slate-800 shadow">
+        <div class="p-3 bg-slate-800/60 border-b border-slate-700 font-semibold text-sm text-emerald-400 flex items-center justify-between">
+          <span id="sp-round-title">Round Wave Composition</span>
+          <span class="text-xs text-slate-400">Compiled Stored Procedure Output</span>
+        </div>
+        <div class="table-container overflow-x-auto max-h-[300px]">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead class="bg-slate-800 text-slate-300 text-xs uppercase border-b border-slate-700">
+              <tr>
+                <th class="p-2.5">Bloon Type</th>
+                <th class="p-2.5">Count</th>
+                <th class="p-2.5">Camo?</th>
+                <th class="p-2.5">Regrow?</th>
+                <th class="p-2.5">Fortified?</th>
+                <th class="p-2.5">MOAB-Class?</th>
+                <th class="p-2.5">Resisted Damage Types</th>
+              </tr>
+            </thead>
+            <tbody id="sp-round-table-body" class="divide-y divide-slate-800/60 font-mono text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. NATURAL LANGUAGE LLM TAB (Requirement 7b) -->
+    <section id="panel-ai" class="tab-panel hidden space-y-4">
+      <div class="glass-panel p-6 rounded-xl border border-amber-500/20 bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/20">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center text-2xl shrink-0">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <div class="flex-1">
+            <h2 class="text-xl font-bold text-white flex items-center gap-2">
+              Natural Language LLM Query Assistant <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">+6% Extra Credit</span>
+            </h2>
+            <p class="text-xs text-slate-300 mt-1">
+              Ask questions in plain English. The AI translates your request into safe MySQL queries, executes them live against <code>bloons_td6_db</code>, and formats the answers.
+            </p>
+
+            <!-- Example query pills -->
+            <div class="flex flex-wrap gap-2 mt-3 text-xs">
+              <span class="text-slate-400 self-center">Try:</span>
+              <button onclick="fillNL('Which towers cost more than 1000?')" class="bg-slate-800 hover:bg-slate-700 text-amber-300 px-2.5 py-1 rounded-md border border-slate-700 transition">"Which towers cost more than 1000?"</button>
+              <button onclick="fillNL('Show me all magic towers')" class="bg-slate-800 hover:bg-slate-700 text-amber-300 px-2.5 py-1 rounded-md border border-slate-700 transition">"Show me all magic towers"</button>
+              <button onclick="fillNL('What bloons spawn on round 63?')" class="bg-slate-800 hover:bg-slate-700 text-amber-300 px-2.5 py-1 rounded-md border border-slate-700 transition">"What bloons spawn on round 63?"</button>
+              <button onclick="fillNL('What bloons are immune to explosive damage?')" class="bg-slate-800 hover:bg-slate-700 text-amber-300 px-2.5 py-1 rounded-md border border-slate-700 transition">"What bloons are immune to explosive damage?"</button>
+              <button onclick="fillNL('List expert maps with short track length')" class="bg-slate-800 hover:bg-slate-700 text-amber-300 px-2.5 py-1 rounded-md border border-slate-700 transition">"List expert maps with short track length"</button>
+            </div>
+
+            <!-- Input area -->
+            <div class="mt-4 flex gap-2">
+              <input type="text" id="nl-input" placeholder="Ask anything about BTD6 towers, heroes, rounds, bloons, or maps..." 
+                     class="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition">
+              <button onclick="runNLQuery()" id="btn-nl-submit" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-5 py-2.5 rounded-lg text-sm flex items-center gap-2 transition shadow">
+                <i class="fa-solid fa-paper-plane"></i> Ask AI
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LLM Output Card -->
+      <div id="nl-result-card" class="hidden glass-panel rounded-xl overflow-hidden border border-slate-800 space-y-4 p-5 shadow">
+        <div class="flex items-center justify-between">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-2">
+            <i class="fa-solid fa-terminal"></i> Generated SQL Statement
+          </div>
+          <span id="nl-badge-count" class="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"></span>
+        </div>
+        <pre id="nl-sql-code" class="bg-slate-950 p-3 rounded-lg border border-slate-800 text-emerald-400 font-mono text-xs overflow-x-auto"></pre>
+
+        <p id="nl-explanation" class="text-xs text-slate-300 italic"></p>
+
+        <div class="table-container overflow-x-auto max-h-[350px] rounded-lg border border-slate-800">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead id="nl-table-head" class="bg-slate-800/80 sticky top-0 text-slate-300 text-xs uppercase border-b border-slate-700"></thead>
+            <tbody id="nl-table-body" class="divide-y divide-slate-800/60 font-mono text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODALS -->
+
+  <!-- Create Tower Modal -->
+  <div id="modal-tower" class="fixed inset-0 bg-black/75 hidden items-center justify-center p-4 z-50">
+    <div class="glass-panel bg-slate-900 border border-slate-700 rounded-xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 id="modal-tower-title" class="font-bold text-lg text-white">Add New Tower</h3>
+        <button onclick="closeTowerModal()" class="text-slate-400 hover:text-white">&times;</button>
+      </div>
+      <input type="hidden" id="tower-form-id">
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Tower Name (UNIQUE)</label>
+          <input type="text" id="tower-name" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Category</label>
+            <select id="tower-category" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white">
+              <option value="1">Primary</option>
+              <option value="2">Military</option>
+              <option value="3">Magic</option>
+              <option value="4">Support</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Base Cost (CHECK >= 0)</label>
+            <input type="number" id="tower-cost" value="300" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Range</label>
+            <input type="number" id="tower-range" value="35.0" step="0.5" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Footprint</label>
+            <select id="tower-footprint" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white">
+              <option value="Small">Small</option>
+              <option value="Medium">Medium</option>
+              <option value="Large">Large</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Attack Type</label>
+          <input type="text" id="tower-attack" value="Dart Burst" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Description</label>
+          <textarea id="tower-desc" rows="2" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white"></textarea>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
+        <button onclick="closeTowerModal()" class="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 text-xs font-semibold">Cancel</button>
+        <button onclick="saveTower()" class="px-4 py-2 rounded-lg bg-amber-500 text-slate-950 font-bold text-xs">Save Tower</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // Tab Switching
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.nav-tab').forEach(t => {
+        t.classList.remove('bg-slate-800', 'text-amber-400');
+        t.classList.add('text-slate-400');
+      });
+      document.getElementById('panel-' + tab).classList.remove('hidden');
+      const activeBtn = document.getElementById('tab-' + tab);
+      activeBtn.classList.add('bg-slate-800', 'text-amber-400');
+      activeBtn.classList.remove('text-slate-400');
+
+      if (tab === 'towers') loadTowers();
+      if (tab === 'heroes') loadHeroes();
+      if (tab === 'bloons') loadBloons();
+      if (tab === 'maps') loadMaps();
+      if (tab === 'multijoin') loadMultiJoinQuery();
+      if (tab === 'views') loadView('towers');
+    }
+
+    // 1. TOWERS CRUD
+    async function loadTowers() {
+      const res = await fetch('/api/towers');
+      const data = await res.json();
+      const tbody = document.getElementById('towers-table-body');
+      tbody.innerHTML = '';
+      data.forEach(t => {
+        const catBadge = {
+          'Primary': 'bg-blue-500/20 text-blue-400 border-blue-500/30',
+          'Military': 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
+          'Magic': 'bg-purple-500/20 text-purple-400 border-purple-500/30',
+          'Support': 'bg-amber-500/20 text-amber-400 border-amber-500/30'
+        }[t.category_name] || 'bg-slate-700 text-slate-300';
+
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="p-3 font-mono text-slate-500">#${t.tower_id}</td>
+            <td class="p-3 font-bold text-white">${t.name}</td>
+            <td class="p-3"><span class="px-2 py-0.5 rounded text-xs border ${catBadge}">${t.category_name}</span></td>
+            <td class="p-3 font-mono text-amber-400">$${t.base_cost.toLocaleString()}</td>
+            <td class="p-3 font-mono">${t.range_val}</td>
+            <td class="p-3 text-slate-300">${t.attack_type}</td>
+            <td class="p-3 text-slate-400 text-xs">${t.footprint}</td>
+            <td class="p-3 text-right space-x-2">
+              <button onclick="editTower(${JSON.stringify(t).replace(/"/g, '&quot;')})" class="text-xs text-sky-400 hover:text-sky-300 p-1">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+              <button onclick="deleteTower(${t.tower_id}, '${t.name}')" class="text-xs text-rose-400 hover:text-rose-300 p-1">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    function openCreateTowerModal() {
+      document.getElementById('modal-tower-title').innerText = 'Add New Tower';
+      document.getElementById('tower-form-id').value = '';
+      document.getElementById('tower-name').value = '';
+      document.getElementById('tower-cost').value = '350';
+      document.getElementById('tower-range').value = '35.0';
+      document.getElementById('tower-attack').value = 'Dart Burst';
+      document.getElementById('tower-desc').value = '';
+      document.getElementById('modal-tower').classList.remove('hidden');
+      document.getElementById('modal-tower').classList.add('flex');
+    }
+
+    function editTower(t) {
+      document.getElementById('modal-tower-title').innerText = 'Edit Tower: ' + t.name;
+      document.getElementById('tower-form-id').value = t.tower_id;
+      document.getElementById('tower-name').value = t.name;
+      document.getElementById('tower-cost').value = t.base_cost;
+      document.getElementById('tower-range').value = t.range_val;
+      document.getElementById('tower-attack').value = t.attack_type;
+      document.getElementById('tower-desc').value = t.description || '';
+      document.getElementById('modal-tower').classList.remove('hidden');
+      document.getElementById('modal-tower').classList.add('flex');
+    }
+
+    function closeTowerModal() {
+      document.getElementById('modal-tower').classList.add('hidden');
+      document.getElementById('modal-tower').classList.remove('flex');
+    }
+
+    async function saveTower() {
+      const tid = document.getElementById('tower-form-id').value;
+      const body = {
+        name: document.getElementById('tower-name').value,
+        category_id: parseInt(document.getElementById('tower-category').value),
+        base_cost: parseInt(document.getElementById('tower-cost').value),
+        range_val: parseFloat(document.getElementById('tower-range').value),
+        footprint: document.getElementById('tower-footprint').value,
+        attack_type: document.getElementById('tower-attack').value,
+        description: document.getElementById('tower-desc').value
+      };
+
+      const url = tid ? `/api/towers/${tid}` : '/api/towers';
+      const method = tid ? 'PUT' : 'POST';
+
+      const res = await fetch(url, {
+        method: method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json();
+      if (data.success) {
+        closeTowerModal();
+        loadTowers();
+      } else {
+        alert('Constraint or validation error: ' + (data.error || 'Failed'));
+      }
+    }
+
+    async function deleteTower(id, name) {
+      if (!confirm(`Are you sure you want to delete '${name}'? This will cascade to all upgrades.`)) return;
+      const res = await fetch(`/api/towers/${id}`, { method: 'DELETE' });
+      const data = await res.json();
+      if (data.success) loadTowers();
+      else alert('Error: ' + data.error);
+    }
+
+    // 2. HEROES CRUD
+    async function loadHeroes() {
+      const res = await fetch('/api/heroes');
+      const data = await res.json();
+      const tbody = document.getElementById('heroes-table-body');
+      tbody.innerHTML = '';
+      data.forEach(h => {
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="p-3 font-mono text-slate-500">#${h.hero_id}</td>
+            <td class="p-3 font-bold text-white">${h.name}</td>
+            <td class="p-3 font-mono text-amber-400">$${h.base_cost.toLocaleString()}</td>
+            <td class="p-3 text-slate-300">${h.leveling_speed}</td>
+            <td class="p-3 text-slate-300">${h.default_attack_type}</td>
+            <td class="p-3 text-xs text-slate-400 max-w-xs truncate">${h.description || ''}</td>
+            <td class="p-3 text-right">
+              <button onclick="deleteHero(${h.hero_id}, '${h.name}')" class="text-xs text-rose-400 hover:text-rose-300 p-1">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    async function deleteHero(id, name) {
+      if (!confirm(`Delete hero '${name}'?`)) return;
+      await fetch(`/api/heroes/${id}`, { method: 'DELETE' });
+      loadHeroes();
+    }
+
+    // 3. BLOONS & MOABS
+    async function loadBloons() {
+      const res = await fetch('/api/bloons');
+      const data = await res.json();
+      const tbody = document.getElementById('bloons-table-body');
+      tbody.innerHTML = '';
+      data.forEach(b => {
+        const classBadge = b.is_boss ? 'bg-red-500/20 text-red-400 border-red-500/30' : 
+                          (b.is_moab_class ? 'bg-amber-500/20 text-amber-400 border-amber-500/30' : 'bg-slate-700 text-slate-300');
+        const classLabel = b.is_boss ? 'BOSS' : (b.is_moab_class ? 'MOAB-Class' : 'Standard');
+
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="p-3 font-mono text-slate-500">#${b.bloon_id}</td>
+            <td class="p-3 font-bold text-white">${b.name}</td>
+            <td class="p-3 font-mono text-slate-300">${b.speed}x</td>
+            <td class="p-3 font-mono text-rose-400 font-bold">${b.rbe.toLocaleString()}</td>
+            <td class="p-3"><span class="px-2 py-0.5 rounded text-xs border ${classBadge}">${classLabel}</span></td>
+            <td class="p-3 text-xs">${b.is_camo_default ? '<span class="text-emerald-400 font-bold">YES</span>' : '<span class="text-slate-500">No</span>'}</td>
+            <td class="p-3 text-right">
+              <button onclick="deleteBloon(${b.bloon_id}, '${b.name}')" class="text-xs text-rose-400 hover:text-rose-300 p-1"><i class="fa-solid fa-trash"></i></button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    async function deleteBloon(id, name) {
+      if (!confirm(`Delete bloon '${name}'?`)) return;
+      await fetch(`/api/bloons/${id}`, { method: 'DELETE' });
+      loadBloons();
+    }
+
+    // 4. MAPS CRUD
+    async function loadMaps() {
+      const res = await fetch('/api/maps');
+      const data = await res.json();
+      const tbody = document.getElementById('maps-table-body');
+      tbody.innerHTML = '';
+      data.forEach(m => {
+        const diffBadge = {
+          'Beginner': 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
+          'Intermediate': 'bg-blue-500/20 text-blue-400 border-blue-500/30',
+          'Advanced': 'bg-amber-500/20 text-amber-400 border-amber-500/30',
+          'Expert': 'bg-rose-500/20 text-rose-400 border-rose-500/30'
+        }[m.difficulty] || 'bg-slate-700 text-slate-300';
+
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="p-3 font-mono text-slate-500">#${m.map_id}</td>
+            <td class="p-3 font-bold text-white">${m.name}</td>
+            <td class="p-3"><span class="px-2 py-0.5 rounded text-xs border ${diffBadge}">${m.difficulty}</span></td>
+            <td class="p-3 font-mono text-slate-300">${m.track_length_meters}m</td>
+            <td class="p-3 font-mono text-slate-400">${m.number_of_entrances}</td>
+            <td class="p-3 font-mono text-slate-400">${m.number_of_exits}</td>
+            <td class="p-3 text-right">
+              <button onclick="deleteMap(${m.map_id}, '${m.name}')" class="text-xs text-rose-400 hover:text-rose-300 p-1"><i class="fa-solid fa-trash"></i></button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    async function deleteMap(id, name) {
+      if (!confirm(`Delete map '${name}'?`)) return;
+      await fetch(`/api/maps/${id}`, { method: 'DELETE' });
+      loadMaps();
+    }
+
+    // 5. MULTI-JOIN QUERY
+    async function loadMultiJoinQuery() {
+      const rbe = document.getElementById('multijoin-rbe').value || 3000;
+      const res = await fetch(`/api/queries/multi-join?min_rbe=${rbe}`);
+      const data = await res.json();
+      const tbody = document.getElementById('multijoin-table-body');
+      tbody.innerHTML = '';
+      data.forEach(r => {
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="p-3 font-bold text-cyan-400">Round ${r.round_number}</td>
+            <td class="p-3 font-mono text-amber-400 font-bold">${r.total_rbe.toLocaleString()}</td>
+            <td class="p-3 font-mono">${r.total_spawn_groups}</td>
+            <td class="p-3 font-mono">${r.total_bloons_spawned.toLocaleString()}</td>
+            <td class="p-3 font-mono text-slate-300">${r.max_bloon_speed}x</td>
+            <td class="p-3 font-mono text-emerald-400">${r.total_camo_bloons}</td>
+            <td class="p-3 font-mono text-rose-400">${r.total_fortified_bloons}</td>
+            <td class="p-3 text-xs text-slate-300">${r.resisted_damage_types}</td>
+          </tr>
+        `;
+      });
+    }
+
+    // 6. SQL VIEWS
+    async function loadView(viewType) {
+      const btnT = document.getElementById('btn-view-towers');
+      const btnM = document.getElementById('btn-view-moab');
+      const thead = document.getElementById('views-table-head');
+      const tbody = document.getElementById('views-table-body');
+
+      if (viewType === 'towers') {
+        btnT.className = 'px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-purple-600 text-white';
+        btnM.className = 'px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-slate-800 text-slate-300 hover:text-white';
+        thead.innerHTML = `
+          <tr>
+            <th class="p-3">Tower Name</th>
+            <th class="p-3">Category</th>
+            <th class="p-3">Base Cost</th>
+            <th class="p-3">Range</th>
+            <th class="p-3">Total Upgrades Available</th>
+            <th class="p-3">Avg Upgrade Cost</th>
+            <th class="p-3">Max Single Upgrade Cost</th>
+          </tr>
+        `;
+        const res = await fetch('/api/views/tower-upgrades');
+        const data = await res.json();
+        tbody.innerHTML = '';
+        data.forEach(r => {
+          tbody.innerHTML += `
+            <tr class="hover:bg-slate-800/40 transition">
+              <td class="p-3 font-bold text-white">${r.tower_name}</td>
+              <td class="p-3"><span class="px-2 py-0.5 rounded text-xs bg-slate-800 text-slate-300 border border-slate-700">${r.category_name}</span></td>
+              <td class="p-3 font-mono text-amber-400">$${r.base_cost.toLocaleString()}</td>
+              <td class="p-3 font-mono">${r.range_val}</td>
+              <td class="p-3 font-mono text-cyan-400">${r.total_upgrades_available}</td>
+              <td class="p-3 font-mono">$${r.avg_upgrade_cost.toLocaleString()}</td>
+              <td class="p-3 font-mono text-purple-400 font-bold">$${r.max_single_upgrade_cost.toLocaleString()}</td>
+            </tr>
+          `;
+        });
+      } else {
+        btnM.className = 'px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-purple-600 text-white';
+        btnT.className = 'px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-slate-800 text-slate-300 hover:text-white';
+        thead.innerHTML = `
+          <tr>
+            <th class="p-3">Bloon Name</th>
+            <th class="p-3">Total RBE</th>
+            <th class="p-3">Speed</th>
+            <th class="p-3">Boss Class?</th>
+            <th class="p-3">Active Immunities</th>
+          </tr>
+        `;
+        const res = await fetch('/api/views/moab-class');
+        const data = await res.json();
+        tbody.innerHTML = '';
+        data.forEach(r => {
+          tbody.innerHTML += `
+            <tr class="hover:bg-slate-800/40 transition">
+              <td class="p-3 font-bold text-white">${r.bloon_name}</td>
+              <td class="p-3 font-mono text-rose-400 font-bold">${r.rbe.toLocaleString()}</td>
+              <td class="p-3 font-mono text-slate-300">${r.speed}x</td>
+              <td class="p-3">${r.is_boss ? '<span class="px-2 py-0.5 rounded text-xs bg-red-500/20 text-red-400 border border-red-500/30">BOSS</span>' : '<span class="text-slate-500 text-xs">Standard MOAB</span>'}</td>
+              <td class="p-3 font-mono text-amber-400">${r.active_immunities_count} immunities</td>
+            </tr>
+          `;
+        });
+      }
+    }
+
+    // 7. STORED PROCEDURES
+    async function executeTowerCostSP() {
+      const tower = document.getElementById('sp-tower-select').value;
+      const res = await fetch('/api/procedures/tower-cost', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tower_name: tower })
+      });
+      const data = await res.json();
+      const div = document.getElementById('sp-cost-result');
+      div.classList.remove('hidden');
+      div.innerHTML = `
+        <div class="text-amber-400 font-bold border-b border-slate-700 pb-1">RESULT: ${data.tower_name}</div>
+        <div>Base Purchase Cost : <strong class="text-white">$${data.base_cost.toLocaleString()}</strong></div>
+        <div>All 15 Upgrades Total: <strong class="text-white">$${data.all_upgrades_total.toLocaleString()}</strong></div>
+        <div class="pt-1 text-emerald-400 font-bold text-sm">Grand Total Investment: $${data.grand_total.toLocaleString()}</div>
+      `;
+    }
+
+    async function executeRoundReportSP() {
+      const rnum = parseInt(document.getElementById('sp-round-input').value) || 63;
+      const res = await fetch('/api/procedures/round-danger', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ round_number: rnum })
+      });
+      const data = await res.json();
+      const card = document.getElementById('sp-round-results-card');
+      const tbody = document.getElementById('sp-round-table-body');
+      card.classList.remove('hidden');
+      document.getElementById('sp-round-title').innerText = `Danger Report for Round ${rnum} (${data.length} wave components)`;
+      tbody.innerHTML = '';
+      data.forEach(s => {
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-800/40">
+            <td class="p-2.5 font-bold text-white">${s.bloon_name}</td>
+            <td class="p-2.5 font-bold text-amber-400">${s.bloon_count}</td>
+            <td class="p-2.5">${s.is_camo ? '<span class="text-emerald-400 font-bold">YES</span>' : '<span class="text-slate-500">No</span>'}</td>
+            <td class="p-2.5">${s.is_regrow ? '<span class="text-rose-400 font-bold">YES</span>' : '<span class="text-slate-500">No</span>'}</td>
+            <td class="p-2.5">${s.is_fortified ? '<span class="text-amber-400 font-bold">YES</span>' : '<span class="text-slate-500">No</span>'}</td>
+            <td class="p-2.5">${s.is_moab_class ? '<span class="text-rose-400">MOAB</span>' : 'Standard'}</td>
+            <td class="p-2.5 text-slate-300">${s.immune_to_damage_types}</td>
+          </tr>
+        `;
+      });
+    }
+
+    // 8. NATURAL LANGUAGE LLM
+    function fillNL(text) {
+      document.getElementById('nl-input').value = text;
+      runNLQuery();
+    }
+
+    async function runNLQuery() {
+      const q = document.getElementById('nl-input').value.trim();
+      if (!q) return;
+
+      const btn = document.getElementById('btn-nl-submit');
+      btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Generating...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/ai/query', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt: q })
+        });
+        const data = await res.json();
+
+        const card = document.getElementById('nl-result-card');
+        card.classList.remove('hidden');
+        document.getElementById('nl-sql-code').innerText = data.sql || '-- No SQL generated';
+        document.getElementById('nl-explanation').innerText = data.explanation || '';
+        document.getElementById('nl-badge-count').innerText = `${data.count || 0} Records Returned`;
+
+        const thead = document.getElementById('nl-table-head');
+        const tbody = document.getElementById('nl-table-body');
+        thead.innerHTML = '';
+        tbody.innerHTML = '';
+
+        if (data.columns && data.columns.length > 0) {
+          let headHtml = '<tr>';
+          data.columns.forEach(c => { headHtml += `<th class="p-2.5">${c}</th>`; });
+          headHtml += '</tr>';
+          thead.innerHTML = headHtml;
+
+          data.rows.forEach(r => {
+            let rowHtml = '<tr class="hover:bg-slate-800/40">';
+            data.columns.forEach(c => {
+              rowHtml += `<td class="p-2.5 text-slate-200">${r[c] !== null ? r[c] : '<span class="text-slate-600">NULL</span>'}</td>`;
+            });
+            rowHtml += '</tr>';
+            tbody.innerHTML += rowHtml;
+          });
+        }
+      } catch (e) {
+        alert('AI Query error: ' + e);
+      } finally {
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Ask AI';
+        btn.disabled = false;
+      }
+    }
+
+    // Initial load
+    document.addEventListener('DOMContentLoaded', () => {
+      loadTowers();
+    });
+  </script>
+</body>
+</html>

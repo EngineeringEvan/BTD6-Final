@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bloons TD 6 - Interactive 3NF ERD & Normalization</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-950 text-slate-100 p-8 min-h-screen">
+  <div class="max-w-6xl mx-auto space-y-6">
+    <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+      <div>
+        <h1 class="text-2xl font-black text-amber-400">BTD6 Relational ERD (3rd Normal Form)</h1>
+        <p class="text-sm text-slate-400">CMSC 4323 Database Systems &bull; 16 Tables Fully Normalized to 3NF</p>
+      </div>
+      <div class="flex gap-3">
+        <a href="/download-drawio" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-4 py-2 rounded-lg text-sm flex items-center gap-2 shadow transition">
+          <i class="fa-solid fa-download"></i> Download btd6_erd.drawio
+        </a>
+        <a href="/" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-4 py-2 rounded-lg text-sm flex items-center gap-2 border border-slate-700 transition">
+          <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+        </a>
+      </div>
+    </div>
+
+    <!-- Quick 3NF Checklist Card -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="p-4 bg-slate-900 border border-slate-800 rounded-xl space-y-1">
+        <div class="text-xs font-bold text-emerald-400 uppercase">1st Normal Form (1NF)</div>
+        <p class="text-xs text-slate-300">All attributes atomic. Multi-valued arrays (upgrades, hero levels, skins, immunities) factored into child tables.</p>
+      </div>
+      <div class="p-4 bg-slate-900 border border-slate-800 rounded-xl space-y-1">
+        <div class="text-xs font-bold text-cyan-400 uppercase">2nd Normal Form (2NF)</div>
+        <p class="text-xs text-slate-300">No partial dependencies. Composite primary keys (e.g. <code>tower_damage_types</code>, <code>bloon_immunities</code>) fully determine attributes.</p>
+      </div>
+      <div class="p-4 bg-slate-900 border border-slate-800 rounded-xl space-y-1">
+        <div class="text-xs font-bold text-purple-400 uppercase">3rd Normal Form (3NF)</div>
+        <p class="text-xs text-slate-300">No transitive dependencies. Reference entities (categories, upgrade paths, damage types) segregated into lookup tables.</p>
+      </div>
+    </div>
+
+    <!-- Visual ERD Cards for all 16 tables -->
+    <h2 class="text-lg font-bold text-white pt-4">Relational Schema Entity Catalog (16 Tables)</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-mono">
+      
+      <!-- Table 1 -->
+      <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg space-y-2">
+        <div class="font-bold text-amber-400 border-b border-slate-800 pb-1 flex justify-between">
+          <span>categories</span>
+          <span class="text-slate-500">Lookup</span>
+        </div>
+        <div><span class="text-sky-400 font-bold">category_id</span> : INT [PK]</div>
+        <div>category_name : VARCHAR(50) [UQ]</div>
+        <div class="text-slate-400">description : VARCHAR(255)</div>
+      </div>
+
+      <!-- Table 2 -->
+      <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg space-y-2">
+        <div class="font-bold text-amber-400 border-b border-slate-800 pb-1 flex justify-between">
+          <span>damage_types</span>
+          <span class="text-slate-500">Lookup</span>
+        </div>
+        <div><span class="text-sky-400 font-bold">damage_type_id</span> : INT [PK]</div>
+        <div>type_name : VARCHAR(50) [UQ]</div>
+        <div class="text-slate-400">description : VARCHAR(255)</div>
+      </div>
+
+      <!-- Table 3 -->
+      <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg space-y-2">
+        <div class="font-bold text-amber-400 border-b border-slate-800 pb-1 flex justify-between">
+          <span>towers</span>
+          <span class="text-slate-500">Core</span>
+        </div>
+        <div><span class="text-sky-400 font-bold">tower_id</span> : INT [PK]</div>
+        <div>name : VARCHAR(100) [UQ]</div>
+        <div><span class="text-rose-400">category_id</span> : INT [FK]</div>
+        <div>base_cost : INT [CHK >= 0]</div>
+        <div>range_val : DECIMAL(6,2)</div>
+        <div class="text-slate-400">attack_type, footprint, description</div>
+      </div>
+
+      <!-- Table 4 -->
+      <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg space-y-2">
+        <div class="font-bold text-amber-400 border-b border-slate-800 pb-1 flex justify-between">
+          <span>upgrade_paths</span>
+          <span class="text-slate-500">Lookup</span>
+        </div>
+        <div><span class="text-sky-400 font-bold">path_id</span> : INT [PK]</div>
+        <div>path_number : INT [CHK 1..3, UQ]</div>
+        <div class="text-slate-400">path_name : VARCHAR(50)</div>
+      </div>
+
+      <!-- Table 5 -->
+      <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg space-y-2">
+        <div class="font-bold text-amber-400 border-b border-slate-800 pb-1 flex justify-between">
+          <span>tower_upgrades</span>
+          <span class="text-slate-500">Child</span>
+        </div>
+        <div><span class="text-sky-400 font-bold">upgrade_id</span> : INT [PK]</div>
+        <div><span class="text-rose-400">tower_id</span> : INT [FK]</div>
+        <div><span class="text-rose-400">path_id</span> : INT [FK]</div>
+        <div>tier : INT [CHK 1..5]</div>
+        <div>cost_medium : INT [INDEX]</div>
+        <div class="text-slate-400">upgrade_name, description</div>
+      </div>
+
+      <!-- Table 6 -->
+      <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg space-y-2">
+        <div class="font-bold text-amber-400 border-b border-slate-800 pb-1 flex justify-between">
+          <span>tower_damage_types</span>
+          <span class="text-slate-500">Junction</span>
+        </div>
+        <div><span class="text-sky-400 font-bold"><span class="text-rose-400">tower_id</span></span> : INT [PK, FK]</div>
+        <div><span class="text-sky-400 font-bold"><span class="text-rose-400">damage_type_id</span></span> : INT [PK, FK]</div>
+        <div class="text-slate-400">is_innate : BOOLEAN</div>
+      </div>
+
+      <!-- Table 7 -->
+      <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg space-y-2">
+        <div class="font-bold text-amber-400 border-b border-slate-800 pb-1 flex justify-between">
+          <span>heroes</span>
+          <span class="text-slate-500">Core</span>
+        </div>
+        <div><span class="text-sky-400 font-bold">hero_id</span> : INT [PK]</div>
+        <div>name : VARCHAR(100) [UQ]</div>
+        <div>base_cost : INT [CHK >= 0]</div>
+        <div>leveling_speed : VARCHAR(50)</div>
+        <div class="text-slate-400">default_attack_type, description</div>
+      </div>
+
+      <!-- Table 8 -->
+      <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg space-y-2">
+        <div class="font-bold text-amber-400 border-b border-slate-800 pb-1 flex justify-between">
+          <span>hero_levels</span>
+          <span class="text-slate-500">Child</span>
+        </div>
+        <div><span class="text-sky-400 font-bold">hero_level_id</span> : INT [PK]</div>
+        <div><span class="text-rose-400">hero_id</span> : INT [FK]</div>
+        <div>level : INT [CHK 1..20]</div>
+        <div>xp_required : INT</div>
+        <div class="text-slate-400">benefits : TEXT</div>
+      </div>
+
+      <!-- Table 9 -->
+      <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg space-y-2">
+        <div class="font-bold text-amber-400 border-b border-slate-800 pb-1 flex justify-between">
+          <span>hero_skins</span>
+          <span class="text-slate-500">Child</span>
+        </div>
+        <div><span class="text-sky-400 font-bold">skin_id</span> : INT [PK]</div>
+        <div><span class="text-rose-400">hero_id</span> : INT [FK]</div>
+        <div>skin_name : VARCHAR(100)</div>
+        <div>monkey_money_cost : INT</div>
+        <div class="text-slate-400">release_version : VARCHAR(50)</div>
+      </div>
+
+      <!-- Table 10 -->
+      <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg space-y-2">
+        <div class="font-bold text-amber-400 border-b border-slate-800 pb-1 flex justify-between">
+          <span>bloons</span>
+          <span class="text-slate-500">Core</span>
+        </div>
+        <div><span class="text-sky-400 font-bold">bloon_id</span> : INT [PK]</div>
+        <div>name : VARCHAR(100) [UQ]</div>
+        <div>speed : DECIMAL(6,2) [CHK > 0]</div>
+        <div>rbe : INT [CHK > 0]</div>
+        <div>is_moab_class : BOOLEAN [INDEX]</div>
+        <div class="text-slate-400">is_camo_default, is_boss</div>
+      </div>
+
+      <!-- Table 11 -->
+      <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg space-y-2">
+        <div class="font-bold text-amber-400 border-b border-slate-800 pb-1 flex justify-between">
+          <span>bloon_immunities</span>
+          <span class="text-slate-500">Junction</span>
+        </div>
+        <div><span class="text-sky-400 font-bold"><span class="text-rose-400">bloon_id</span></span> : INT [PK, FK]</div>
+        <div><span class="text-sky-400 font-bold"><span class="text-rose-400">damage_type_id</span></span> : INT [PK, FK]</div>
+        <div class="text-slate-400">immunity_notes : VARCHAR(255)</div>
+      </div>
+
+      <!-- Table 12 -->
+      <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg space-y-2">
+        <div class="font-bold text-amber-400 border-b border-slate-800 pb-1 flex justify-between">
+          <span>maps</span>
+          <span class="text-slate-500">Core</span>
+        </div>
+        <div><span class="text-sky-400 font-bold">map_id</span> : INT [PK]</div>
+        <div>name : VARCHAR(100) [UQ]</div>
+        <div>difficulty : VARCHAR [INDEX, CHK]</div>
+        <div>track_length_meters : DECIMAL</div>
+        <div class="text-slate-400">number_of_entrances, number_of_exits</div>
+      </div>
+
+      <!-- Table 13 -->
+      <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg space-y-2">
+        <div class="font-bold text-amber-400 border-b border-slate-800 pb-1 flex justify-between">
+          <span>game_modes</span>
+          <span class="text-slate-500">Core</span>
+        </div>
+        <div><span class="text-sky-400 font-bold">mode_id</span> : INT [PK]</div>
+        <div>mode_name : VARCHAR(100) [UQ]</div>
+        <div>difficulty_category : VARCHAR(50)</div>
+        <div class="text-slate-400">starting_cash, starting_lives, end_round</div>
+      </div>
+
+      <!-- Table 14 -->
+      <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg space-y-2">
+        <div class="font-bold text-amber-400 border-b border-slate-800 pb-1 flex justify-between">
+          <span>game_rounds</span>
+          <span class="text-slate-500">Core</span>
+        </div>
+        <div><span class="text-sky-400 font-bold">round_id</span> : INT [PK]</div>
+        <div>round_number : INT [CHK 1..200, UQ]</div>
+        <div>total_rbe : INT [CHK >= 0]</div>
+        <div class="text-slate-400">is_freeplay : BOOLEAN</div>
+      </div>
+
+      <!-- Table 15 -->
+      <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg space-y-2">
+        <div class="font-bold text-amber-400 border-b border-slate-800 pb-1 flex justify-between">
+          <span>round_bloon_spawns</span>
+          <span class="text-slate-500">Child (1364+ rows)</span>
+        </div>
+        <div><span class="text-sky-400 font-bold">spawn_id</span> : INT [PK]</div>
+        <div><span class="text-rose-400">round_id</span> : INT [FK, INDEX]</div>
+        <div><span class="text-rose-400">bloon_id</span> : INT [FK, INDEX]</div>
+        <div>count : INT [CHK > 0]</div>
+        <div>spacing_seconds : DECIMAL</div>
+        <div class="text-slate-400">is_camo, is_regrow, is_fortified</div>
+      </div>
+
+      <!-- Table 16 -->
+      <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg space-y-2">
+        <div class="font-bold text-amber-400 border-b border-slate-800 pb-1 flex justify-between">
+          <span>monkey_knowledge</span>
+          <span class="text-slate-500">Core</span>
+        </div>
+        <div><span class="text-sky-400 font-bold">knowledge_id</span> : INT [PK]</div>
+        <div><span class="text-rose-400">category_id</span> : INT [FK]</div>
+        <div>name : VARCHAR(100) [UQ]</div>
+        <div>tier : INT [CHK 1..5]</div>
+        <div class="text-slate-400">monkey_money_cost, effect_description</div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
