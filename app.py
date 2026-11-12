@@ -47,6 +47,12 @@ def download_drawio():
     return send_file(path, as_attachment=True, download_name="btd6_erd.drawio")
 
 
+@app.route("/download-sql")
+def download_sql():
+    path = os.path.abspath("drawio_import_sql.sql")
+    return send_file(path, as_attachment=True, download_name="drawio_import_sql.sql")
+
+
 # =====================================================================
 # REST API: Stats
 # =====================================================================
