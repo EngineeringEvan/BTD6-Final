@@ -5,7 +5,7 @@ using SQLAlchemy ORM for Bloons TD 6 Database.
 
 from typing import List, Optional, Dict, Any
 from sqlalchemy.orm import Session
-from sqlalchemy import text, func
+from sqlalchemy import text, func, case
 from models import (
     Tower, Category, UpgradePath, TowerUpgrade, TowerDamageType,
     Hero, HeroLevel, HeroSkin, Bloon, BloonImmunity, DamageType,
@@ -242,7 +242,14 @@ def create_map(
 
 
 def get_all_maps(db: Session) -> List[GameMap]:
-    return db.query(GameMap).order_by(GameMap.difficulty, GameMap.name).all()
+    difficulty_rank = case(
+        (GameMap.difficulty == "Beginner", 1),
+        (GameMap.difficulty == "Intermediate", 2),
+        (GameMap.difficulty == "Advanced", 3),
+        (GameMap.difficulty == "Expert", 4),
+        else_=5,
+    )
+    return db.query(GameMap).order_by(difficulty_rank, GameMap.name).all()
 
 
 def get_map_by_id(db: Session, map_id: int) -> Optional[GameMap]:

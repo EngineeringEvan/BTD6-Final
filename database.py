@@ -45,8 +45,16 @@ def test_connection():
         return {"database": res[0], "version": res[1]}
 
 
+def init_schema():
+    """Create the ORM tables if they do not already exist."""
+    from models import Base
+    Base.metadata.create_all(bind=engine)
+    print("Tables initialized successfully.")
+
+
 def init_views_and_procedures():
-    """Initialize SQL Views and Stored Procedures directly."""
+    """Initialize tables, SQL views, and stored procedures."""
+    init_schema()
     with engine.connect() as conn:
         # Create or replace views
         conn.execute(text("""
@@ -82,8 +90,69 @@ def init_views_and_procedures():
         ORDER BY b.rbe DESC;
         """))
 
+        conn.execute(text("DROP PROCEDURE IF EXISTS sp_calculate_tower_cost"))
+        conn.execute(text("""
+        CREATE PROCEDURE sp_calculate_tower_cost(
+            IN in_tower_name VARCHAR(100),
+            OUT out_base_cost INT,
+            OUT out_all_upgrades_total INT,
+            OUT out_grand_total INT
+        )
+        BEGIN
+            DECLARE v_tower_id INT;
+
+            SELECT tower_id, base_cost
+              INTO v_tower_id, out_base_cost
+              FROM towers
+             WHERE LOWER(name) = LOWER(in_tower_name)
+             LIMIT 1;
+
+            IF v_tower_id IS NOT NULL THEN
+                SELECT COALESCE(SUM(cost_medium), 0)
+                  INTO out_all_upgrades_total
+                  FROM tower_upgrades
+                 WHERE tower_id = v_tower_id;
+
+                SET out_grand_total = out_base_cost + out_all_upgrades_total;
+            ELSE
+                SET out_base_cost = 0;
+                SET out_all_upgrades_total = 0;
+                SET out_grand_total = 0;
+            END IF;
+        END
+        """))
+
+        conn.execute(text("DROP PROCEDURE IF EXISTS sp_get_round_danger_report"))
+        conn.execute(text("""
+        CREATE PROCEDURE sp_get_round_danger_report(
+            IN in_round_number INT
+        )
+        BEGIN
+            SELECT
+                r.round_number,
+                r.total_rbe,
+                s.spawn_id,
+                b.name AS bloon_name,
+                s.count AS bloon_count,
+                s.is_camo,
+                s.is_regrow,
+                s.is_fortified,
+                b.is_moab_class,
+                COALESCE(GROUP_CONCAT(dt.type_name SEPARATOR ', '), 'None') AS immune_to_damage_types
+            FROM game_rounds r
+            JOIN round_bloon_spawns s ON r.round_id = s.round_id
+            JOIN bloons b ON s.bloon_id = b.bloon_id
+            LEFT JOIN bloon_immunities bi ON b.bloon_id = bi.bloon_id
+            LEFT JOIN damage_types dt ON bi.damage_type_id = dt.damage_type_id
+            WHERE r.round_number = in_round_number
+            GROUP BY r.round_number, r.total_rbe, s.spawn_id, b.name, s.count,
+                     s.is_camo, s.is_regrow, s.is_fortified, b.is_moab_class
+            ORDER BY s.spawn_id;
+        END
+        """))
+
         conn.commit()
-    print("Views initialized successfully.")
+    print("Views and stored procedures initialized successfully.")
 
 
 if __name__ == "__main__":
