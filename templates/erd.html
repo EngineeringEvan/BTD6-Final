@@ -42,6 +42,55 @@
       </div>
     </div>
 
+    <!-- Interactive Draw.io Relational ERD Viewer -->
+    <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl">
+      <div class="px-4 py-3 bg-slate-900/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-diagram-project text-amber-400"></i> Interactive Draw.io Relational ERD (All 16 Tables &amp; 12 Foreign Key Relations)
+          </h2>
+          <p class="text-xs text-slate-400">Scroll or use toolbar controls to zoom, pan, and inspect crow's-foot relationships from <code>btd6_erd.drawio</code>.</p>
+        </div>
+        <div class="flex gap-2 text-xs">
+          <button onclick="showErdMode('drawio')" id="btn-erd-drawio" class="px-3 py-1.5 rounded-lg font-semibold bg-amber-500 text-slate-950">Draw.io Diagram</button>
+          <button onclick="showErdMode('mermaid')" id="btn-erd-mermaid" class="px-3 py-1.5 rounded-lg font-semibold bg-slate-800 text-slate-300 hover:text-white">Mermaid ER View</button>
+        </div>
+      </div>
+
+      <div id="erd-drawio-container" class="p-3 bg-slate-950 overflow-auto" style="min-height: 620px;">
+        <div class="mxgraph" style="max-width:100%;border:1px solid #1e293b;border-radius:8px;"
+             data-mxgraph='{{ {"highlight": "#f59e0b", "nav": true, "resize": true, "toolbar": "zoom layers lightbox", "xml": drawio_xml} | tojson }}'></div>
+      </div>
+
+      <div id="erd-mermaid-container" class="hidden p-4 bg-slate-950 overflow-auto" style="min-height: 620px;">
+        <pre class="mermaid text-xs">
+erDiagram
+    categories ||--o{ towers : "categorizes"
+    categories ||--o{ monkey_knowledge : "groups"
+    towers ||--o{ tower_upgrades : "has"
+    upgrade_paths ||--o{ tower_upgrades : "defines"
+    towers ||--o{ tower_damage_types : "deals"
+    damage_types ||--o{ tower_damage_types : "typed_by"
+    heroes ||--o{ hero_levels : "progresses"
+    heroes ||--o{ hero_skins : "wears"
+    bloons ||--o{ bloon_immunities : "resists"
+    damage_types ||--o{ bloon_immunities : "blocked_by"
+    game_rounds ||--o{ round_bloon_spawns : "spawns"
+    bloons ||--o{ round_bloon_spawns : "appears_in"
+    maps {
+        int map_id PK
+        string name UK
+        string difficulty
+    }
+    game_modes {
+        int mode_id PK
+        string mode_name UK
+        int end_round
+    }
+        </pre>
+      </div>
+    </div>
+
     <!-- Visual ERD Cards for all 16 tables -->
     <h2 class="text-lg font-bold text-white pt-4">Relational Schema Entity Catalog (16 Tables)</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-mono">
@@ -248,5 +297,34 @@
 
     </div>
   </div>
+  <script type="text/javascript" src="https://viewer.diagrams.net/js/viewer-static.min.js"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: false, theme: 'dark' });
+    window._renderMermaid = async () => {
+      if (!window._mermaidDone) {
+        await mermaid.run({ querySelector: '.mermaid' });
+        window._mermaidDone = true;
+      }
+    };
+  </script>
+  <script>
+    function showErdMode(mode) {
+      const d = document.getElementById('erd-drawio-container');
+      const m = document.getElementById('erd-mermaid-container');
+      const bd = document.getElementById('btn-erd-drawio');
+      const bm = document.getElementById('btn-erd-mermaid');
+      if (mode === 'drawio') {
+        d.classList.remove('hidden'); m.classList.add('hidden');
+        bd.className = 'px-3 py-1.5 rounded-lg font-semibold bg-amber-500 text-slate-950';
+        bm.className = 'px-3 py-1.5 rounded-lg font-semibold bg-slate-800 text-slate-300 hover:text-white';
+      } else {
+        m.classList.remove('hidden'); d.classList.add('hidden');
+        bm.className = 'px-3 py-1.5 rounded-lg font-semibold bg-amber-500 text-slate-950';
+        bd.className = 'px-3 py-1.5 rounded-lg font-semibold bg-slate-800 text-slate-300 hover:text-white';
+        if (window._renderMermaid) window._renderMermaid();
+      }
+    }
+  </script>
 </body>
 </html>

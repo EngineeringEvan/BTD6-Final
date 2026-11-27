@@ -32,7 +32,7 @@
   > 
   > Similarly, our `UNIQUE` constraint prevents duplicate tower names. Attempting to add a second 'Dart Monkey' triggers MySQL Error 1062.
   > 
-  > For performance, we added B-tree indexes including `idx_towers_category`, `idx_upgrades_cost`, and `idx_spawns_round` to optimize round and damage lookup queries across our large dataset."
+  > For performance, we added B-tree indexes including `idx_towers_category`, `idx_upgrades_cost`, and `idx_spawns_round` to optimize round and damage lookup queries across our large dataset. Running `SHOW INDEX FROM round_bloon_spawns;` or `EXPLAIN SELECT * FROM round_bloon_spawns WHERE round_id = 63;` confirms MySQL uses `idx_spawns_round` instead of a full table scan."
 
 ---
 
@@ -58,13 +58,13 @@
   > 
   > For Requirement 6c, our views calculate real-time analytics. `vw_tower_upgrades_summary` computes the average and max upgrade cost across every tower.
   > 
-  > For Requirement 6d, we implemented two stored procedures. `sp_calculate_tower_cost` calculates the purchase price plus all 15 upgrade tiers. For the Super Monkey, the base cost is $2,500, upgrades total $1,057,200, giving a grand total investment of $1,059,700!
+  > For Requirement 6d, we implemented two stored procedures. `sp_calculate_tower_cost` calculates the purchase price plus all 15 upgrade tiers. For the Super Monkey, the base cost is $2,500, upgrades total $961,405, giving a grand total investment of $963,905!
   > 
   > Our second procedure, `sp_get_round_danger_report`, analyzes infamous rounds like Round 63, revealing the dense Ceramic rushes and active immunities."
 
 ---
 
-### Minute 4:15 - 5:45: Extra Credit (GUI, LLM Assistant & 2,397 Rows)
+### Minute 4:15 - 5:45: Extra Credit (GUI, LLM Assistant & 2,576 Rows)
 - **Action:**
   1. Click **Natural Language LLM (7b)** tab.
   2. Click pill: *"What bloons are immune to explosive damage?"* &rarr; Click **Ask AI**.
@@ -72,7 +72,7 @@
 - **Spoken:**
   > "Now for our Extra Credit features:
   > 
-  > First, **7d (+6%)**: we imported authentic BTD6 game data covering towers, all 360 upgrades, heroes, maps, and rounds 1 through 140, giving us **2,397 legitimate rows** in MySQL.
+  > First, **7d (+6%)**: we imported authentic BTD6 game data covering towers, all 360 upgrades, heroes, maps, and rounds 1 through 140, giving us **2,576 legitimate rows** in MySQL.
   > 
   > Second, **7b (+6%)**: in our GUI, we built a Natural Language LLM query engine. Users can ask questions in plain English—for example: *'What bloons are immune to explosive damage?'*
   > 

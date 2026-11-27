@@ -38,7 +38,12 @@ def index():
 
 @app.route("/erd")
 def erd_page():
-    return render_template("erd.html")
+    drawio_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "btd6_erd.drawio")
+    drawio_xml = ""
+    if os.path.exists(drawio_path):
+        with open(drawio_path, "r", encoding="utf-8") as f:
+            drawio_xml = f.read()
+    return render_template("erd.html", drawio_xml=drawio_xml)
 
 
 @app.route("/download-drawio")
@@ -177,6 +182,55 @@ def api_get_heroes():
         session.close()
 
 
+@app.route("/api/heroes", methods=["POST"])
+def api_create_hero():
+    data = request.get_json() or {}
+    session = SessionFactory()
+    try:
+        h = create_hero(
+            db=session,
+            name=data.get("name", "").strip(),
+            base_cost=int(data.get("base_cost", 0)),
+            leveling_speed=data.get("leveling_speed", "1.0x").strip(),
+            default_attack_type=data.get("default_attack_type", "Standard").strip(),
+            description=data.get("description")
+        )
+        return jsonify({"success": True, "hero_id": h.hero_id}), 201
+    except (IntegrityError, OperationalError) as e:
+        session.rollback()
+        return jsonify({"success": False, "error": str(e.orig)}), 400
+    except Exception as e:
+        session.rollback()
+        return jsonify({"success": False, "error": str(e)}), 500
+    finally:
+        session.close()
+
+
+@app.route("/api/heroes/<int:hero_id>", methods=["PUT"])
+def api_update_hero(hero_id):
+    data = request.get_json() or {}
+    session = SessionFactory()
+    try:
+        updated = update_hero(
+            db=session,
+            hero_id=hero_id,
+            base_cost=int(data["base_cost"]) if "base_cost" in data else None,
+            leveling_speed=data.get("leveling_speed"),
+            description=data.get("description")
+        )
+        if not updated:
+            return jsonify({"success": False, "error": "Hero not found"}), 404
+        return jsonify({"success": True, "hero_id": updated.hero_id})
+    except (IntegrityError, OperationalError) as e:
+        session.rollback()
+        return jsonify({"success": False, "error": str(e.orig)}), 400
+    except Exception as e:
+        session.rollback()
+        return jsonify({"success": False, "error": str(e)}), 500
+    finally:
+        session.close()
+
+
 @app.route("/api/heroes/<int:hero_id>", methods=["DELETE"])
 def api_delete_hero(hero_id):
     session = SessionFactory()
@@ -210,6 +264,55 @@ def api_get_bloons():
         session.close()
 
 
+@app.route("/api/bloons", methods=["POST"])
+def api_create_bloon():
+    data = request.get_json() or {}
+    session = SessionFactory()
+    try:
+        b = create_bloon(
+            db=session,
+            name=data.get("name", "").strip(),
+            speed=float(data.get("speed", 1.0)),
+            rbe=int(data.get("rbe", 1)),
+            is_camo_default=bool(data.get("is_camo_default", False)),
+            is_moab_class=bool(data.get("is_moab_class", False)),
+            is_boss=bool(data.get("is_boss", False))
+        )
+        return jsonify({"success": True, "bloon_id": b.bloon_id}), 201
+    except (IntegrityError, OperationalError) as e:
+        session.rollback()
+        return jsonify({"success": False, "error": str(e.orig)}), 400
+    except Exception as e:
+        session.rollback()
+        return jsonify({"success": False, "error": str(e)}), 500
+    finally:
+        session.close()
+
+
+@app.route("/api/bloons/<int:bloon_id>", methods=["PUT"])
+def api_update_bloon(bloon_id):
+    data = request.get_json() or {}
+    session = SessionFactory()
+    try:
+        updated = update_bloon(
+            db=session,
+            bloon_id=bloon_id,
+            speed=float(data["speed"]) if "speed" in data else None,
+            rbe=int(data["rbe"]) if "rbe" in data else None
+        )
+        if not updated:
+            return jsonify({"success": False, "error": "Bloon not found"}), 404
+        return jsonify({"success": True, "bloon_id": updated.bloon_id})
+    except (IntegrityError, OperationalError) as e:
+        session.rollback()
+        return jsonify({"success": False, "error": str(e.orig)}), 400
+    except Exception as e:
+        session.rollback()
+        return jsonify({"success": False, "error": str(e)}), 500
+    finally:
+        session.close()
+
+
 @app.route("/api/bloons/<int:bloon_id>", methods=["DELETE"])
 def api_delete_bloon(bloon_id):
     session = SessionFactory()
@@ -238,6 +341,54 @@ def api_get_maps():
             "number_of_exits": m.number_of_exits
         } for m in maps]
         return jsonify(out)
+    finally:
+        session.close()
+
+
+@app.route("/api/maps", methods=["POST"])
+def api_create_map():
+    data = request.get_json() or {}
+    session = SessionFactory()
+    try:
+        m = create_map(
+            db=session,
+            name=data.get("name", "").strip(),
+            difficulty=data.get("difficulty", "Beginner").strip(),
+            track_length_meters=float(data.get("track_length_meters", 100.0)),
+            number_of_entrances=int(data.get("number_of_entrances", 1)),
+            number_of_exits=int(data.get("number_of_exits", 1))
+        )
+        return jsonify({"success": True, "map_id": m.map_id}), 201
+    except (IntegrityError, OperationalError) as e:
+        session.rollback()
+        return jsonify({"success": False, "error": str(e.orig)}), 400
+    except Exception as e:
+        session.rollback()
+        return jsonify({"success": False, "error": str(e)}), 500
+    finally:
+        session.close()
+
+
+@app.route("/api/maps/<int:map_id>", methods=["PUT"])
+def api_update_map(map_id):
+    data = request.get_json() or {}
+    session = SessionFactory()
+    try:
+        updated = update_map(
+            db=session,
+            map_id=map_id,
+            difficulty=data.get("difficulty"),
+            track_length_meters=float(data["track_length_meters"]) if "track_length_meters" in data else None
+        )
+        if not updated:
+            return jsonify({"success": False, "error": "Map not found"}), 404
+        return jsonify({"success": True, "map_id": updated.map_id})
+    except (IntegrityError, OperationalError) as e:
+        session.rollback()
+        return jsonify({"success": False, "error": str(e.orig)}), 400
+    except Exception as e:
+        session.rollback()
+        return jsonify({"success": False, "error": str(e)}), 500
     finally:
         session.close()
 

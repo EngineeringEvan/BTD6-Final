@@ -1,0 +1,3630 @@
+{
+  "towers": {
+    "Dart Monkey": {
+      "cost": 200,
+      "range": 32.0,
+      "upgrades": {
+        "1_1": {
+          "name": "Sharp Shots",
+          "cost": 140,
+          "desc": "Can pop 1 extra Bloon per shot."
+        },
+        "1_2": {
+          "name": "Razor Sharp Shots",
+          "cost": 200,
+          "desc": "Can pop 2 more Bloons per shot."
+        },
+        "1_3": {
+          "name": "Spike-o-pult",
+          "cost": 320,
+          "desc": "Converts the Dart Monkey into a slower attacking Spike-o-pult that hurls large spiked balls. Each ball can pop lots of Bloons and rebounds off obstacles."
+        },
+        "1_4": {
+          "name": "Juggernaut",
+          "cost": 1800,
+          "desc": "Hurls a giant spiked ball that pops Lead and excels at crushing Ceramic and Fortified Bloons."
+        },
+        "1_5": {
+          "name": "Ultra-Juggernaut",
+          "cost": 15000,
+          "desc": "Gigantic spiked ball splits twice into 6 Juggernaut balls for even more destructive power against Ceramic, Fortified and Lead Bloons."
+        },
+        "2_1": {
+          "name": "Quick Shots",
+          "cost": 100,
+          "desc": "Shoots 15% faster."
+        },
+        "2_2": {
+          "name": "Very Quick Shots",
+          "cost": 190,
+          "desc": "Shoots 33% faster!"
+        },
+        "2_3": {
+          "name": "Triple Shot",
+          "cost": 450,
+          "desc": "Throws 3 darts at a time instead of 1."
+        },
+        "2_4": {
+          "name": "Super Monkey Fan Club",
+          "cost": 7200,
+          "desc": "Super Monkey Fan Club Ability: Converts up to 10 nearby Dart Monkeys including itself into Super Monkeys for 15 seconds. Regular attack speed also increased."
+        },
+        "2_5": {
+          "name": "Plasma Monkey Fan Club",
+          "cost": 45000,
+          "desc": "Elite membership of this club grants the Dart Monkeys even more power!"
+        },
+        "3_1": {
+          "name": "Long Range Darts",
+          "cost": 90,
+          "desc": "Makes the Dart Monkey shoot further than normal."
+        },
+        "3_2": {
+          "name": "Enhanced Eyesight",
+          "cost": 200,
+          "desc": "Shoots even further and can detect Camo Bloons."
+        },
+        "3_3": {
+          "name": "Crossbow",
+          "cost": 575,
+          "desc": "Uses a long range Crossbow that can pop 3 layers of Bloon for every hit."
+        },
+        "3_4": {
+          "name": "Sharp Shooter",
+          "cost": 2050,
+          "desc": "Sharp Shooter attacks faster and does powerful Crit shots every few shots that do a lot more damage."
+        },
+        "3_5": {
+          "name": "Crossbow Master",
+          "cost": 21500,
+          "desc": "Crossbow Master shoots really fast and devastates most Bloon types with ease."
+        }
+      }
+    },
+    "Boomerang Monkey": {
+      "cost": 315,
+      "range": 43.0,
+      "upgrades": {
+        "1_1": {
+          "name": "Improved Rangs",
+          "cost": 200,
+          "desc": "Can pop up to 8 Bloons per throw."
+        },
+        "1_2": {
+          "name": "Glaives",
+          "cost": 280,
+          "desc": "Throws glaives instead of boomerangs. Glaives are bigger and faster, hitting more Bloons with each throw."
+        },
+        "1_3": {
+          "name": "Glaive Ricochet",
+          "cost": 600,
+          "desc": "Glaives will bounce from Bloon to Bloon automatically and aggressively."
+        },
+        "1_4": {
+          "name": "M.O.A.R Glaives",
+          "cost": 2000,
+          "desc": "Multiple Object Advanced Ricochet greatly enhances the already extraordinary powers of the Glaive Ricochet Monkey."
+        },
+        "1_5": {
+          "name": "Glaive Lord",
+          "cost": 32500,
+          "desc": "Glaive Lord surrounds itself in 3 special glaives that shred anything that comes near. Glaive Lord's glaives now rip through MOAB-class Bloons, slowly tearing them apart from the inside."
+        },
+        "2_1": {
+          "name": "Faster Throwing",
+          "cost": 175,
+          "desc": "Throws boomerangs faster."
+        },
+        "2_2": {
+          "name": "Faster Rangs",
+          "cost": 250,
+          "desc": "Boomerangs fire and travel faster."
+        },
+        "2_3": {
+          "name": "Bionic Boomerang",
+          "cost": 1250,
+          "desc": "Replaces arm with a strong bionic arm that can throw boomerangs extremely fast and do more damage to MOAB class Bloons."
+        },
+        "2_4": {
+          "name": "Turbo Charge",
+          "cost": 4200,
+          "desc": "Turbo Charge ability: Makes this Monkey attack incredibly fast for 10 seconds."
+        },
+        "2_5": {
+          "name": "Perma Charge",
+          "cost": 35000,
+          "desc": "Perma Charge has permanent super fast attack speed. Ability increases the lethality even more."
+        },
+        "3_1": {
+          "name": "Long Range Rangs",
+          "cost": 100,
+          "desc": "Can throw boomerangs further than normal."
+        },
+        "3_2": {
+          "name": "Red Hot Rangs",
+          "cost": 300,
+          "desc": "Boomerangs now pop Frozen and Lead Bloons and do more damage to all."
+        },
+        "3_3": {
+          "name": "Kylie Boomerang",
+          "cost": 1300,
+          "desc": "Throws heavy Kylie boomerangs that follow a straight path instead of curved."
+        },
+        "3_4": {
+          "name": "MOAB Press",
+          "cost": 2700,
+          "desc": "Heavy Kylie boomerang hits MOAB-Class Bloons multiple times per throw and sometimes knocks them back a short way along the path."
+        },
+        "3_5": {
+          "name": "MOAB Domination",
+          "cost": 50000,
+          "desc": "Special knockback kylies trigger more often and do lots of extra damage."
+        }
+      }
+    },
+    "Bomb Shooter": {
+      "cost": 375,
+      "range": 40.0,
+      "upgrades": {
+        "1_1": {
+          "name": "Bigger Bombs",
+          "cost": 250,
+          "desc": "Shoots larger bombs, they have a larger blast area and more popping power."
+        },
+        "1_2": {
+          "name": "Heavy Bombs",
+          "cost": 650,
+          "desc": "Heavy duty bombs can smash through 2 layers of Bloon at once and pop more Bloons."
+        },
+        "1_3": {
+          "name": "Really Big Bombs",
+          "cost": 1100,
+          "desc": "Huge bombs deal greater damage in a large area and knock Bloons back along the path."
+        },
+        "1_4": {
+          "name": "Bloon Impact",
+          "cost": 2800,
+          "desc": "Explosions become so violent Bloons are stunned for a short time when they are hit. Range is increased and frags are even more effective."
+        },
+        "1_5": {
+          "name": "Bloon Crush",
+          "cost": 55000,
+          "desc": "Bloon shattering explosions do massive damage and can stun MOAB-Class Bloons."
+        },
+        "2_1": {
+          "name": "Faster Reload",
+          "cost": 250,
+          "desc": "Reloads faster."
+        },
+        "2_2": {
+          "name": "Missile Launcher",
+          "cost": 400,
+          "desc": "Exchanges bombs for missiles, which fire faster, fly faster, and increase range."
+        },
+        "2_3": {
+          "name": "MOAB Mauler",
+          "cost": 1000,
+          "desc": "MOAB Maulers do much more damage to MOAB-Class Bloons."
+        },
+        "2_4": {
+          "name": "MOAB Assassin",
+          "cost": 3450,
+          "desc": "Assassinate MOAB Ability: Special missile flies out and does massive damage to MOAB class Bloons. Regular attack range and MOAB-class damage also increased."
+        },
+        "2_5": {
+          "name": "MOAB Eliminator",
+          "cost": 26000,
+          "desc": "Massive damage to MOABs and Assassinate ability deals 6x damage with a short cooldown."
+        },
+        "3_1": {
+          "name": "Extra Range",
+          "cost": 200,
+          "desc": "Increases attack range."
+        },
+        "3_2": {
+          "name": "Frag Bombs",
+          "cost": 300,
+          "desc": "Explosions throw out sharp fragments that can pop more Bloons."
+        },
+        "3_3": {
+          "name": "Cluster Bombs",
+          "cost": 700,
+          "desc": "Throws out secondary bombs instead of sharp fragments every shot."
+        },
+        "3_4": {
+          "name": "Recursive Cluster",
+          "cost": 2500,
+          "desc": "Every second shot the cluster bombs send out more cluster bombs for even more destruction."
+        },
+        "3_5": {
+          "name": "Bomb Blitz",
+          "cost": 30000,
+          "desc": "Deals much more damage and gains the passive Bomb Storm Ability - when lives would be lost, the Bomb Storm automatically triggers, which destroys all but the biggest of Bloons."
+        }
+      }
+    },
+    "Tack Shooter": {
+      "cost": 260,
+      "range": 23.0,
+      "upgrades": {
+        "1_1": {
+          "name": "Faster Shooting",
+          "cost": 150,
+          "desc": "Shoots tacks faster."
+        },
+        "1_2": {
+          "name": "Even Faster Shooting",
+          "cost": 220,
+          "desc": "Shoots tacks even faster."
+        },
+        "1_3": {
+          "name": "Hot Shots",
+          "cost": 600,
+          "desc": "Shoots superhot tacks that do extra damage and can pop Lead Bloons."
+        },
+        "1_4": {
+          "name": "Ring of Fire",
+          "cost": 3500,
+          "desc": "Damages many more Bloons with a deadly ring of flame instead of tacks."
+        },
+        "1_5": {
+          "name": "Inferno Ring",
+          "cost": 45500,
+          "desc": "Deadly inferno of flame roasts Bloons into oblivion."
+        },
+        "2_1": {
+          "name": "Long Range Tacks",
+          "cost": 100,
+          "desc": "Tacks fly out further than normal."
+        },
+        "2_2": {
+          "name": "Super Range Tacks",
+          "cost": 225,
+          "desc": "Even longer range tacks that can pop more Bloons."
+        },
+        "2_3": {
+          "name": "Blade Shooter",
+          "cost": 550,
+          "desc": "Switches tacks out for ultra-sharp, high pierce blades that can shatter frozen Bloons."
+        },
+        "2_4": {
+          "name": "Blade Maelstrom",
+          "cost": 2700,
+          "desc": "Blade Maelstrom ability: Covers the area in a storm of blades."
+        },
+        "2_5": {
+          "name": "Super Maelstrom",
+          "cost": 15000,
+          "desc": "Even more powerful Maelstrom ability and lasts longer."
+        },
+        "3_1": {
+          "name": "More Tacks",
+          "cost": 150,
+          "desc": "Shoots 10 tacks instead of 8, plus increases Ring of Fire damage."
+        },
+        "3_2": {
+          "name": "Even More Tacks",
+          "cost": 150,
+          "desc": "Shoots out 12 tacks per shot and increases Ring of Fire damage further."
+        },
+        "3_3": {
+          "name": "Tack Sprayer",
+          "cost": 450,
+          "desc": "Sprays out 16 higher pierce tacks per volley."
+        },
+        "3_4": {
+          "name": "Overdrive",
+          "cost": 3200,
+          "desc": "Shoots incredibly fast."
+        },
+        "3_5": {
+          "name": "The Tack Zone",
+          "cost": 20000,
+          "desc": "Many, many tacks."
+        }
+      }
+    },
+    "Ice Monkey": {
+      "cost": 400,
+      "range": 20.0,
+      "upgrades": {
+        "1_1": {
+          "name": "Permafrost",
+          "cost": 150,
+          "desc": "Bloons move slowly even after thawing out."
+        },
+        "1_2": {
+          "name": "Cold Snap",
+          "cost": 350,
+          "desc": "Can freeze and pop Lead and Camo Bloons."
+        },
+        "1_3": {
+          "name": "Ice Shards",
+          "cost": 1500,
+          "desc": "Removes Camo and Regrow properties when damaging Bloons. Razor sharp shards fly out when Frozen Bloons pop."
+        },
+        "1_4": {
+          "name": "Embrittlement",
+          "cost": 2300,
+          "desc": "Can hit MOAB-class Bloons. All hit Bloons become brittle, taking extra damage while frozen, and losing Lead immunity for a short time."
+        },
+        "1_5": {
+          "name": "Super Brittle",
+          "cost": 28000,
+          "desc": "Bloons take huge damage while frozen, while Ice Shards rip through Ceramic Bloons like paper!"
+        },
+        "2_1": {
+          "name": "Enhanced Freeze",
+          "cost": 200,
+          "desc": "Attacks faster and freezes for longer."
+        },
+        "2_2": {
+          "name": "Deep Freeze",
+          "cost": 300,
+          "desc": "Increases pierce, freezes an extra layer and freeze lasts longer."
+        },
+        "2_3": {
+          "name": "Arctic Wind",
+          "cost": 2750,
+          "desc": "Gains a super cold aura that slows Bloons and freezes water nearby."
+        },
+        "2_4": {
+          "name": "Snowstorm",
+          "cost": 4750,
+          "desc": "Snowstorm Ability: Freezes all regular Bloons on screen, briefly freezes White, Zebra, and Camo, and slows MOAB-class."
+        },
+        "2_5": {
+          "name": "Absolute Zero",
+          "cost": 21000,
+          "desc": "Each attack freezes all Bloons everywhere for a short time. Snowstorm freezes all Bloon types for even longer while greatly increasing attack speed of all Ice Monkeys for the duration."
+        },
+        "3_1": {
+          "name": "Larger Radius",
+          "cost": 150,
+          "desc": "Larger freeze area."
+        },
+        "3_2": {
+          "name": "Re-Freeze",
+          "cost": 200,
+          "desc": "Can re-freeze Bloons that are already frozen."
+        },
+        "3_3": {
+          "name": "Cryo Cannon",
+          "cost": 1900,
+          "desc": "Rapidly shoots smaller ice bombs over longer range."
+        },
+        "3_4": {
+          "name": "Icicles",
+          "cost": 2750,
+          "desc": "Does bonus damage to MOAB-Class Bloons. Frozen Bloons grow sharp icicles that can pop Bloons that touch them."
+        },
+        "3_5": {
+          "name": "Icicle Impale",
+          "cost": 30000,
+          "desc": "Shoots huge icicle spikes that do huge damage to MOAB-Class Bloons and freezes them."
+        }
+      }
+    },
+    "Glue Gunner": {
+      "cost": 225,
+      "range": 46.0,
+      "upgrades": {
+        "1_1": {
+          "name": "Glue Soak",
+          "cost": 200,
+          "desc": "Glue soaks through all layers of Bloon."
+        },
+        "1_2": {
+          "name": "Corrosive Glue",
+          "cost": 300,
+          "desc": "Glued Bloons pop one layer every few seconds."
+        },
+        "1_3": {
+          "name": "Bloon Dissolver",
+          "cost": 2000,
+          "desc": "Can glue one additional Bloon per shot and solvents melt two layers every second."
+        },
+        "1_4": {
+          "name": "Bloon Liquefier",
+          "cost": 5000,
+          "desc": "Applies liquifying compounds that do 10 pops every second, and drops powerful acid onto the track after destroying a Bloon."
+        },
+        "1_5": {
+          "name": "The Bloon Solver",
+          "cost": 22500,
+          "desc": "Bloons a problem? Here's the solution."
+        },
+        "2_1": {
+          "name": "Bigger Globs",
+          "cost": 100,
+          "desc": "Can coat 2 Bloons per shot."
+        },
+        "2_2": {
+          "name": "Glue Splatter",
+          "cost": 970,
+          "desc": "Splatters glue across up to 5 Bloons per shot."
+        },
+        "2_3": {
+          "name": "Glue Hose",
+          "cost": 1950,
+          "desc": "Shoots glue 3x as fast and in a wider area!"
+        },
+        "2_4": {
+          "name": "Glue Strike",
+          "cost": 4000,
+          "desc": "Glue Strike Ability: Glues all Bloons on screen, removing Lead immunity, and causing them to take more damage from all sources while it lasts."
+        },
+        "2_5": {
+          "name": "Glue Storm",
+          "cost": 16000,
+          "desc": "Glue Storm Ability: Pelts the whole screen with glue for 20 seconds."
+        },
+        "3_1": {
+          "name": "Stickier Glue",
+          "cost": 280,
+          "desc": "Makes glue effect last much longer."
+        },
+        "3_2": {
+          "name": "Stronger Glue",
+          "cost": 400,
+          "desc": "Slows down Bloons even more."
+        },
+        "3_3": {
+          "name": "MOAB Glue",
+          "cost": 3600,
+          "desc": "Improved glue formula allows it to stick to MOAB-Class Bloons."
+        },
+        "3_4": {
+          "name": "Relentless Glue",
+          "cost": 4000,
+          "desc": "When a glued Bloon is popped, nearby Bloons are stunned."
+        },
+        "3_5": {
+          "name": "Super Glue",
+          "cost": 24000,
+          "desc": "Glue so strong it temporarily immobilizes all affected Bloons!"
+        }
+      }
+    },
+    "Sniper Monkey": {
+      "cost": 350,
+      "range": 20.0,
+      "upgrades": {
+        "1_1": {
+          "name": "Full Metal Jacket",
+          "cost": 350,
+          "desc": "Shots pop through 4 layers of Bloon, and both bullets and shrapnel can pop Lead and Frozen Bloons."
+        },
+        "1_2": {
+          "name": "Large Calibre",
+          "cost": 1300,
+          "desc": "Shots can pop through 7 layers of Bloon."
+        },
+        "1_3": {
+          "name": "Deadly Precision",
+          "cost": 2200,
+          "desc": "20 damage per shot, plus bonus damage to ceramics."
+        },
+        "1_4": {
+          "name": "Maim MOAB",
+          "cost": 6300,
+          "desc": "Deals much more damage and projectiles immobilize MOAB-Class Bloons for a short time."
+        },
+        "1_5": {
+          "name": "Cripple MOAB",
+          "cost": 32000,
+          "desc": "Crippled MOABs are immobilized for longer and take extra damage from all other attacks."
+        },
+        "2_1": {
+          "name": "Night Vision Goggles",
+          "cost": 250,
+          "desc": "Allows Sniper to detect and do an additional 2 damage to Camo Bloons."
+        },
+        "2_2": {
+          "name": "Shrapnel Shot",
+          "cost": 450,
+          "desc": "Damaged Bloons spray out a cone of sharp shrapnel."
+        },
+        "2_3": {
+          "name": "Bouncing Bullet",
+          "cost": 2100,
+          "desc": "Shots bounce to new targets up to 2 times."
+        },
+        "2_4": {
+          "name": "Supply Drop",
+          "cost": 7600,
+          "desc": "Supply Drop Ability: drops a crate full of cash. Activates Supply Drop for other Snipers. Regular attack also damages Lead Bloons and increases Shrapnel popping power."
+        },
+        "2_5": {
+          "name": "Elite Sniper",
+          "cost": 12000,
+          "desc": "Supply drop gives much more cash. Grants Elite targeting prio and faster reload to all snipers."
+        },
+        "3_1": {
+          "name": "Fast Firing",
+          "cost": 450,
+          "desc": "Shoots faster than normal."
+        },
+        "3_2": {
+          "name": "Even Faster Firing",
+          "cost": 450,
+          "desc": "Shoots even faster!"
+        },
+        "3_3": {
+          "name": "Semi-Automatic",
+          "cost": 2700,
+          "desc": "Attacks 3x as fast!"
+        },
+        "3_4": {
+          "name": "Full Auto Rifle",
+          "cost": 4100,
+          "desc": "Fully automatic weapon with incredible popping power."
+        },
+        "3_5": {
+          "name": "Elite Defender",
+          "cost": 14900,
+          "desc": "Fires super fast and does more damage to MOAB-class Bloons. Fires faster the further the Bloons are along the track. Gains 4x attack speed briefly on losing lives."
+        }
+      }
+    },
+    "Monkey Sub": {
+      "cost": 325,
+      "range": 42.0,
+      "upgrades": {
+        "1_1": {
+          "name": "Longer Range",
+          "cost": 130,
+          "desc": "Increases attack range."
+        },
+        "1_2": {
+          "name": "Advanced Intel",
+          "cost": 500,
+          "desc": "Allows long range targeting of Bloons in radius of your other towers."
+        },
+        "1_3": {
+          "name": "Submerge and Support",
+          "cost": 700,
+          "desc": "Adds Submerge targeting option that permanently reveals Camo Bloons in its radius but does not attack while submerged."
+        },
+        "1_4": {
+          "name": "Bloontonium Reactor",
+          "cost": 2400,
+          "desc": "Submerge to detect Camo, pop Bloons and reduce ability cooldowns of nearby water-based Monkeys by 15%."
+        },
+        "1_5": {
+          "name": "Energizer",
+          "cost": 28000,
+          "desc": "Reduces ability cooldowns everywhere by 20% and by 40% for Water based Monkeys. While in radius, Heroes earn XP 50% faster."
+        },
+        "2_1": {
+          "name": "Barbed Darts",
+          "cost": 450,
+          "desc": "Sub's darts can pop an additional 3 Bloons. Enhances pierce of other weapons."
+        },
+        "2_2": {
+          "name": "Heat-tipped Darts",
+          "cost": 300,
+          "desc": "Heat tipped darts allow the Monkey Sub to pop Frozen and Lead Bloons."
+        },
+        "2_3": {
+          "name": "Ballistic Missile",
+          "cost": 1350,
+          "desc": "Fires missiles at targets within range. Missiles fly over walls and deal extra damage to MOABs and Ceramics."
+        },
+        "2_4": {
+          "name": "First Strike Capability",
+          "cost": 13000,
+          "desc": "First Strike Ability: A devastating missile strike targeting the largest Bloon on screen, plus splash damage."
+        },
+        "2_5": {
+          "name": "Pre-emptive Strike",
+          "cost": 29000,
+          "desc": "Automatically triggers a powerful missile attack whenever MOAB-Class Bloon spawns from the Bloon entrance."
+        },
+        "3_1": {
+          "name": "Twin Guns",
+          "cost": 450,
+          "desc": "Added twin gun doubles attack speed, and enhances attack speed of other weapons."
+        },
+        "3_2": {
+          "name": "Airburst Darts",
+          "cost": 1000,
+          "desc": "Airburst darts split into 3 on impact for massive popping power."
+        },
+        "3_3": {
+          "name": "Triple Guns",
+          "cost": 1100,
+          "desc": "Adds a third gun for even faster firing."
+        },
+        "3_4": {
+          "name": "Armor Piercing Darts",
+          "cost": 2500,
+          "desc": "Special AP darts gain increased damage and popping power, plus additional damage to Fortified and MOAB class Bloons."
+        },
+        "3_5": {
+          "name": "Sub Commander",
+          "cost": 25000,
+          "desc": "Adds extra pierce and damage to Commander and all Subs in its radius."
+        }
+      }
+    },
+    "Monkey Buccaneer": {
+      "cost": 400,
+      "range": 60.0,
+      "upgrades": {
+        "1_1": {
+          "name": "Faster Shooting",
+          "cost": 275,
+          "desc": "All weapons on board shoot faster."
+        },
+        "1_2": {
+          "name": "Double Shot",
+          "cost": 425,
+          "desc": "Increases ship weapons fired."
+        },
+        "1_3": {
+          "name": "Destroyer",
+          "cost": 3350,
+          "desc": "Attacks super duper fast!"
+        },
+        "1_4": {
+          "name": "Aircraft Carrier",
+          "cost": 8000,
+          "desc": "Launches waves of fighter planes that strafe their targets and fire missiles at MOAB class Bloons."
+        },
+        "1_5": {
+          "name": "Carrier Flagship",
+          "cost": 26000,
+          "desc": "Does extra damage. Can place other Monkeys on the upper decks of the ship and increases attack speed of all water based Monkeys and Monkey Aces."
+        },
+        "2_1": {
+          "name": "Grape Shot",
+          "cost": 550,
+          "desc": "Adds a spray of 5 sharpened grapes to the ship."
+        },
+        "2_2": {
+          "name": "Hot Shot",
+          "cost": 500,
+          "desc": "Burning hot grape shot can pop Lead Bloons and set Bloons on fire."
+        },
+        "2_3": {
+          "name": "Cannon Ship",
+          "cost": 900,
+          "desc": "Adds a powerful cannon that shoots out powerful bombs."
+        },
+        "2_4": {
+          "name": "Monkey Pirates",
+          "cost": 3900,
+          "desc": "Adds 2 cannons to the ship and attacks do more damage. MOAB Takedown Ability: harpoons a MOAB class Bloon and brings it down."
+        },
+        "2_5": {
+          "name": "Pirate Lord",
+          "cost": 29000,
+          "desc": "Greatly improved power and can shoot many grappling hooks at once, plundering extra cash from each MOAB-class Bloon taken down."
+        },
+        "3_1": {
+          "name": "Long Range",
+          "cost": 200,
+          "desc": "Much longer range, and projectiles fly faster and pierce more."
+        },
+        "3_2": {
+          "name": "Crow's Nest",
+          "cost": 350,
+          "desc": "Allows the ship to hit Camo Bloons."
+        },
+        "3_3": {
+          "name": "Merchantman",
+          "cost": 2400,
+          "desc": "Generates cash each round automatically, and deals more damage when over 10,000 saved cash."
+        },
+        "3_4": {
+          "name": "Favored Trades",
+          "cost": 5500,
+          "desc": "Attacks faster and deals more damage when over 50,000 saved cash. Generates lots of money per round. Monkeys in radius have increased sell value."
+        },
+        "3_5": {
+          "name": "Trade Empire",
+          "cost": 23000,
+          "desc": "Generates more cash per round. Grants up to 20 Merchantmen bonus damage and an income bonus that increases with every Merchantman owned up to 20 times."
+        }
+      }
+    },
+    "Monkey Ace": {
+      "cost": 800,
+      "range": 22.0,
+      "upgrades": {
+        "1_1": {
+          "name": "Rapid Fire",
+          "cost": 450,
+          "desc": "Shoots faster than normal."
+        },
+        "1_2": {
+          "name": "Lots More Darts",
+          "cost": 550,
+          "desc": "Shoots 12 darts at a time."
+        },
+        "1_3": {
+          "name": "Fighter Plane",
+          "cost": 1000,
+          "desc": "Flies fast and launches anti-MOAB missiles."
+        },
+        "1_4": {
+          "name": "Operation: Dart Storm",
+          "cost": 3300,
+          "desc": "Shoots 16 darts per volley, and twice as fast."
+        },
+        "1_5": {
+          "name": "Sky Shredder",
+          "cost": 42500,
+          "desc": "The Bloons will wish they had never come."
+        },
+        "2_1": {
+          "name": "Exploding Pineapple",
+          "cost": 200,
+          "desc": "Drops pineapples to the ground that explode violently after a few seconds. Ace's explosive attacks are improved."
+        },
+        "2_2": {
+          "name": "Spy Plane",
+          "cost": 350,
+          "desc": "Allows Monkey Ace to hit Camo Bloons and do more damage to them."
+        },
+        "2_3": {
+          "name": "Bomber Ace",
+          "cost": 900,
+          "desc": "Drops a line of bombs when crossing the Bloon track."
+        },
+        "2_4": {
+          "name": "Ground Zero",
+          "cost": 16000,
+          "desc": "Bomb damage increased significantly. Ground Zero Ability: Drops a huge bomb that destroys most things on screen."
+        },
+        "2_5": {
+          "name": "Tsar Bomba",
+          "cost": 26000,
+          "desc": "A very, very large bomb. Someone put a stop to this craziness!"
+        },
+        "3_1": {
+          "name": "Sharper Darts",
+          "cost": 500,
+          "desc": "Darts can pop 8 Bloons each."
+        },
+        "3_2": {
+          "name": "Centered Path",
+          "cost": 550,
+          "desc": "New central flight path for maximum map coverage."
+        },
+        "3_3": {
+          "name": "Neva-Miss Targeting",
+          "cost": 2550,
+          "desc": "Darts automatically seek out and pop Bloons by themselves."
+        },
+        "3_4": {
+          "name": "Spectre",
+          "cost": 23400,
+          "desc": "Rapidly fires darts and bombs, dominating most Bloon types easily."
+        },
+        "3_5": {
+          "name": "Flying Fortress",
+          "cost": 90000,
+          "desc": "This is a BIG plane."
+        }
+      }
+    },
+    "Heli Pilot": {
+      "cost": 1500,
+      "range": 22.0,
+      "upgrades": {
+        "1_1": {
+          "name": "Quad Darts",
+          "cost": 800,
+          "desc": "Shoots 4 darts per volley instead of 2."
+        },
+        "1_2": {
+          "name": "Pursuit",
+          "cost": 500,
+          "desc": "A new targeting option enables Heli to seek and pursue the Bloons automatically."
+        },
+        "1_3": {
+          "name": "Razor Rotors",
+          "cost": 1450,
+          "desc": "Razor Rotor blades rip up Bloons on contact, including Lead and Frozen Bloons."
+        },
+        "1_4": {
+          "name": "Apache Dartship",
+          "cost": 20000,
+          "desc": "Adds a large missile array and powerful machine guns."
+        },
+        "1_5": {
+          "name": "Apache Prime",
+          "cost": 45000,
+          "desc": "The Apache Prime leaves most Bloons wishing they'd never been inflated."
+        },
+        "2_1": {
+          "name": "Bigger Jets",
+          "cost": 300,
+          "desc": "Powerful jets make Heli move much faster."
+        },
+        "2_2": {
+          "name": "IFR",
+          "cost": 600,
+          "desc": "Allows Heli Pilot to detect and shoot Camo Bloons."
+        },
+        "2_3": {
+          "name": "Downdraft",
+          "cost": 3500,
+          "desc": "Blows Bloons away from the Heli, back toward the entrance."
+        },
+        "2_4": {
+          "name": "Support Chinook",
+          "cost": 9500,
+          "desc": "Blows back many more Bloons and gains abilities: Drops lives and cash crates, and can pick up and redeploy most Monkey types."
+        },
+        "2_5": {
+          "name": "Special Poperations",
+          "cost": 30000,
+          "desc": "Deploys a powerful special Monkey Marine with a machine gun."
+        },
+        "3_1": {
+          "name": "Faster Darts",
+          "cost": 250,
+          "desc": "Darts are propelled much faster through the air."
+        },
+        "3_2": {
+          "name": "Faster Firing",
+          "cost": 350,
+          "desc": "Faster attack speed for all Heli attacks."
+        },
+        "3_3": {
+          "name": "MOAB Shove",
+          "cost": 3400,
+          "desc": "Can collide with and shove MOAB-class Bloons, reversing or slowing their movement. Shove is amplified by Bigger Jets and IFR upgrades."
+        },
+        "3_4": {
+          "name": "Comanche Defense",
+          "cost": 8500,
+          "desc": "Automatically calls in mini Comanches when they're most needed."
+        },
+        "3_5": {
+          "name": "Comanche Commander",
+          "cost": 35000,
+          "desc": "Upgraded weapons. Also automatically calls in 3 more Comanches. Permanently."
+        }
+      }
+    },
+    "Mortar Monkey": {
+      "cost": 600,
+      "range": 30.0,
+      "upgrades": {
+        "1_1": {
+          "name": "Bigger Blast",
+          "cost": 300,
+          "desc": "Bigger shells deliver a bigger blast radius."
+        },
+        "1_2": {
+          "name": "Bloon Buster",
+          "cost": 500,
+          "desc": "Smash through 3 layers of Bloons at once!"
+        },
+        "1_3": {
+          "name": "Shell Shock",
+          "cost": 825,
+          "desc": "Blast shockwave stuns Bloons at impact, pops bloons in a wider area, and increases Burny Stuff damage."
+        },
+        "1_4": {
+          "name": "The Big One",
+          "cost": 7000,
+          "desc": "Devastating explosions pop 10 layers. Increases Burny Stuff damage further."
+        },
+        "1_5": {
+          "name": "The Biggest One",
+          "cost": 36000,
+          "desc": "Blasts deeply through Bloons and layers over a huge area, plus powerful Burny Stuff damage."
+        },
+        "2_1": {
+          "name": "Faster Reload",
+          "cost": 400,
+          "desc": "Increases the attack speed of the Mortar."
+        },
+        "2_2": {
+          "name": "Rapid Reload",
+          "cost": 500,
+          "desc": "Even faster reload."
+        },
+        "2_3": {
+          "name": "Heavy Shells",
+          "cost": 900,
+          "desc": "Heavy shells do extra damage to Ceramic, Lead, Fortified, MOABs, and stunned Bloons. Attacks faster and can also pop Black Bloons."
+        },
+        "2_4": {
+          "name": "Artillery Battery",
+          "cost": 6500,
+          "desc": "Bombardment Ability: Unleashes a rapid fire attack in a slightly wider area. Upgrades to 3 barrels for incredibly fast attacks."
+        },
+        "2_5": {
+          "name": "Pop and Awe",
+          "cost": 38000,
+          "desc": "Pop and Awe has permanent rapid attack speed. Pop and Awe Ability: rains explosions over the whole screen, damaging Bloons and stunning them periodically."
+        },
+        "3_1": {
+          "name": "Increased Accuracy",
+          "cost": 200,
+          "desc": "Makes the shots more accurate, enough to hit Camo Bloons!"
+        },
+        "3_2": {
+          "name": "Burny Stuff",
+          "cost": 400,
+          "desc": "Damaged Bloons are set ablaze momentarily with each hit."
+        },
+        "3_3": {
+          "name": "Signal Flare",
+          "cost": 1100,
+          "desc": "Camo Bloons popped by flares lose their camouflage permanently."
+        },
+        "3_4": {
+          "name": "Shattering Shells",
+          "cost": 9500,
+          "desc": "Shattering shells strip special Bloon properties off all but the biggest bloons. Burny stuff melts through 5 layers with each shot and burns MOAB-class Bloons for extra damage."
+        },
+        "3_5": {
+          "name": "Blooncineration",
+          "cost": 40000,
+          "desc": "Superhot burny stuff that incinerates MOAB-Class Bloons with ease."
+        }
+      }
+    },
+    "Dartling Gunner": {
+      "cost": 850,
+      "range": 20.0,
+      "upgrades": {
+        "1_1": {
+          "name": "Focused Firing",
+          "cost": 300,
+          "desc": "Increases accuracy of the Dartling Gun."
+        },
+        "1_2": {
+          "name": "Laser Shock",
+          "cost": 900,
+          "desc": "Laser tipped shots shock Bloons into popping again 1 second after being struck."
+        },
+        "1_3": {
+          "name": "Laser Cannon",
+          "cost": 3000,
+          "desc": "Rapidly fires much more powerful laser blasts that can pop Frozen Bloons, and deal increased MOAB damage."
+        },
+        "1_4": {
+          "name": "Plasma Accelerator",
+          "cost": 11750,
+          "desc": "Concentrates a powerful beam of energy to a single point."
+        },
+        "1_5": {
+          "name": "Ray of Doom",
+          "cost": 75000,
+          "desc": "Creates a solid line of annihilation. You can erase most Bloons at your leisure."
+        },
+        "2_1": {
+          "name": "Advanced Targeting",
+          "cost": 250,
+          "desc": "Allows Dartling Gunner to hit Camo Bloons."
+        },
+        "2_2": {
+          "name": "Faster Barrel Spin",
+          "cost": 950,
+          "desc": "Makes gun fire much faster."
+        },
+        "2_3": {
+          "name": "Hydra Rocket Pods",
+          "cost": 4500,
+          "desc": "Shoots depleted bloontonium missiles that can damage all Bloon types and trigger multiple explosions."
+        },
+        "2_4": {
+          "name": "Rocket Storm",
+          "cost": 5000,
+          "desc": "Rocket Storm ability: Launches a powerful storm of rockets in a wide cone."
+        },
+        "2_5": {
+          "name": "M.A.D",
+          "cost": 65000,
+          "desc": "MOAB Assured Destroyer. Slower firing mega missiles deal extreme damage to MOAB-class Bloons."
+        },
+        "3_1": {
+          "name": "Faster Swivel",
+          "cost": 150,
+          "desc": "Barrel can swivel much faster."
+        },
+        "3_2": {
+          "name": "Powerful Darts",
+          "cost": 1200,
+          "desc": "Darts move faster, can pop frozen Bloons and can pop 3 Bloons each."
+        },
+        "3_3": {
+          "name": "Buckshot",
+          "cost": 3000,
+          "desc": "Shoots blasts of deadly buckshot instead of darts."
+        },
+        "3_4": {
+          "name": "Bloon Area Denial System",
+          "cost": 12000,
+          "desc": "4-barreled auto-cannon that can be set to attack automatically."
+        },
+        "3_5": {
+          "name": "Bloon Exclusion Zone",
+          "cost": 58000,
+          "desc": "Upgraded to 6 barrels and massively increased damage. Bloons are excluded from existence."
+        }
+      }
+    },
+    "Wizard Monkey": {
+      "cost": 250,
+      "range": 40.0,
+      "upgrades": {
+        "1_1": {
+          "name": "Guided Magic",
+          "cost": 175,
+          "desc": "Magic shots last longer and seek out the Bloons, even behind cover."
+        },
+        "1_2": {
+          "name": "Arcane Blast",
+          "cost": 450,
+          "desc": "Bigger, more powerful magic blasts pop through 2 layers of Bloon."
+        },
+        "1_3": {
+          "name": "Arcane Mastery",
+          "cost": 1450,
+          "desc": "Faster attacks with increased range, damage, and popping power."
+        },
+        "1_4": {
+          "name": "Arcane Spike",
+          "cost": 10000,
+          "desc": "Faster firing magic does huge damage to most Bloon types, especially to MOABs."
+        },
+        "1_5": {
+          "name": "Archmage",
+          "cost": 32000,
+          "desc": "A true master of magical wizardry. Attacks faster and does more damage to MOAB-class Bloons."
+        },
+        "2_1": {
+          "name": "Fireball",
+          "cost": 300,
+          "desc": "Every few seconds casts an explosive fireball spell."
+        },
+        "2_2": {
+          "name": "Wall of Fire",
+          "cost": 800,
+          "desc": "Creates a super hot wall of fire across the track to roast the Bloons as they pass."
+        },
+        "2_3": {
+          "name": "Dragon's Breath",
+          "cost": 3300,
+          "desc": "Spews endless flames at nearby Bloons and enhances Fireball and Wall of Fire."
+        },
+        "2_4": {
+          "name": "Summon Phoenix",
+          "cost": 6000,
+          "desc": "Summon Phoenix ability: Powerful phoenix wreaks Bloon havoc for 20 seconds."
+        },
+        "2_5": {
+          "name": "Wizard Lord Phoenix",
+          "cost": 50000,
+          "desc": "Wizard Lord becomes a master of the flame, turning into a super powerful Lava Phoenix for a short time."
+        },
+        "3_1": {
+          "name": "Intense Magic",
+          "cost": 300,
+          "desc": "More powerful magic shots move faster and can pop more Bloons."
+        },
+        "3_2": {
+          "name": "Monkey Sense",
+          "cost": 300,
+          "desc": "Increases range slightly and allows the Wizard to hit Camo Bloons."
+        },
+        "3_3": {
+          "name": "Shimmer",
+          "cost": 1500,
+          "desc": "Gains a dark magic attack that periodically reveals location of all nearby Camo Bloons permanently."
+        },
+        "3_4": {
+          "name": "Necromancer: Unpopped Army",
+          "cost": 2800,
+          "desc": "Reanimate recently popped enemies as servants that can destroy Bloons of any type."
+        },
+        "3_5": {
+          "name": "Prince of Darkness",
+          "cost": 26500,
+          "desc": "Reanimate even more powerful Bloon servants to obliterate the enemy and enhances all other Necromancers."
+        }
+      }
+    },
+    "Super Monkey": {
+      "cost": 2500,
+      "range": 50.0,
+      "upgrades": {
+        "1_1": {
+          "name": "Laser Blasts",
+          "cost": 2000,
+          "desc": "Shoots powerful blasts of laser instead of darts."
+        },
+        "1_2": {
+          "name": "Plasma Blasts",
+          "cost": 2500,
+          "desc": "Plasma vaporizes almost everything it touches."
+        },
+        "1_3": {
+          "name": "Sun Avatar",
+          "cost": 20000,
+          "desc": "Channels power from the core of the Sun."
+        },
+        "1_4": {
+          "name": "Sun Temple",
+          "cost": 100000,
+          "desc": "Tower sacrifices enhance and modify the Temple's attacks."
+        },
+        "1_5": {
+          "name": "True Sun God",
+          "cost": 500000,
+          "desc": "Tremble before the AWESOME power of the TRUE Sun God!!"
+        },
+        "2_1": {
+          "name": "Super Range",
+          "cost": 1500,
+          "desc": "Super Monkeys need Super Range."
+        },
+        "2_2": {
+          "name": "Epic Range",
+          "cost": 1900,
+          "desc": "Why settle for super when you can have EPIC?"
+        },
+        "2_3": {
+          "name": "Robo Monkey",
+          "cost": 7500,
+          "desc": "Half Super Monkey, half killer robot of death. Shoots from 2 guns at once and can crit!"
+        },
+        "2_4": {
+          "name": "Tech Terror",
+          "cost": 25000,
+          "desc": "Annihilation ability: Destroys most Bloons completely and utterly within blast radius."
+        },
+        "2_5": {
+          "name": "The Anti-Bloon",
+          "cost": 70000,
+          "desc": "<Program Directive> <Eradicate Bloons> <INITIATE>"
+        },
+        "3_1": {
+          "name": "Knockback",
+          "cost": 3000,
+          "desc": "Bloons get pushed backwards or slowed after each hit."
+        },
+        "3_2": {
+          "name": "Ultravision",
+          "cost": 1200,
+          "desc": "Enables Super Monkey to shoot slightly further, see and do more damage to Camo Bloons."
+        },
+        "3_3": {
+          "name": "Dark Knight",
+          "cost": 5600,
+          "desc": "Dark blades increase knockback and pierce and deal extra damage to MOAB-class Bloons. Gains Darkshift ability to shift to a nearby location."
+        },
+        "3_4": {
+          "name": "Dark Champion",
+          "cost": 55555,
+          "desc": "Champion's dark blades excel at puncturing and ruining all Bloon types. Darkshift ability extends mapwide."
+        },
+        "3_5": {
+          "name": "Legend of the Night",
+          "cost": 165650,
+          "desc": "We turn to him, when all hope is lost..."
+        }
+      }
+    },
+    "Ninja Monkey": {
+      "cost": 400,
+      "range": 40.0,
+      "upgrades": {
+        "1_1": {
+          "name": "Ninja Discipline",
+          "cost": 350,
+          "desc": "Increases attack speed."
+        },
+        "1_2": {
+          "name": "Sharp Shurikens",
+          "cost": 350,
+          "desc": "Shurikens can pop 4 Bloons each."
+        },
+        "1_3": {
+          "name": "Double Shot",
+          "cost": 900,
+          "desc": "Throws 2 shurikens at once."
+        },
+        "1_4": {
+          "name": "Bloonjitsu",
+          "cost": 2750,
+          "desc": "Throws 5 shurikens at once!"
+        },
+        "1_5": {
+          "name": "Grandmaster Ninja",
+          "cost": 35000,
+          "desc": "Throws incredibly fast, 8 shurikens per shot!"
+        },
+        "2_1": {
+          "name": "Distraction",
+          "cost": 250,
+          "desc": "Some Bloons will become distracted and move backwards."
+        },
+        "2_2": {
+          "name": "Counter-Espionage",
+          "cost": 400,
+          "desc": "Ninja attacks can strip camo from Bloons they damage."
+        },
+        "2_3": {
+          "name": "Shinobi Tactics",
+          "cost": 1200,
+          "desc": "Increases attack speed and pierce of nearby Ninjas. Stacks 20 times."
+        },
+        "2_4": {
+          "name": "Bloon Sabotage",
+          "cost": 5200,
+          "desc": "Sabotage ability: Lasts 15 seconds. During the sabotage, all Bloons move at half speed."
+        },
+        "2_5": {
+          "name": "Grand Saboteur",
+          "cost": 22000,
+          "desc": "Ability duration is longer and buffs Shinobi while active, and MOAB-Class Bloons spawn with less health during the sabotage."
+        },
+        "3_1": {
+          "name": "Seeking Shuriken",
+          "cost": 300,
+          "desc": "Increases attack range and shurikens will seek out and pop Bloons automatically."
+        },
+        "3_2": {
+          "name": "Caltrops",
+          "cost": 450,
+          "desc": "Throws out spiked caltrops onto the track nearby."
+        },
+        "3_3": {
+          "name": "Flash Bomb",
+          "cost": 2250,
+          "desc": "Combination attack! Alternates flash bombs that stun many Bloons and shuriken deal increased damage to stunned targets."
+        },
+        "3_4": {
+          "name": "Sticky Bomb",
+          "cost": 5000,
+          "desc": "Throws powerful timed charges at MOAB-Class Bloons."
+        },
+        "3_5": {
+          "name": "Master Bomber",
+          "cost": 40000,
+          "desc": "One Monkey MOAB demolition machine."
+        }
+      }
+    },
+    "Alchemist": {
+      "cost": 550,
+      "range": 45.0,
+      "upgrades": {
+        "1_1": {
+          "name": "Larger Potions",
+          "cost": 250,
+          "desc": "Potions splash over more Bloons in a larger area."
+        },
+        "1_2": {
+          "name": "Acidic Mixture Dip",
+          "cost": 350,
+          "desc": "Throws a helpful potion at nearby Monkeys that allows them to pop Lead Bloons and do extra damage to Ceramic and MOAB-class Bloons. Wears off after several attacks."
+        },
+        "1_3": {
+          "name": "Berserker Brew",
+          "cost": 1400,
+          "desc": "Throws special brew to a nearby Monkey giving it increased damage, range, and attack speed briefly. Multiple Monkeys can be buffed at once."
+        },
+        "1_4": {
+          "name": "Stronger Stimulant",
+          "cost": 2850,
+          "desc": "Extra strong berserker brew has even more powerful effect on the target. Lasts even longer."
+        },
+        "1_5": {
+          "name": "Permanent Brew",
+          "cost": 48000,
+          "desc": "Berserker brew becomes PERMANENT on Monkeys who drink it."
+        },
+        "2_1": {
+          "name": "Stronger Acid",
+          "cost": 250,
+          "desc": "Acid potions dissolve Bloons faster."
+        },
+        "2_2": {
+          "name": "Perishing Potions",
+          "cost": 475,
+          "desc": "Attack potions deal more damage to MOAB-class Bloons and strip Fortified off smaller Bloons. Buff potions last longer."
+        },
+        "2_3": {
+          "name": "Unstable Concoction",
+          "cost": 2800,
+          "desc": "Coats MOAB-Class in an explosive substance that causes a large explosion when they are popped."
+        },
+        "2_4": {
+          "name": "Transforming Tonic",
+          "cost": 4200,
+          "desc": "Transformation ability: Turns Alchemist into powerful attack Monster for 20 seconds."
+        },
+        "2_5": {
+          "name": "Total Transformation",
+          "cost": 45000,
+          "desc": "Transforms five Monkeys nearby into crazy attack monsters for 20 seconds."
+        },
+        "3_1": {
+          "name": "Faster Throwing",
+          "cost": 650,
+          "desc": "Throws potions and attacks faster."
+        },
+        "3_2": {
+          "name": "Acid Pool",
+          "cost": 450,
+          "desc": "Every few attacks spills an acid pool on the track, and if no Bloons are nearby Alchemist can drench nearby track with acid."
+        },
+        "3_3": {
+          "name": "Lead to Gold",
+          "cost": 1000,
+          "desc": "Converts Lead Bloons to GOLD! Special solvents do extra damage to Lead Bloons, destroying them in one shot and generating cash."
+        },
+        "3_4": {
+          "name": "Rubber to Gold",
+          "cost": 2750,
+          "desc": "Converts all Bloons partially into gold, disabling Bloon immunity and getting more cash per pop from affected Bloons."
+        },
+        "3_5": {
+          "name": "Bloon Master Alchemist",
+          "cost": 40000,
+          "desc": "Secret shrink potion converts all affected Bloons to Red Bloons."
+        }
+      }
+    },
+    "Druid": {
+      "cost": 400,
+      "range": 35.0,
+      "upgrades": {
+        "1_1": {
+          "name": "Hard Thorns",
+          "cost": 350,
+          "desc": "Hard thorns can pop 2 Bloons each and pop any Bloon type."
+        },
+        "1_2": {
+          "name": "Heart of Thunder",
+          "cost": 850,
+          "desc": "Unleashes regular blasts of forked lightning that arc from Bloon to Bloon."
+        },
+        "1_3": {
+          "name": "Druid of the Storm",
+          "cost": 1700,
+          "desc": "Gusts of wind blow Bloons off the track away from the exit."
+        },
+        "1_4": {
+          "name": "Ball Lightning",
+          "cost": 4500,
+          "desc": "Able to perceive Camo Bloons. Creates powerful balls of lightning that can freeze Bloons. Additional lightning bolts arc off main attack to nearby Bloons."
+        },
+        "1_5": {
+          "name": "Monarch of Storms",
+          "cost": 60000,
+          "desc": "Calls forth a relentless barrage of superstorms. Blasts all Bloon types for massive damage and blows them away from the exit."
+        },
+        "2_1": {
+          "name": "Thorn Swarm",
+          "cost": 250,
+          "desc": "Shoots 8 thorns per shot instead of 5."
+        },
+        "2_2": {
+          "name": "Heart of Oak",
+          "cost": 350,
+          "desc": "Attacks convert Regrow Bloons into normal Bloons. Gains 1% pierce for every life gained from the starting value after the upgrade. Maxes at 100% and diminishes if lives are lost."
+        },
+        "2_3": {
+          "name": "Druid of the Jungle",
+          "cost": 1050,
+          "desc": "Calls a vine from the ground to entangle and crush Bloons one at a time, leaving behind a deadly thorn pile."
+        },
+        "2_4": {
+          "name": "Jungle's Bounty",
+          "cost": 4900,
+          "desc": "Vines create stronger thorn piles. Druid generates cash and lives at the end of each round, plus extra cash per Banana Farm near the Druid. Vine Crush Ability: Vines grab many Bloons at once, following Druid's target priority."
+        },
+        "2_5": {
+          "name": "Spirit of the Forest",
+          "cost": 35000,
+          "desc": "Grows thorned vines along the path that deal constant damage and bonus damage to ceramics. Vines nearest the Spirit of the Forest do more damage. Activated ability grabs more Bloons."
+        },
+        "3_1": {
+          "name": "Druidic Reach",
+          "cost": 100,
+          "desc": "Increases range by a large amount."
+        },
+        "3_2": {
+          "name": "Heart of Vengeance",
+          "cost": 300,
+          "desc": "Gains 10% attack speed and 1% for every life lost from the starting value after the upgrade. Maxes at 50% and diminishes if lives are restored."
+        },
+        "3_3": {
+          "name": "Druid of Wrath",
+          "cost": 600,
+          "desc": "Gains attack speed during the round as long as the Druid is attacking Bloons."
+        },
+        "3_4": {
+          "name": "Poplust",
+          "cost": 2350,
+          "desc": "Boosts attack speed and pierce for other Druids in the radius. Can stack up to 5 times on any single Druid."
+        },
+        "3_5": {
+          "name": "Avatar of Wrath",
+          "cost": 45000,
+          "desc": "The more Bloons there are, the more damage it does!"
+        }
+      }
+    },
+    "Mermonkey": {
+      "cost": 300,
+      "range": 28.0,
+      "upgrades": {
+        "1_1": {
+          "name": "Trident Efficiency",
+          "cost": 150,
+          "desc": "Acclimation to local water density allows Mermonkey to attack faster with all attacks."
+        },
+        "1_2": {
+          "name": "Trident Swiftness",
+          "cost": 250,
+          "desc": "Tridents are thrown faster and travel further."
+        },
+        "1_3": {
+          "name": "Abyss Dweller",
+          "cost": 1800,
+          "desc": "The Abyssal Creature awakens, angrily lashing out at Bloons with powerful tentacles and granting nearby Monkeys a small pierce increase."
+        },
+        "1_4": {
+          "name": "Abyssal Warrior",
+          "cost": 4200,
+          "desc": "Coats tridents in a thick ink that slows Bloons. Abyssal Creature grows in power, destroying most Bloons with ease and enhancing nearby Monkeys with more pierce."
+        },
+        "1_5": {
+          "name": "Lord of the Abyss",
+          "cost": 23000,
+          "desc": "The fully unleashed wrath of the Abyssal Creature brings the power of the depths to the surface, annihilating most Bloons, and greatly enhancing the pierce of nearby Monkeys."
+        },
+        "2_1": {
+          "name": "Sharper Prongs",
+          "cost": 200,
+          "desc": "Can pop more Bloons with each attack."
+        },
+        "2_2": {
+          "name": "Tidal Chill",
+          "cost": 225,
+          "desc": "Icy tridents are larger and can freeze Bloons."
+        },
+        "2_3": {
+          "name": "Riptide Champion",
+          "cost": 2000,
+          "desc": "Mermonkey draws energy from the sea. Tridents can pop Lead Bloons, grow in power as they travel, and crash with devastating force."
+        },
+        "2_4": {
+          "name": "Arctic Knight",
+          "cost": 8000,
+          "desc": "Tridents grow in power faster. Ice Jet ability: Launches a barrage of bouncing ice balls following target priority, or targeted point."
+        },
+        "2_5": {
+          "name": "Popseidon",
+          "cost": 52000,
+          "desc": "Popseidon's Ice Jet ability draws such power that a rogue wave floods the map with supercooled water, freezing all Bloons and reclaiming the weak for the sea."
+        },
+        "3_1": {
+          "name": "Echosense Precision",
+          "cost": 200,
+          "desc": "Mermonkey can detect Camo Bloons and tridents seek their target."
+        },
+        "3_2": {
+          "name": "Echosense Network",
+          "cost": 280,
+          "desc": "Increases range for all Echosense Mermonkeys. Stacks up to 10 times."
+        },
+        "3_3": {
+          "name": "Alluring Melody",
+          "cost": 2000,
+          "desc": "Entrances non MOAB-Class Bloons with a hypnotic tune, magically detonating all damage over time effects, disrupting Bloon movement, and strips Camo."
+        },
+        "3_4": {
+          "name": "Symphonic Resonance",
+          "cost": 7600,
+          "desc": "Hypnotic tune can affect low tier MOAB-Class Bloons. Can be set to echo from a nearby point."
+        },
+        "3_5": {
+          "name": "The Final Harmonic",
+          "cost": 25000,
+          "desc": "This Elder can echo its irresistible tune anywhere. While devastating to Bloons, the call inspires nearby Heroes with improved range and cooldowns, and Magic Monkeys extra pierce."
+        }
+      }
+    },
+    "Banana Farm": {
+      "cost": 1250,
+      "range": 40.0,
+      "upgrades": {
+        "1_1": {
+          "name": "Increased Production",
+          "cost": 500,
+          "desc": "Grows 2 extra Banana bunches per round."
+        },
+        "1_2": {
+          "name": "Greater Production",
+          "cost": 600,
+          "desc": "Grows 2 MORE extra Banana bunches per round."
+        },
+        "1_3": {
+          "name": "Banana Plantation",
+          "cost": 3000,
+          "desc": "Grows 16 Banana bunches per round."
+        },
+        "1_4": {
+          "name": "Banana Research Facility",
+          "cost": 19000,
+          "desc": "Produces 5 large Banana crates every round worth $300 each."
+        },
+        "1_5": {
+          "name": "Banana Central",
+          "cost": 115000,
+          "desc": "You want Banana? We have Banana!"
+        },
+        "2_1": {
+          "name": "Long Life Bananas",
+          "cost": 300,
+          "desc": "Bananas last 30 seconds before rotting instead of 15."
+        },
+        "2_2": {
+          "name": "Valuable Bananas",
+          "cost": 800,
+          "desc": "Bananas are worth 25% more cash per bunch."
+        },
+        "2_3": {
+          "name": "Monkey Bank",
+          "cost": 3650,
+          "desc": "All money generated by this farm is now stored in the bank and earns 15% interest each round."
+        },
+        "2_4": {
+          "name": "IMF Loan",
+          "cost": 7200,
+          "desc": "IMF Loan ability: Gives you $9,000 but you have to pay it back over time."
+        },
+        "2_5": {
+          "name": "Monkey-Nomics",
+          "cost": 100000,
+          "desc": "For when you're too big to fail..."
+        },
+        "3_1": {
+          "name": "EZ Collect",
+          "cost": 250,
+          "desc": "The collect radius of Bananas is larger and uncollected Bananas auto-collect for half value. Monkey Banks will glow when full and ready to collect."
+        },
+        "3_2": {
+          "name": "Banana Salvage",
+          "cost": 400,
+          "desc": "Uncollected Bananas auto-collect for almost their full amount, and Banks auto-collect when full. Farm sellback rate increased by 10%"
+        },
+        "3_3": {
+          "name": "Marketplace",
+          "cost": 2700,
+          "desc": "Generates money each round and adds it to your total. No fuss."
+        },
+        "3_4": {
+          "name": "Central Market",
+          "cost": 15000,
+          "desc": "Earns heaps of money each round and gives Merchantmen +10% income."
+        },
+        "3_5": {
+          "name": "Monkey Wall Street",
+          "cost": 70000,
+          "desc": "Hub of Monkey trades earns colossal income, generates lives each round, and collects income in radius."
+        }
+      }
+    },
+    "Spike Factory": {
+      "cost": 1000,
+      "range": 34.0,
+      "upgrades": {
+        "1_1": {
+          "name": "Bigger Stacks",
+          "cost": 800,
+          "desc": "Creates larger piles of spikes per shot."
+        },
+        "1_2": {
+          "name": "White Hot Spikes",
+          "cost": 600,
+          "desc": "Cuts through Lead Bloons and Frozen Bloons."
+        },
+        "1_3": {
+          "name": "Spiked Balls",
+          "cost": 2300,
+          "desc": "Produces spiked balls that do extra damage to Ceramic and Fortified Bloons."
+        },
+        "1_4": {
+          "name": "Spiked Mines",
+          "cost": 9500,
+          "desc": "Spiked mines explode violently when they lose all their spikes."
+        },
+        "1_5": {
+          "name": "Super Mines",
+          "cost": 125000,
+          "desc": "Creates gigantic exploding spiked mines that can wipe out almost anything."
+        },
+        "2_1": {
+          "name": "Faster Production",
+          "cost": 600,
+          "desc": "Rapidly increases production rate."
+        },
+        "2_2": {
+          "name": "Even Faster Production",
+          "cost": 800,
+          "desc": "Increases production rate even more."
+        },
+        "2_3": {
+          "name": "MOAB SHREDR",
+          "cost": 2500,
+          "desc": "Super-Hard-Rending-Engine-Driven-Razors shred MOAB-Class Bloons."
+        },
+        "2_4": {
+          "name": "Spike Storm",
+          "cost": 7000,
+          "desc": "Spike Storm ability: Shoots out a thick layer of spikes over the entire track."
+        },
+        "2_5": {
+          "name": "Carpet of Spikes",
+          "cost": 41000,
+          "desc": "Regularly sets a carpet of spikes over the whole track."
+        },
+        "3_1": {
+          "name": "Long Reach",
+          "cost": 150,
+          "desc": "Increases range for spike pile drops, plus piles last longer."
+        },
+        "3_2": {
+          "name": "Directed Spikes",
+          "cost": 400,
+          "desc": "Tier 2 upgrade."
+        },
+        "3_3": {
+          "name": "Long Life Spikes",
+          "cost": 1300,
+          "desc": "Spikes last much longer and can carry over one round."
+        },
+        "3_4": {
+          "name": "Deadly Spikes",
+          "cost": 3600,
+          "desc": "Extra deadly spikes can pop through 3 layers per spike and last another round."
+        },
+        "3_5": {
+          "name": "Perma-Spike",
+          "cost": 30000,
+          "desc": "High damage spikes become almost permanent."
+        }
+      }
+    },
+    "Monkey Village": {
+      "cost": 1200,
+      "range": 40.0,
+      "upgrades": {
+        "1_1": {
+          "name": "Bigger Radius",
+          "cost": 400,
+          "desc": "Increases influence radius of the Village."
+        },
+        "1_2": {
+          "name": "Jungle Drums",
+          "cost": 1500,
+          "desc": "Increases attack speed of all Monkeys in the radius."
+        },
+        "1_3": {
+          "name": "Primary Training",
+          "cost": 800,
+          "desc": "All Primary Monkeys in radius get more range, pierce and projectile speed."
+        },
+        "1_4": {
+          "name": "Primary Mentoring",
+          "cost": 2500,
+          "desc": "Increased range. All Primary Monkeys in radius get tier 1 upgrades for free, increased range and reduced ability cooldowns."
+        },
+        "1_5": {
+          "name": "Primary Expertise",
+          "cost": 25000,
+          "desc": "Adds Mega Ballista attack, plus all Primary Monkeys in radius get more popping power, ability cooldowns reduced further and tier 1 and 2 upgrades for free."
+        },
+        "2_1": {
+          "name": "Grow Blocker",
+          "cost": 250,
+          "desc": "Prevents Regrow Bloons from working while in the radius of the Village."
+        },
+        "2_2": {
+          "name": "Radar Scanner",
+          "cost": 2000,
+          "desc": "Allows all Monkeys in the radius to attack Camo Bloons."
+        },
+        "2_3": {
+          "name": "Monkey Intelligence Bureau",
+          "cost": 7500,
+          "desc": "The Bureau grants special Bloon popping knowledge, allowing nearby Monkeys to pop all Bloon types."
+        },
+        "2_4": {
+          "name": "Call to Arms",
+          "cost": 20000,
+          "desc": "Call to Arms Ability: Gives all Monkeys +50% attack speed and pops for a short time."
+        },
+        "2_5": {
+          "name": "Homeland Defense",
+          "cost": 40000,
+          "desc": "Ability now increases attack speed and pops by 100% for all Monkeys for 20 seconds."
+        },
+        "3_1": {
+          "name": "Monkey Business",
+          "cost": 500,
+          "desc": "Provides 10% discount to all Monkeys and upgrades tier 3 or less purchased in the radius of the Village."
+        },
+        "3_2": {
+          "name": "Monkey Commerce",
+          "cost": 500,
+          "desc": "An additional 5% discount that can stack with up to 2 other Villages with this upgrade."
+        },
+        "3_3": {
+          "name": "Monkey Town",
+          "cost": 10000,
+          "desc": "All Monkeys within the radius of the Monkey Town get extra cash per Bloon pop."
+        },
+        "3_4": {
+          "name": "Monkey City",
+          "cost": 3000,
+          "desc": "Increases influence radius, cash generation in radius, and gives you a free Dart Monkey every round."
+        },
+        "3_5": {
+          "name": "Monkeyopolis",
+          "cost": 5000,
+          "desc": "Absorbs all nearby Banana Farms and their income, freeing up space for new Monkeys."
+        }
+      }
+    },
+    "Engineer Monkey": {
+      "cost": 350,
+      "range": 40.0,
+      "upgrades": {
+        "1_1": {
+          "name": "Sentry Gun",
+          "cost": 500,
+          "desc": "Creates temporary sentry guns and deploys them close to track anywhere in radius."
+        },
+        "1_2": {
+          "name": "Faster Engineering",
+          "cost": 400,
+          "desc": "Increased efficiency allows the Engineer to produce sentries, foam and bloon traps more often."
+        },
+        "1_3": {
+          "name": "Sprockets",
+          "cost": 575,
+          "desc": "Increases sentry gun and Engineer attack speed."
+        },
+        "1_4": {
+          "name": "Sentry Expert",
+          "cost": 2500,
+          "desc": "Sentries deploy with different damage types based on your need."
+        },
+        "1_5": {
+          "name": "Sentry Champion",
+          "cost": 32000,
+          "desc": "Creates super-powerful but highly unstable sentries."
+        },
+        "2_1": {
+          "name": "Larger Service Area",
+          "cost": 250,
+          "desc": "Shoots further and deploys sentries in a much larger area. Sentries have longer range."
+        },
+        "2_2": {
+          "name": "Deconstruction",
+          "cost": 350,
+          "desc": "Nail gun and Sentry shots do extra damage to MOAB-class and Fortified Bloons."
+        },
+        "2_3": {
+          "name": "Cleansing Foam",
+          "cost": 900,
+          "desc": "Sprays foam that removes Camo and Regrow and pops Lead Bloons."
+        },
+        "2_4": {
+          "name": "Overclock",
+          "cost": 13500,
+          "desc": "Overclock Ability: Target another tower to supercharge its attack speed for a short time."
+        },
+        "2_5": {
+          "name": "Ultraboost",
+          "cost": 72000,
+          "desc": "Ultra-Overclocked Monkeys gain a small but permanent boost every time they are overclocked."
+        },
+        "3_1": {
+          "name": "Oversize Nails",
+          "cost": 450,
+          "desc": "Massivization allows nails to pop 8 Bloons at once, including frozen. Also increases Foam and Sentry effectiveness."
+        },
+        "3_2": {
+          "name": "Pin",
+          "cost": 220,
+          "desc": "Pins Bloons in place for a short time when struck."
+        },
+        "3_3": {
+          "name": "Double Gun",
+          "cost": 450,
+          "desc": "Two guns for twice the fun."
+        },
+        "3_4": {
+          "name": "Bloon Trap",
+          "cost": 3600,
+          "desc": "Bloon trap captures Bloons until full. Select to empty full trap for cash."
+        },
+        "3_5": {
+          "name": "XXXL Trap",
+          "cost": 45000,
+          "desc": "Huge Bloon traps can trap some of the largest Bloons in them..."
+        }
+      }
+    },
+    "Beast Handler": {
+      "cost": 250,
+      "range": 20.0,
+      "upgrades": {
+        "1_1": {
+          "name": "Piranha",
+          "cost": 160,
+          "desc": "Command a small but feisty little fish to leap from the water at the Bloons."
+        },
+        "1_2": {
+          "name": "Barracuda",
+          "cost": 810,
+          "desc": "The Barracuda slaps Bloons backwards and pops multiple layers with their razor sharp teeth."
+        },
+        "1_3": {
+          "name": "Great White",
+          "cost": 2010,
+          "desc": "The Great White will crush Bloons, including Lead Bloons in its jaws, dragging them back to the water if needed. At max Beast Power the Great White can drag down MOABs."
+        },
+        "1_4": {
+          "name": "Orca",
+          "cost": 12500,
+          "desc": "The mighty Orca's huge mouth can grab and drag all but the very largest Bloons into the depths. At max Beast Power the Orca can drag down ZOMGs."
+        },
+        "1_5": {
+          "name": "Megalodon",
+          "cost": 45000,
+          "desc": "A truly colossal shark with a taste for Bloon. Requires 3 additional Orca Handlers to control."
+        },
+        "2_1": {
+          "name": "Microraptor",
+          "cost": 175,
+          "desc": "Command a sharp clawed little dinosaur."
+        },
+        "2_2": {
+          "name": "Adasaurus",
+          "cost": 830,
+          "desc": "The sharp teeth of the Adasaurus deal high short range damage that can tear through Lead."
+        },
+        "2_3": {
+          "name": "Velociraptor",
+          "cost": 2065,
+          "desc": "Velociraptor viciously slashes and chomps, dealing more damage to stunned Bloons."
+        },
+        "2_4": {
+          "name": "Tyrannosaurus Rex",
+          "cost": 9500,
+          "desc": "The Tyrannosaurus Rex's huge jaw and sharp teeth deal a ton of damage with each bite. T Rex Stomp ability: Stuns up to ZOMG Bloons in a wide area."
+        },
+        "2_5": {
+          "name": "Giganotosaurus",
+          "cost": 60000,
+          "desc": "The biggest and most fierce dinosaur of them all, Giganotosaurus can shred almost any Bloon instantly and with ease. Stomp ability hits the whole map and lasts longer. Requires 3 additional Tyrannosaurus Handlers to control."
+        },
+        "3_1": {
+          "name": "Gyrfalcon",
+          "cost": 190,
+          "desc": "Command a noble little bird of prey that can grab and move Bloons to the drop-off target. Bloons up-track of the target get scratched."
+        },
+        "3_2": {
+          "name": "Horned Owl",
+          "cost": 860,
+          "desc": "The Horned Owl is strong enough to grab Ceramic Bloons, and has keen eyes that can detect Camo Bloons."
+        },
+        "3_3": {
+          "name": "Golden Eagle",
+          "cost": 2120,
+          "desc": "The Golden Eagle's huge talons make it an expert at grabbing large numbers of Bloons at once. At max Beast Power the Golden Eagle can grab lowest tiers of MOAB."
+        },
+        "3_4": {
+          "name": "Giant Condor",
+          "cost": 9000,
+          "desc": "The huge talons of the fearsome Giant Condor can pick up smaller MOAB-Class Bloons."
+        },
+        "3_5": {
+          "name": "Pou\u0101kai",
+          "cost": 30000,
+          "desc": "The legendary Pou\u0101kai: a bird so large that it can pick up, carry off and destroy almost any number of Bloons of almost any size. Requires 3 additional Condor Handlers to control."
+        }
+      }
+    }
+  },
+  "heroes": {
+    "Quincy": {
+      "cost": 540,
+      "levels": [
+        {
+          "level": 1,
+          "xp": 0,
+          "desc": "Quincy's arrows bounce to up to 3 different targets."
+        },
+        {
+          "level": 2,
+          "xp": 180,
+          "desc": "Base attack bounces to up to 4 targets."
+        },
+        {
+          "level": 3,
+          "xp": 460,
+          "desc": "Rapid Shot: Triple attack speed for a short time."
+        },
+        {
+          "level": 4,
+          "xp": 1000,
+          "desc": "Slightly longer range."
+        },
+        {
+          "level": 5,
+          "xp": 1860,
+          "desc": "Uses his sharp eyesight to shoot Camo Bloons."
+        },
+        {
+          "level": 6,
+          "xp": 3280,
+          "desc": "Shoots 2 arrows at a time."
+        },
+        {
+          "level": 7,
+          "xp": 5180,
+          "desc": "Fires exploding arrows every 3rd shot."
+        },
+        {
+          "level": 8,
+          "xp": 8320,
+          "desc": "Arrows do triple damage to MOAB-Class Bloons."
+        },
+        {
+          "level": 9,
+          "xp": 9380,
+          "desc": "Base attack bounces to up to 6 targets."
+        },
+        {
+          "level": 10,
+          "xp": 13620,
+          "desc": "Storm of Arrows: Covers a large area in a deadly rain of arrows."
+        },
+        {
+          "level": 11,
+          "xp": 16380,
+          "desc": "Increased attack speed."
+        },
+        {
+          "level": 12,
+          "xp": 14400,
+          "desc": "Each arrow gets more popping power."
+        },
+        {
+          "level": 13,
+          "xp": 16650,
+          "desc": "Small range increase and Rapid Shot lasts longer."
+        },
+        {
+          "level": 14,
+          "xp": 14940,
+          "desc": "Arrows do quad damage to MOAB-Class Bloons."
+        },
+        {
+          "level": 15,
+          "xp": 16380,
+          "desc": "Rapid Shot becomes x4 attack speed and cooldown is reduced."
+        },
+        {
+          "level": 16,
+          "xp": 17820,
+          "desc": "More increased attack speed."
+        },
+        {
+          "level": 17,
+          "xp": 19260,
+          "desc": "Arrows last 25% longer. Fires exploding arrows every 2nd shot."
+        },
+        {
+          "level": 18,
+          "xp": 20700,
+          "desc": "Quincy attacks faster and Storm of Arrows is greatly enhanced."
+        },
+        {
+          "level": 19,
+          "xp": 16470,
+          "desc": "Shoots 3 arrows at a time, and each arrow gets even more popping power."
+        },
+        {
+          "level": 20,
+          "xp": 17280,
+          "desc": "Quincy attacks even faster. Storm of Arrows deals more damage per arrow and fires even more arrows."
+        }
+      ]
+    },
+    "Gwendolin": {
+      "cost": 725,
+      "levels": [
+        {
+          "level": 1,
+          "xp": 0,
+          "desc": "Blasts Bloons with fire from her pyro gun."
+        },
+        {
+          "level": 2,
+          "xp": 180,
+          "desc": "Slightly increased popping power per shot."
+        },
+        {
+          "level": 3,
+          "xp": 460,
+          "desc": "Cocktail of Fire: Hurls a flask of flammable liquid, burning Bloons that pass through the fire."
+        },
+        {
+          "level": 4,
+          "xp": 1000,
+          "desc": "Heat it up - Every 40 attacks Gwendolin creates a powerful blast wave of fire that pops Bloons and adds fire to nearby Monkeys\u2019 attacks."
+        },
+        {
+          "level": 5,
+          "xp": 1860,
+          "desc": "Increased popping power. 10% improved attack speed and radius for Ring of Fire, Signal Flare and Dragon's Breath."
+        },
+        {
+          "level": 6,
+          "xp": 3280,
+          "desc": "Attacks cause a burn effect on target Bloon."
+        },
+        {
+          "level": 7,
+          "xp": 5180,
+          "desc": "Heat it up has increased radius, Cocktail of Fire is more effective."
+        },
+        {
+          "level": 8,
+          "xp": 8320,
+          "desc": "Shoots 2 blasts of fire per shot."
+        },
+        {
+          "level": 9,
+          "xp": 9380,
+          "desc": "Initial hit per blast pops 1 extra layer. Gains increased burn damage and duration for every level."
+        },
+        {
+          "level": 10,
+          "xp": 13620,
+          "desc": "Firestorm: Sets the whole screen alight, burning all Bloons and granting the Heat It Up buff to all Monkeys."
+        },
+        {
+          "level": 11,
+          "xp": 16380,
+          "desc": "Increased attack range, and Cocktail of Fire is more effective."
+        },
+        {
+          "level": 12,
+          "xp": 14400,
+          "desc": "Increased attack speed and increases damage of Heat it Up."
+        },
+        {
+          "level": 13,
+          "xp": 16650,
+          "desc": "Greatly increased popping power, plus projectiles move faster and last longer."
+        },
+        {
+          "level": 14,
+          "xp": 14940,
+          "desc": "Cocktail of Fire does extra damage and sets MOAB class Bloons alight."
+        },
+        {
+          "level": 15,
+          "xp": 16380,
+          "desc": "Increased attack speed and increases damage of Heat it Up."
+        },
+        {
+          "level": 16,
+          "xp": 17820,
+          "desc": "Firestorm has increased duration and does more damage. Purple Bloons are no longer immune to Gwendolin's attacks."
+        },
+        {
+          "level": 17,
+          "xp": 19260,
+          "desc": "Heat it up empowers affected Monkeys to pop 1 extra layer, and do +2 damage to Lead Bloons."
+        },
+        {
+          "level": 18,
+          "xp": 20700,
+          "desc": "Increased attack speed and increases damage of Heat it Up. 20% improved attack speed and radius for Ring of Fire, Signal Flare and Dragon's Breath."
+        },
+        {
+          "level": 19,
+          "xp": 16470,
+          "desc": "Shoots 3 blasts of fire per shot."
+        },
+        {
+          "level": 20,
+          "xp": 17280,
+          "desc": "Firestorm does hugely increased damage."
+        }
+      ]
+    },
+    "Striker Jones": {
+      "cost": 700,
+      "levels": [
+        {
+          "level": 1,
+          "xp": 0,
+          "desc": "Striker Jones shoots a powerful bazooka to explode the Bloons and push them back on hit."
+        },
+        {
+          "level": 2,
+          "xp": 180,
+          "desc": "Increased blast radius."
+        },
+        {
+          "level": 3,
+          "xp": 460,
+          "desc": "Concussive Shell: Shoots a guided shell following target priority, stunning whatever Bloon it hits."
+        },
+        {
+          "level": 4,
+          "xp": 1000,
+          "desc": "All Bomb Shooters and Mortar Monkeys on screen shoot 10% faster."
+        },
+        {
+          "level": 5,
+          "xp": 1860,
+          "desc": "Makes all Black Bloons less resistant to explosive damage from all Monkeys."
+        },
+        {
+          "level": 6,
+          "xp": 3280,
+          "desc": "Blast radius and pops for Jones' normal attacks increases greatly."
+        },
+        {
+          "level": 7,
+          "xp": 5180,
+          "desc": "Pops 4 layers per shot and Mortar Monkeys blast radius increased by 10%. Target Focus: For 15 seconds Mortar Monkeys target touch/cursor with increased accuracy."
+        },
+        {
+          "level": 8,
+          "xp": 8320,
+          "desc": "Towers near the hero get +5% range and +25% pierce."
+        },
+        {
+          "level": 9,
+          "xp": 9380,
+          "desc": "Increased attack speed and increased Concussive Shell pierce, damage, and stun."
+        },
+        {
+          "level": 10,
+          "xp": 13620,
+          "desc": "Artillery Command: Resets cooldown on all Bomb Shooters and Mortar Monkeys."
+        },
+        {
+          "level": 11,
+          "xp": 16380,
+          "desc": "Increased attack speed."
+        },
+        {
+          "level": 12,
+          "xp": 14400,
+          "desc": "Slightly increased attack range and pops 2 extra layers per shot."
+        },
+        {
+          "level": 13,
+          "xp": 16650,
+          "desc": "Increased attack speed."
+        },
+        {
+          "level": 14,
+          "xp": 14940,
+          "desc": "Concussive Shell affects a larger area and for a longer duration."
+        },
+        {
+          "level": 15,
+          "xp": 16380,
+          "desc": "Concussive Shell cooldown reduced to 11 seconds."
+        },
+        {
+          "level": 16,
+          "xp": 17820,
+          "desc": "Increased attack speed."
+        },
+        {
+          "level": 17,
+          "xp": 19260,
+          "desc": "Increased range and pops 8 layers per shot."
+        },
+        {
+          "level": 18,
+          "xp": 20700,
+          "desc": "All Bomb Shooters and Mortar Monkeys attack an additional 10% faster."
+        },
+        {
+          "level": 19,
+          "xp": 16470,
+          "desc": "Increased attack speed and makes all Black Bloons vulnerable to explosive damage."
+        },
+        {
+          "level": 20,
+          "xp": 17280,
+          "desc": "Artillery Command also gives double damage and pops per shot to all Bomb Shooters and Mortar Monkeys for 10 seconds."
+        }
+      ]
+    },
+    "Obyn Greenfoot": {
+      "cost": 650,
+      "levels": [
+        {
+          "level": 1,
+          "xp": 0,
+          "desc": "Sends wolf spirits to attack the Bloons."
+        },
+        {
+          "level": 2,
+          "xp": 180,
+          "desc": "Nature's Wrath - all Druids and Skywardens in range get +1 pierce."
+        },
+        {
+          "level": 3,
+          "xp": 460,
+          "desc": "Brambles: Creates a spiked bush on the track that can pop 50 Bloons. Lasts multiple rounds if not destroyed."
+        },
+        {
+          "level": 4,
+          "xp": 1000,
+          "desc": "Every 18 seconds creates a totem that slows all Bloons near the totem by 30%. Less effective vs MOAB-class Bloons."
+        },
+        {
+          "level": 5,
+          "xp": 1860,
+          "desc": "Increased attack speed. Druids of the Jungle and Skywardens have increased range. Grants bonus cash generation to Druids."
+        },
+        {
+          "level": 6,
+          "xp": 3280,
+          "desc": "Increased popping power and projectiles move faster."
+        },
+        {
+          "level": 7,
+          "xp": 5180,
+          "desc": "Brambles can pop 100 Bloons."
+        },
+        {
+          "level": 8,
+          "xp": 8320,
+          "desc": "Nature's ward totems slow Bloons 40%. All Druids and Skywardens in range get Camo detection."
+        },
+        {
+          "level": 9,
+          "xp": 9380,
+          "desc": "Obyn deals more damage. Druids of the Storm create larger storms more frequently, and Galvanic Conduit Skywardens have larger blast radius."
+        },
+        {
+          "level": 10,
+          "xp": 13620,
+          "desc": "Wall of Trees: Summons a wall of trees across the track that destroy all Bloons that enter. When full, the trees burst into money."
+        },
+        {
+          "level": 11,
+          "xp": 16380,
+          "desc": "Nature's Clarity - all Magic Monkeys in range get +5 range and +2 pierce. Druids and Skywardens get an additional +1 pierce."
+        },
+        {
+          "level": 12,
+          "xp": 14400,
+          "desc": "Increased attack speed and Magic Monkeys cooldowns reduced by 5%."
+        },
+        {
+          "level": 13,
+          "xp": 16650,
+          "desc": "Further increased popping power and projectile speed."
+        },
+        {
+          "level": 14,
+          "xp": 14940,
+          "desc": "Attack pops extra layers."
+        },
+        {
+          "level": 15,
+          "xp": 16380,
+          "desc": "Nature's Ward slows Bloons by 60%, and has reduced cooldown."
+        },
+        {
+          "level": 16,
+          "xp": 17820,
+          "desc": "Brambles pop 500 Bloons each and can damage all Bloon types."
+        },
+        {
+          "level": 17,
+          "xp": 19260,
+          "desc": "Increased attack speed."
+        },
+        {
+          "level": 18,
+          "xp": 20700,
+          "desc": "Improved Wrath - all Druid of Wrath pops start each round at 200. Coldchain Skywardens can shatter even stronger frozen Bloons."
+        },
+        {
+          "level": 19,
+          "xp": 16470,
+          "desc": "Attack pops extra layers."
+        },
+        {
+          "level": 20,
+          "xp": 17280,
+          "desc": "Wall of Trees can hold a lot more Bloons, and has shorter cooldown."
+        }
+      ]
+    },
+    "Captain Churchill": {
+      "cost": 2000,
+      "levels": [
+        {
+          "level": 1,
+          "xp": 0,
+          "desc": "Piercing bombs shot from the tank can explode up to 3 times."
+        },
+        {
+          "level": 2,
+          "xp": 308,
+          "desc": "Increased popping power per shot."
+        },
+        {
+          "level": 3,
+          "xp": 787,
+          "desc": "Armor Piercing Shells: Shots can pop Black Bloons and do extra damage to Ceramic Bloons. Duration increases as Churchill levels."
+        },
+        {
+          "level": 4,
+          "xp": 1710,
+          "desc": "Increased attack range."
+        },
+        {
+          "level": 5,
+          "xp": 3181,
+          "desc": "Adds a fast firing machine gun attack to the tank."
+        },
+        {
+          "level": 6,
+          "xp": 5609,
+          "desc": "Binoculars allow Churchill to pop Camo Bloons."
+        },
+        {
+          "level": 7,
+          "xp": 8858,
+          "desc": "Weapons deal more damage and shells can explode more times."
+        },
+        {
+          "level": 8,
+          "xp": 14227,
+          "desc": "Increased attack speed."
+        },
+        {
+          "level": 9,
+          "xp": 16040,
+          "desc": "Shells can explode 5 times."
+        },
+        {
+          "level": 10,
+          "xp": 23290,
+          "desc": "MOAB Barrage: Launches a barrage of shells at up to 10 MOAB-Class Bloons on screen, dealing massive damage each time."
+        },
+        {
+          "level": 11,
+          "xp": 28010,
+          "desc": "Increased popping power per shell."
+        },
+        {
+          "level": 12,
+          "xp": 24624,
+          "desc": "Weapons get additional increased damage and shells can explode 6 times."
+        },
+        {
+          "level": 13,
+          "xp": 28472,
+          "desc": "Armor Piercing Shells pop 3 layers of Bloon and do extra damage to Ceramic and higher. MOAB Barrage damage increased."
+        },
+        {
+          "level": 14,
+          "xp": 25547,
+          "desc": "Main Gun can pop 3 additional layers and Machine Gun can pop 1 additional layer per shot."
+        },
+        {
+          "level": 15,
+          "xp": 28010,
+          "desc": "All attacks do extra damage vs Camo, Lead, Fortified, and Stunned Bloons."
+        },
+        {
+          "level": 16,
+          "xp": 30472,
+          "desc": "Armor Piercing Shells do even more damage. MOAB Barrage damage increased."
+        },
+        {
+          "level": 17,
+          "xp": 32935,
+          "desc": "Increased attack speed."
+        },
+        {
+          "level": 18,
+          "xp": 35397,
+          "desc": "All shells pop 3 extra layers of Bloon and Machine Gun can pop 1 additional layer."
+        },
+        {
+          "level": 19,
+          "xp": 28164,
+          "desc": "Shells can explode 7 times."
+        },
+        {
+          "level": 20,
+          "xp": 29549,
+          "desc": "MOAB Barrage shells, Main Gun, and Machine Gun do massively increased damage per hit."
+        }
+      ]
+    },
+    "Benjamin": {
+      "cost": 1200,
+      "levels": [
+        {
+          "level": 1,
+          "xp": 0,
+          "desc": "Hacks in $90 every round."
+        },
+        {
+          "level": 2,
+          "xp": 270,
+          "desc": "Generates $140 per round instead of $90."
+        },
+        {
+          "level": 3,
+          "xp": 690,
+          "desc": "Biohack: 4 closest Monkeys pop an extra layer per attack for 6 seconds. Affected Monkeys can't attack for 2 seconds after effect ends."
+        },
+        {
+          "level": 4,
+          "xp": 1500,
+          "desc": "Cyber Security - Restores 5 lives at the end of each round."
+        },
+        {
+          "level": 5,
+          "xp": 2790,
+          "desc": "Bank Hack - all banks earn +5% income."
+        },
+        {
+          "level": 6,
+          "xp": 4920,
+          "desc": "Skimming - earns +$1 for every new Bloon spawned."
+        },
+        {
+          "level": 7,
+          "xp": 7770,
+          "desc": "Bloon Trojan - Every few seconds sends a Trojan software virus to random Bloon. Affected Bloon spawns no children when destroyed and produces 1 extra cash for every layer."
+        },
+        {
+          "level": 8,
+          "xp": 12480,
+          "desc": "Income increased to $250 per round."
+        },
+        {
+          "level": 9,
+          "xp": 14070,
+          "desc": "Bank hack increased to 12%."
+        },
+        {
+          "level": 10,
+          "xp": 20430,
+          "desc": "Syphon Funding: Downgrades most newly spawned Bloons by 1 rank. Cash per pop from affected Bloons is double. Lasts 10 seconds."
+        },
+        {
+          "level": 11,
+          "xp": 24570,
+          "desc": "Income increased to $1000 per round."
+        },
+        {
+          "level": 12,
+          "xp": 21600,
+          "desc": "Skimming increased to $2 per Bloon."
+        },
+        {
+          "level": 13,
+          "xp": 24975,
+          "desc": "Biohack increases bonus damage and affects 6 Monkeys for 8 seconds."
+        },
+        {
+          "level": 14,
+          "xp": 22410,
+          "desc": "Cyber Security adds 10 lives per round and can go up to 100 over starting lives."
+        },
+        {
+          "level": 15,
+          "xp": 24570,
+          "desc": "Income increased to $2500 per round."
+        },
+        {
+          "level": 16,
+          "xp": 26730,
+          "desc": "Bloon Trojan is sent more often and earns more cash."
+        },
+        {
+          "level": 17,
+          "xp": 28890,
+          "desc": "Income increased to $5000 per round."
+        },
+        {
+          "level": 18,
+          "xp": 31050,
+          "desc": "Bloon Trojan can affect BFB and DDT Bloons."
+        },
+        {
+          "level": 19,
+          "xp": 24705,
+          "desc": "Biohack lasts 9 seconds and affected Monkeys pop 3 extra layers instead of 2."
+        },
+        {
+          "level": 20,
+          "xp": 25920,
+          "desc": "Syphon Funding lasts 20 seconds and cash per pop is triple normal for affected Bloons."
+        }
+      ]
+    },
+    "Ezili": {
+      "cost": 550,
+      "levels": [
+        {
+          "level": 1,
+          "xp": 0,
+          "desc": "Ezili curses Bloons with dark voodoo power."
+        },
+        {
+          "level": 2,
+          "xp": 257,
+          "desc": "Increased attack range."
+        },
+        {
+          "level": 3,
+          "xp": 656,
+          "desc": "Heartstopper: allows Purple popping and prevents any regrow from happening for 10 seconds."
+        },
+        {
+          "level": 4,
+          "xp": 1425,
+          "desc": "Ezili's main attack now curses multiple Bloons."
+        },
+        {
+          "level": 5,
+          "xp": 2651,
+          "desc": "Increased attack speed."
+        },
+        {
+          "level": 6,
+          "xp": 4674,
+          "desc": "Ezili's attack does far more damage to MOAB-Class Bloons."
+        },
+        {
+          "level": 7,
+          "xp": 7382,
+          "desc": "Sacrificial Totem: A totem that gives Camo detection, extra pierce, attack range, attack speed, and projectile speed to nearby Monkeys, especially Wizard Monkeys. Drains 10 lives."
+        },
+        {
+          "level": 8,
+          "xp": 11856,
+          "desc": "Damage over time lasts longer and damages faster."
+        },
+        {
+          "level": 9,
+          "xp": 13367,
+          "desc": "Ezili's attack strips off Camo, Regrow and Fortified properties from non-MOAB class Bloons."
+        },
+        {
+          "level": 10,
+          "xp": 19409,
+          "desc": "MOAB Hex: places a curse on a MOAB-Class Bloon, it takes damage every second until annihilated."
+        },
+        {
+          "level": 11,
+          "xp": 23342,
+          "desc": "Increased attack range. Sacrificial Totem increases pierce of reanimated Bloons by 50%."
+        },
+        {
+          "level": 12,
+          "xp": 20520,
+          "desc": "Heartstopper reduced cooldown and increased duration. Deals increased damage to MOABs."
+        },
+        {
+          "level": 13,
+          "xp": 23726,
+          "desc": "Base attack has larger splash radius and increased pierce."
+        },
+        {
+          "level": 14,
+          "xp": 21290,
+          "desc": "Heartstopper lasts much longer."
+        },
+        {
+          "level": 15,
+          "xp": 23342,
+          "desc": "Damage over time lasts longer and damages faster."
+        },
+        {
+          "level": 16,
+          "xp": 25394,
+          "desc": "Sacrificial Totem lasts longer and costs only 1 life to use. Main attack removes Camo from DDTs."
+        },
+        {
+          "level": 17,
+          "xp": 27446,
+          "desc": "Base attack has larger splash radius and increased pierce."
+        },
+        {
+          "level": 18,
+          "xp": 29498,
+          "desc": "Increased attack speed."
+        },
+        {
+          "level": 19,
+          "xp": 23470,
+          "desc": "Dark voodoo curse pops more layers with each damage tick."
+        },
+        {
+          "level": 20,
+          "xp": 24624,
+          "desc": "MOAB Hex works faster and can destroy BAD Bloons."
+        }
+      ]
+    },
+    "Pat Fusty": {
+      "cost": 800,
+      "levels": [
+        {
+          "level": 1,
+          "xp": 0,
+          "desc": "Pat slams Bloons into the ground."
+        },
+        {
+          "level": 2,
+          "xp": 257,
+          "desc": "Increase radius of slam attack."
+        },
+        {
+          "level": 3,
+          "xp": 656,
+          "desc": "Rallying Roar: All nearby Monkeys can pop +1 layer for a short time."
+        },
+        {
+          "level": 4,
+          "xp": 1425,
+          "desc": "Increased attack speed."
+        },
+        {
+          "level": 5,
+          "xp": 2651,
+          "desc": "Sometimes does a powerful slap that pushes Bloons away from the exit."
+        },
+        {
+          "level": 6,
+          "xp": 4674,
+          "desc": "Bloons struck by Pat are stunned for a short time."
+        },
+        {
+          "level": 7,
+          "xp": 7382,
+          "desc": "Pat has increased pierce and deals more damage."
+        },
+        {
+          "level": 8,
+          "xp": 11856,
+          "desc": "Increased attack speed."
+        },
+        {
+          "level": 9,
+          "xp": 13367,
+          "desc": "Increased attack range, and Rallying Roar further increases damage of rallied Monkeys."
+        },
+        {
+          "level": 10,
+          "xp": 19409,
+          "desc": "Big Squeeze: Grabs a MOAB, BFB, DDT (if visible), or ZOMG and crushes it to bits over 5 seconds."
+        },
+        {
+          "level": 11,
+          "xp": 23342,
+          "desc": "Attack pops more layers."
+        },
+        {
+          "level": 12,
+          "xp": 20520,
+          "desc": "Increased attack speed."
+        },
+        {
+          "level": 13,
+          "xp": 23726,
+          "desc": "Attack stuns Bloons for longer and can stun MOAB-Class Bloons very briefly."
+        },
+        {
+          "level": 14,
+          "xp": 21290,
+          "desc": "Rallying Roar increased duration and increased damage of rallied monkeys."
+        },
+        {
+          "level": 15,
+          "xp": 23342,
+          "desc": "Slam and Slap attacks can hit more Bloons."
+        },
+        {
+          "level": 16,
+          "xp": 25394,
+          "desc": "Pat deals much more damage to Ceramic Bloons."
+        },
+        {
+          "level": 17,
+          "xp": 27446,
+          "desc": "Increased attack speed."
+        },
+        {
+          "level": 18,
+          "xp": 29498,
+          "desc": "Increased pierce."
+        },
+        {
+          "level": 19,
+          "xp": 23470,
+          "desc": "Attack pops more layers."
+        },
+        {
+          "level": 20,
+          "xp": 24624,
+          "desc": "Big Squeeze can hug several big Bloons at once, with such intensity nearby Bloons are left stunned!"
+        }
+      ]
+    },
+    "Adora": {
+      "cost": 1000,
+      "levels": [
+        {
+          "level": 1,
+          "xp": 0,
+          "desc": "Divine Bolt seeks out and destroys."
+        },
+        {
+          "level": 2,
+          "xp": 308,
+          "desc": "Increased attack range."
+        },
+        {
+          "level": 3,
+          "xp": 787,
+          "desc": "The Long Arm of Light: Greatly increases attack range and power for a short time & damages all Bloon Types."
+        },
+        {
+          "level": 4,
+          "xp": 1710,
+          "desc": "Shoots double Divine Bolts."
+        },
+        {
+          "level": 5,
+          "xp": 3181,
+          "desc": "Divine bolts pierce through more Bloons."
+        },
+        {
+          "level": 6,
+          "xp": 5609,
+          "desc": "Shoots 3 Divine Bolts at a time."
+        },
+        {
+          "level": 7,
+          "xp": 8858,
+          "desc": "Blood Sacrifice: Sacrifice a targeted Tower to grant Adora large amounts of XP and boost her attack range and rate of fire for a short time."
+        },
+        {
+          "level": 8,
+          "xp": 14227,
+          "desc": "Shoots 4 Divine Bolts at a time."
+        },
+        {
+          "level": 9,
+          "xp": 16040,
+          "desc": "Increased attack range and increased damage to Fortified Bloons."
+        },
+        {
+          "level": 10,
+          "xp": 23290,
+          "desc": "Ball of Light: Brings forth a powerful ball of energy to strike down the Bloons."
+        },
+        {
+          "level": 11,
+          "xp": 28010,
+          "desc": "Adora increases attack speed."
+        },
+        {
+          "level": 12,
+          "xp": 24624,
+          "desc": "Shoots 5 Divine Bolts at a time."
+        },
+        {
+          "level": 13,
+          "xp": 28472,
+          "desc": "Divine Bolts pierce through even more Bloons. Increased damage to Fortified Bloons."
+        },
+        {
+          "level": 14,
+          "xp": 25547,
+          "desc": "Shoots 6 Divine Bolts at a time."
+        },
+        {
+          "level": 15,
+          "xp": 28010,
+          "desc": "Divine Bolts burn through an extra Bloon layer, plus Ball of Light deals more damage."
+        },
+        {
+          "level": 16,
+          "xp": 30472,
+          "desc": "Long Arm of Light becomes even more deadly."
+        },
+        {
+          "level": 17,
+          "xp": 32935,
+          "desc": "Adora increases attack speed even more."
+        },
+        {
+          "level": 18,
+          "xp": 35397,
+          "desc": "Shoots 8 Divine Bolts at a time."
+        },
+        {
+          "level": 19,
+          "xp": 28164,
+          "desc": "Increased attack range. Increased damage to Fortified Bloons."
+        },
+        {
+          "level": 20,
+          "xp": 29549,
+          "desc": "Ball of Light is greatly improved, plus increased rate of fire, range, and duration buffs from Sacrifices."
+        }
+      ]
+    },
+    "Admiral Brickell": {
+      "cost": 900,
+      "levels": [
+        {
+          "level": 1,
+          "xp": 0,
+          "desc": "Drops powerful sea mines that seek out and destroy Bloons."
+        },
+        {
+          "level": 2,
+          "xp": 257,
+          "desc": "Increased attack speed."
+        },
+        {
+          "level": 3,
+          "xp": 656,
+          "desc": "Naval Tactics: greatly increases attack speed of Brickell and nearby Monkey Subs and Monkey Buccaneers for a short time."
+        },
+        {
+          "level": 4,
+          "xp": 1425,
+          "desc": "More popping power for Sea Mines."
+        },
+        {
+          "level": 5,
+          "xp": 2651,
+          "desc": "Naval Tactics increases popping power and allows affected Monkeys to hit all Bloon types except Camo."
+        },
+        {
+          "level": 6,
+          "xp": 4674,
+          "desc": "Increases the damage of Sea Mines and Pistol attacks."
+        },
+        {
+          "level": 7,
+          "xp": 7382,
+          "desc": "Blast Chain: Sea mines fire off quicker for a short time. Brickell gains increased attack range and Camo Bloon detection."
+        },
+        {
+          "level": 8,
+          "xp": 11856,
+          "desc": "Naval Tactics allows affected Monkeys to hit Camo Bloons. Water towers in radius gain extra pierce."
+        },
+        {
+          "level": 9,
+          "xp": 13367,
+          "desc": "Sea Mines do extra damage."
+        },
+        {
+          "level": 10,
+          "xp": 19409,
+          "desc": "Mega Mine: deploys to any water area a devastating Mine that triggers on MOABs and stuns nearby Bloons. Mega Mines last 3 rounds."
+        },
+        {
+          "level": 11,
+          "xp": 23342,
+          "desc": "Faster deploy speed and deploy rate for Sea Mines."
+        },
+        {
+          "level": 12,
+          "xp": 20520,
+          "desc": "Pistol attack increased speed and damage, Sea Mines increased damage."
+        },
+        {
+          "level": 13,
+          "xp": 23726,
+          "desc": "Mega Mine cooldown reduced."
+        },
+        {
+          "level": 14,
+          "xp": 21290,
+          "desc": "Naval Tactics duration increased."
+        },
+        {
+          "level": 15,
+          "xp": 23342,
+          "desc": "Enhanced Sea Mines have larger explosion, can damage Black Bloons and remove Camo property. Pistol does more damage."
+        },
+        {
+          "level": 16,
+          "xp": 25394,
+          "desc": "Attack and Sea Mine deploy range increased slightly."
+        },
+        {
+          "level": 17,
+          "xp": 27446,
+          "desc": "Sea Mines do greatly increased damage. Pistol does more damage."
+        },
+        {
+          "level": 18,
+          "xp": 29498,
+          "desc": "Mega Mine cooldown reduced even further."
+        },
+        {
+          "level": 19,
+          "xp": 23470,
+          "desc": "Naval Tactics range extends globally."
+        },
+        {
+          "level": 20,
+          "xp": 24624,
+          "desc": "Mega Mine does massively increased damage and longer stun."
+        }
+      ]
+    },
+    "\u00c9tienne": {
+      "cost": 650,
+      "levels": [
+        {
+          "level": 1,
+          "xp": 0,
+          "desc": "Flies a deadly little drone around to shoot at the Bloons."
+        },
+        {
+          "level": 2,
+          "xp": 180,
+          "desc": "Etienne's range increased and Monkeys in radius get 10% more range."
+        },
+        {
+          "level": 3,
+          "xp": 460,
+          "desc": "Drone Swarm: Etienne launches 4 more temporary drones to wreak some Bloon popping havoc."
+        },
+        {
+          "level": 4,
+          "xp": 1000,
+          "desc": "Drones increase in popping power."
+        },
+        {
+          "level": 5,
+          "xp": 1860,
+          "desc": "Drone increased attack speed and infrared camera allows shooting of Camo Bloons."
+        },
+        {
+          "level": 6,
+          "xp": 3280,
+          "desc": "Drone Swarm ability cooldown reduced."
+        },
+        {
+          "level": 7,
+          "xp": 5180,
+          "desc": "Etienne now controls 2 drones at once."
+        },
+        {
+          "level": 8,
+          "xp": 8320,
+          "desc": "UAV: all Monkeys gain Camo Bloon detection."
+        },
+        {
+          "level": 9,
+          "xp": 9380,
+          "desc": "Drones pop an extra Bloon layer."
+        },
+        {
+          "level": 10,
+          "xp": 13620,
+          "desc": "UCAV: high altitude surveillance drone becomes devastating combat drone for a short time."
+        },
+        {
+          "level": 11,
+          "xp": 16380,
+          "desc": "Etienne gains a third drone to control."
+        },
+        {
+          "level": 12,
+          "xp": 14400,
+          "desc": "Drone upgrades! Increased popping power and flight speed."
+        },
+        {
+          "level": 13,
+          "xp": 16650,
+          "desc": "UCAV ability cooldown reduced."
+        },
+        {
+          "level": 14,
+          "xp": 14940,
+          "desc": "Drones damage increased greatly."
+        },
+        {
+          "level": 15,
+          "xp": 16380,
+          "desc": "UCAV damage output and duration greatly increased."
+        },
+        {
+          "level": 16,
+          "xp": 17820,
+          "desc": "Etienne's range, drone popping power, and Drone Swarm cooldown all improved. Monkeys in radius get 20% more range."
+        },
+        {
+          "level": 17,
+          "xp": 19260,
+          "desc": "UCAV damage output greatly increased again!"
+        },
+        {
+          "level": 18,
+          "xp": 20700,
+          "desc": "Drone damage increased."
+        },
+        {
+          "level": 19,
+          "xp": 16470,
+          "desc": "Etienne now controls four drones all the time!"
+        },
+        {
+          "level": 20,
+          "xp": 17280,
+          "desc": "Perma-UCAV: Surveillance drone becomes permanent UCAV. When activated becomes more powerful for a short time and can pop all Bloon types."
+        }
+      ]
+    },
+    "Sauda": {
+      "cost": 600,
+      "levels": [
+        {
+          "level": 1,
+          "xp": 0,
+          "desc": "Slashes with both swords at nearby Bloons. Can pop Camo."
+        },
+        {
+          "level": 2,
+          "xp": 257,
+          "desc": "Pops more Bloons per attack."
+        },
+        {
+          "level": 3,
+          "xp": 656,
+          "desc": "Leaping Sword Attack: Sauda's dramatic Lead popping leap attack slams down on her targeted Bloons."
+        },
+        {
+          "level": 4,
+          "xp": 1425,
+          "desc": "Sauda's swords slice through 2 layers of Bloons."
+        },
+        {
+          "level": 5,
+          "xp": 2651,
+          "desc": "Sauda attacks faster."
+        },
+        {
+          "level": 6,
+          "xp": 4674,
+          "desc": "Increased attack range and popping power."
+        },
+        {
+          "level": 7,
+          "xp": 7382,
+          "desc": "Sauda preys on the Bloons' weakness, doing extra damage if they are stunned, and she can now pop frozen Bloons."
+        },
+        {
+          "level": 8,
+          "xp": 11856,
+          "desc": "Sauda attacks even faster."
+        },
+        {
+          "level": 9,
+          "xp": 13367,
+          "desc": "Bloon Bleed: Sauda pops through 3 layers of Bloon with each strike, and causes a slow damage over time effect."
+        },
+        {
+          "level": 10,
+          "xp": 19409,
+          "desc": "Sword Charge: Sauda slides along the whole track, devastating Bloons as she goes."
+        },
+        {
+          "level": 11,
+          "xp": 23342,
+          "desc": "Sauda inflicts extra damage to any Bloon slowed, immobilized, or taking damage over time from other monkeys."
+        },
+        {
+          "level": 12,
+          "xp": 20520,
+          "desc": "Leaping Sword Attack increases greatly in power."
+        },
+        {
+          "level": 13,
+          "xp": 23726,
+          "desc": "Enchanted blades do more damage and allow Sauda to damage all Bloons."
+        },
+        {
+          "level": 14,
+          "xp": 21290,
+          "desc": "Sauda attacks even faster, and Sword Charge sweeps all track paths two times!"
+        },
+        {
+          "level": 15,
+          "xp": 23342,
+          "desc": "Increased attack range and popping power, and Leaping Sword Attack deals more damage."
+        },
+        {
+          "level": 16,
+          "xp": 25394,
+          "desc": "Sword Charge greatly increased damage."
+        },
+        {
+          "level": 17,
+          "xp": 27446,
+          "desc": "Sauda's sword attacks slice through many Bloon layers at once."
+        },
+        {
+          "level": 18,
+          "xp": 29498,
+          "desc": "Sauda's swords attack with a blur of speed."
+        },
+        {
+          "level": 19,
+          "xp": 23470,
+          "desc": "Enchanted Blades do extra damage to Regrow, Fortified, and Camo Bloons."
+        },
+        {
+          "level": 20,
+          "xp": 24624,
+          "desc": "More powerful Sword Charge sweeps all track paths three times! Leaping Sword power greatly increased."
+        }
+      ]
+    },
+    "Psi": {
+      "cost": 1000,
+      "levels": [
+        {
+          "level": 1,
+          "xp": 0,
+          "desc": "Over any range or obstacle, Psi sets up deadly vibrations that completely destroy one Bloon at a time. Can target Camo."
+        },
+        {
+          "level": 2,
+          "xp": 270,
+          "desc": "The psionic vibrations destroy Bloons faster than normal."
+        },
+        {
+          "level": 3,
+          "xp": 690,
+          "desc": "Psychic Blast: Psi unleashes a wave of power that stuns nearby Bloons for a long time."
+        },
+        {
+          "level": 4,
+          "xp": 1500,
+          "desc": "Psi's attack can hit another Bloon if very close to the targeted Bloon."
+        },
+        {
+          "level": 5,
+          "xp": 2790,
+          "desc": "Attacks slightly faster."
+        },
+        {
+          "level": 6,
+          "xp": 4920,
+          "desc": "Psi's powerful mind can penetrate through Lead Bloons."
+        },
+        {
+          "level": 7,
+          "xp": 7770,
+          "desc": "Psychic Blast pulses twice. Psi can now destroy Ceramic Bloons."
+        },
+        {
+          "level": 8,
+          "xp": 12480,
+          "desc": "Destructive Resonance causes Bloons destroyed by Psi's main attack to damage other Bloons nearby."
+        },
+        {
+          "level": 9,
+          "xp": 14070,
+          "desc": "Split the Mind. Psi can now target two different Bloons at once."
+        },
+        {
+          "level": 10,
+          "xp": 20430,
+          "desc": "Psionic Scream: Psi unleashes a silent scream that throws the Bloons into utter chaos."
+        },
+        {
+          "level": 11,
+          "xp": 24570,
+          "desc": "Not even Purple Bloons can resist the power of Psi's mind attacks."
+        },
+        {
+          "level": 12,
+          "xp": 21600,
+          "desc": "Psychic Blast pulses three times."
+        },
+        {
+          "level": 13,
+          "xp": 24975,
+          "desc": "The psionic vibrations destroy Bloons even faster."
+        },
+        {
+          "level": 14,
+          "xp": 22410,
+          "desc": "Psi's immense psychic power allows targeting and destruction of MOABs."
+        },
+        {
+          "level": 15,
+          "xp": 24570,
+          "desc": "Destructive Resonance is more destructive."
+        },
+        {
+          "level": 16,
+          "xp": 26730,
+          "desc": "The psionic vibrations destroy Bloons very fast. Psi can now target BFBs."
+        },
+        {
+          "level": 17,
+          "xp": 28890,
+          "desc": "Split the Mind. Psi can now target three different Bloons at once."
+        },
+        {
+          "level": 18,
+          "xp": 31050,
+          "desc": "Psi's attacks affect Bloons within a larger radius of the target Bloon."
+        },
+        {
+          "level": 19,
+          "xp": 24705,
+          "desc": "Destructive Resonance is much much more destructive."
+        },
+        {
+          "level": 20,
+          "xp": 25920,
+          "desc": "Psionic Scream holds and damages all Bloons on screen. Psi can now target DDTs and ZOMGs."
+        }
+      ]
+    },
+    "Geraldo": {
+      "cost": 750,
+      "levels": [
+        {
+          "level": 1,
+          "xp": 0,
+          "desc": "Available Items! Shooty Turret, Stack of Old Nails, Creepy Idol, Jar of Pickles. Geraldo also has a short range magical attack."
+        },
+        {
+          "level": 2,
+          "xp": 180,
+          "desc": "New Item! Rare Quincy Action Figure - increases in value the longer you possess it!"
+        },
+        {
+          "level": 3,
+          "xp": 460,
+          "desc": "New Item! See Invisibility Potion - grants short term camo detection to a Monkey Tower or Hero. Geraldo's attack range increases."
+        },
+        {
+          "level": 4,
+          "xp": 1000,
+          "desc": "New Item! Tube of Amaz-o-Glue - can be placed on the track to slow Bloons down."
+        },
+        {
+          "level": 5,
+          "xp": 1860,
+          "desc": "New Item! Sharpening Stone - boosts the pierce of a Monkey Tower or Hero when doing sharp-type damage. Geraldo attacks faster."
+        },
+        {
+          "level": 6,
+          "xp": 3280,
+          "desc": "New Item! Worn Hero's Cape - converts a Tier 2 or lower Dart Monkey into a Super Monkey! These converted Super Monkeys can only be upgraded to Tier 3."
+        },
+        {
+          "level": 7,
+          "xp": 5180,
+          "desc": "New Item! Blade Trap - when a visible Bloon touches the trap, a Blade Maelstrom goes off. Geraldo's main attack increases in damage and pierce."
+        },
+        {
+          "level": 8,
+          "xp": 8320,
+          "desc": "New Item! Bottle of 'Gerry's Fire' - 2.8 million Bloonville units of pure hot sauce fire! Gives a Monkey, Hero, or minion a fiery attack for 5 rounds."
+        },
+        {
+          "level": 9,
+          "xp": 9380,
+          "desc": "New Item! Fertilizer - targeted Banana Farms increase production and get a cash bonus over several rounds. Geraldo's main attack blast radius increases."
+        },
+        {
+          "level": 10,
+          "xp": 13620,
+          "desc": "New Item! Pet Rabbit - aww what a cute widdle bunny wabbit!"
+        },
+        {
+          "level": 11,
+          "xp": 16380,
+          "desc": "New Item! Rejuv Potion - resets all Monkey Tower and Hero cooldowns, restores 50 lives. Geraldo's main attack pierce increases."
+        },
+        {
+          "level": 12,
+          "xp": 14400,
+          "desc": "New Item! Genie Bottle - summons a plasma-powered Genie Monkey that lasts for 2 rounds. Creepy Idol can now apply an occasional short stun to passing visible MOAB-class Bloons."
+        },
+        {
+          "level": 13,
+          "xp": 16650,
+          "desc": "Shooty Turret fires faster with increased damage, and Stack of Old Nails do more damage."
+        },
+        {
+          "level": 14,
+          "xp": 14940,
+          "desc": "See Invisibility Potion grants additional range and lasts longer."
+        },
+        {
+          "level": 15,
+          "xp": 16380,
+          "desc": "Sharpening Stone increases pierce even more, and Blade Trap creates a more powerful effect when triggered."
+        },
+        {
+          "level": 16,
+          "xp": 17820,
+          "desc": "Stack of Old Nails becomes a Nail Mine, Jar of Pickles grants additional bonus damage vs. Fortified Bloons, and Gerry's Fire gains bonus burny damage and lasts 10 rounds."
+        },
+        {
+          "level": 17,
+          "xp": 19260,
+          "desc": "Geraldo's main attack does more damage and Amaz-o-Glue now has a small effect on MOAB-class Bloons."
+        },
+        {
+          "level": 18,
+          "xp": 20700,
+          "desc": "Genie gains a second close-target attack. When Creepy Idol expires, it covers nearby MOAB-class Bloons with a Mystical Shroud, causing damage when popped."
+        },
+        {
+          "level": 19,
+          "xp": 16470,
+          "desc": "Geraldo's main attack greatly improved and See Invisibility Potion gains bonus damage to Camo Bloons."
+        },
+        {
+          "level": 20,
+          "xp": 17280,
+          "desc": "New Item! Paragon Power Totem - adds paragon power to the next paragon created. Shop restocks fully! Geraldo's main attack does more damage."
+        }
+      ]
+    },
+    "Corvus": {
+      "cost": 1325,
+      "levels": [
+        {
+          "level": 1,
+          "xp": 0,
+          "desc": "Haunted Bloons are weakened and explode when popped, adding Mana to the Mana Pool. The Spirit attacks Bloons anywhere on the map at Corvus' command. Learns: Spear, Nourishment, Repel."
+        },
+        {
+          "level": 2,
+          "xp": 257,
+          "desc": "The Spirit grows in size and can hit more Bloons."
+        },
+        {
+          "level": 3,
+          "xp": 656,
+          "desc": "Soul Harvest ability: Harvests nearby Bloons in an instant. Learns: Echo, Haste."
+        },
+        {
+          "level": 4,
+          "xp": 1425,
+          "desc": "The Spirit does more damage. Learns: Soul Barrier, Trample"
+        },
+        {
+          "level": 5,
+          "xp": 2651,
+          "desc": "Learns: Frostbound, Aggression, Vision"
+        },
+        {
+          "level": 6,
+          "xp": 4674,
+          "desc": "Increased damage when Haunted Bloons explode. The Spirit does more damage. Learns: Ember"
+        },
+        {
+          "level": 7,
+          "xp": 7382,
+          "desc": "Spirit Walk ability: Corvus can shift to a valid location. Learns: Ancestral Might, Malevolence"
+        },
+        {
+          "level": 8,
+          "xp": 11856,
+          "desc": "Spiritual Balance means the Mana Pool fills faster when it is nearly empty. Haste gives increased speed and agility. Learns: Storm"
+        },
+        {
+          "level": 9,
+          "xp": 13367,
+          "desc": "The Spirit's base damage increased and does extra damage to MOABs. Frostbound can hit MOABs. Soul Barrier can block more Bloons from leaking."
+        },
+        {
+          "level": 10,
+          "xp": 19409,
+          "desc": "Dark Ritual ability: Harvests a huge number of Bloons near Corvus. Trample does more damage to more Bloons. Learns: Recovery"
+        },
+        {
+          "level": 11,
+          "xp": 23342,
+          "desc": "Spiritual Attunement means the Spirit grows in power as the Mana Pool fills. Soul Harvest does more damage, and extra damage to Ceramic Bloons. Frostbound gains permafrost."
+        },
+        {
+          "level": 12,
+          "xp": 20520,
+          "desc": "Increased damage when Haunted Bloons explode. Spear does more damage. Repel can push MOABs."
+        },
+        {
+          "level": 13,
+          "xp": 23726,
+          "desc": "Ancestral Might does more damage. Learns: Overload"
+        },
+        {
+          "level": 14,
+          "xp": 21290,
+          "desc": "The Spirit does more damage to Bloons. Malevolence does more damage and extra damage to Ceramic Bloons."
+        },
+        {
+          "level": 15,
+          "xp": 23342,
+          "desc": "Ember's fire drops more often and does more damage. Nourishment gives more Cash per Mana."
+        },
+        {
+          "level": 16,
+          "xp": 25394,
+          "desc": "Corvus has increased range. The Spirit does more damage to Bloons."
+        },
+        {
+          "level": 17,
+          "xp": 27446,
+          "desc": "Haunted Bloons are weaker, and explosions do more damage. Soul Barrier can block more Bloons from leaking."
+        },
+        {
+          "level": 18,
+          "xp": 29498,
+          "desc": "Storm's energy blades hit more Bloons and do more damage. Spear does more damage."
+        },
+        {
+          "level": 19,
+          "xp": 23470,
+          "desc": "Corvus can Haunt MOAB-Class Bloons. Trample does more damage to Bloons."
+        },
+        {
+          "level": 20,
+          "xp": 24624,
+          "desc": "The Spirit base damage increases and does extra damage to MOABs. Ancestral Might does more damage. Overload does more damage. Nourishment gives more Cash."
+        }
+      ]
+    },
+    "Rosalia": {
+      "cost": 875,
+      "levels": [
+        {
+          "level": 1,
+          "xp": 0,
+          "desc": "Rosalia jets around her workshop equipped with a powerful laser."
+        },
+        {
+          "level": 2,
+          "xp": 257,
+          "desc": "Grenade attack unlocked! Switch between weapons to deal with all sorts of Bloons."
+        },
+        {
+          "level": 3,
+          "xp": 656,
+          "desc": "Scatter Missile ability: Rosalia's Workshop launches a missile that rains destruction from above."
+        },
+        {
+          "level": 4,
+          "xp": 1425,
+          "desc": "Adrenaline Rush. Rosalia attacks faster the more Bloons are nearby!"
+        },
+        {
+          "level": 5,
+          "xp": 2651,
+          "desc": "Rosalia\u2019s attacks are improved, grenades can bounce multiple times, and weapons fire an enhanced shot every 10th attack."
+        },
+        {
+          "level": 6,
+          "xp": 4674,
+          "desc": "Aircraft Efficiency. Monkey Aces and Heli Pilots placed near the workshop have all upgrade costs reduced."
+        },
+        {
+          "level": 7,
+          "xp": 7382,
+          "desc": "Upgraded Jetpack! Rosalia hovers above the battlefield. Flight Boost ability: for a short time all nearby aircraft fly faster & Rosalia pursues Bloons over the whole map, using both weapons!"
+        },
+        {
+          "level": 8,
+          "xp": 11856,
+          "desc": "Grenades deal more damage, and Laser deals much more damage to MOAB-Class Bloons."
+        },
+        {
+          "level": 9,
+          "xp": 13367,
+          "desc": "Scatter Missile releases more mini-missiles when used."
+        },
+        {
+          "level": 10,
+          "xp": 19409,
+          "desc": "Kinetic Charge ability: Charge attaches to a Bloon, harnessing energy when the target takes damage. Then releases accumulated energy in a huge detonation."
+        },
+        {
+          "level": 11,
+          "xp": 23342,
+          "desc": "Adrenaline Rush. Maximum attack rate boost increased."
+        },
+        {
+          "level": 12,
+          "xp": 20520,
+          "desc": "Grenades become much bouncier and Laser deals more damage!"
+        },
+        {
+          "level": 13,
+          "xp": 23726,
+          "desc": "Rosalia\u2019s attacks are improved with Bouncy Grenades now also creating cluster explosions, Lasers upgrading to Plasma, and even stronger enhanced 10th attacks."
+        },
+        {
+          "level": 14,
+          "xp": 21290,
+          "desc": "Scatter Missile deals more damage, especially to MOABs!"
+        },
+        {
+          "level": 15,
+          "xp": 23342,
+          "desc": "Laser attack deals much more damage to MOAB-Class Bloons, and Grenades deal more to Ceramic Bloons."
+        },
+        {
+          "level": 16,
+          "xp": 25394,
+          "desc": "Kinetic Charge and Scatter Missile cooldowns reduced."
+        },
+        {
+          "level": 17,
+          "xp": 27446,
+          "desc": "Adrenaline Rush. Maximum attack rate boost increased."
+        },
+        {
+          "level": 18,
+          "xp": 29498,
+          "desc": "Flight Boost cooldown greatly reduced."
+        },
+        {
+          "level": 19,
+          "xp": 23470,
+          "desc": "Rosalia\u2019s attacks are improved, Grenades have larger clusters and Laser deals even more damage to MOAB-Class Bloons."
+        },
+        {
+          "level": 20,
+          "xp": 24624,
+          "desc": "Guardian Automaton: The Anti-Bloon\u2019s upgrade cost is reduced by 30%. Scatter Missile now fires triple the missiles, and Kinetic Charge damage is greatly increased."
+        }
+      ]
+    }
+  }
+}

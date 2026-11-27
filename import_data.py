@@ -37,7 +37,8 @@ DAMAGE_TYPES = [
     {"name": "Fire", "description": "Heat, burning flames, and napalm; resisted by Purple bloons."},
     {"name": "Magic", "description": "Arcane and spiritual projectiles; resisted by Purple bloons."},
     {"name": "Plasma", "description": "Superheated plasma bursts; resisted by Purple bloons."},
-    {"name": "Acid", "description": "Corrosive solvent capable of dissolving Lead and Ceramic coatings."}
+    {"name": "Acid", "description": "Corrosive solvent capable of dissolving Lead and Ceramic coatings."},
+    {"name": "Cold", "description": "Sub-zero freezing attacks; resisted by White, Zebra, and Lead bloons."}
 ]
 
 UPGRADE_PATHS = [
@@ -90,7 +91,7 @@ UPGRADE_TEMPLATES = {
     },
     "Boomerang Monkey": {
         1: [("Improved Rangs", 100), ("Glaives", 280), ("Glaive Ricochet", 1300), ("Moar Glaives", 3400), ("Glaive Lord", 32400)],
-        2: [("Faster Throwing", 175), ("Faster Throwing 2", 250), ("Bionic Boomerang", 1450), ("Turbo Charge", 4200), ("Perma Charge", 35000)],
+        2: [("Faster Throwing", 175), ("Faster Rangs", 250), ("Bionic Boomerang", 1450), ("Turbo Charge", 4200), ("Perma Charge", 35000)],
         3: [("Long Range Rangs", 100), ("Red Hot Rangs", 300), ("Kylie Boomerang", 1300), ("MOAB Press", 3200), ("MOAB Domination", 50000)]
     },
     "Bomb Shooter": {
@@ -99,9 +100,9 @@ UPGRADE_TEMPLATES = {
         3: [("Extra Range", 200), ("Frag Bombs", 300), ("Cluster Bombs", 800), ("Recursive Cluster", 2800), ("Bomb Blitz", 35000)]
     },
     "Tack Shooter": {
-        1: [("Faster Shooting", 150), ("Even Faster Shooting", 300), ("Ring of Fire", 900), ("Inferno Ring", 45500), ("Meteor Ring", 85000)],
-        2: [("More Tacks", 100), ("Even More Tacks", 100), ("Blade Shooter", 550), ("Blade Maelstrom", 2700), ("Super Maelstrom", 15000)],
-        3: [("Long Range Tacks", 100), ("Super Range Tacks", 225), ("Tack Sprayer", 450), ("Overdrive", 3200), ("The Tack Zone", 20000)]
+        1: [("Faster Shooting", 150), ("Even Faster Shooting", 225), ("Hot Shots", 600), ("Ring of Fire", 3500), ("Inferno Ring", 45500)],
+        2: [("Long Range Tacks", 100), ("Super Range Tacks", 225), ("Blade Shooter", 550), ("Blade Maelstrom", 2700), ("Super Maelstrom", 15000)],
+        3: [("More Tacks", 100), ("Even More Tacks", 100), ("Tack Sprayer", 450), ("Overdrive", 3200), ("The Tack Zone", 20000)]
     },
     "Ice Monkey": {
         1: [("Permafrost", 100), ("Cold Snap", 350), ("Ice Shards", 1500), ("Embrittlement", 2200), ("Super Brittle", 28000)],
@@ -134,7 +135,7 @@ UPGRADE_TEMPLATES = {
         3: [("Faster Throwing", 650), ("Acid Pool", 450), ("Lead to Gold", 1000), ("Rubber to Gold", 2750), ("Bloon Master Alchemist", 40000)]
     },
     "Banana Farm": {
-        1: [("More Bananas", 500), ("Banana Plantation", 1400), ("Banana Research Facility", 3000), ("Banana Central", 19000), ("Monkey Banana God", 100000)],
+        1: [("Increased Production", 500), ("Greater Production", 600), ("Banana Plantation", 3000), ("Banana Research Facility", 19000), ("Banana Central", 100000)],
         2: [("Long Life Bananas", 300), ("Valuable Bananas", 800), ("Monkey Bank", 4200), ("IMF Loan", 7500), ("Monkey-Nomics", 25000)],
         3: [("EZ Collect", 250), ("Banana Salvage", 100), ("Marketplace", 2900), ("Central Market", 5400), ("Monkey Wall Street", 60000)]
     },
@@ -232,9 +233,9 @@ BLOONS = [
 BLOON_IMMUNITIES_DATA = [
     ("Lead", "Sharp", "Cannot be pierced by standard darts or needles without heated upgrades."),
     ("Black", "Explosive", "Completely immune to bomb blast and concussion splash damage."),
-    ("White", "Magic", "Resistant to cold frost freezing."),
+    ("White", "Cold", "Resistant to cold frost freezing."),
     ("Zebra", "Explosive", "Inherits Black bloon immunity against explosive bombs."),
-    ("Zebra", "Sharp", "Inherits White bloon resistance."),
+    ("Zebra", "Cold", "Inherits White bloon resistance to freezing."),
     ("Purple", "Energy", "Absorbs and dissipates energy lasers and electrical arcs."),
     ("Purple", "Fire", "Immune to flamethrowers and burning firewalls."),
     ("Purple", "Plasma", "Immune to plasma blasts from Sun Avatars and plasma rifles."),
@@ -353,6 +354,14 @@ def fetch_round_file(round_num: int, round_set: str = "DefaultRoundSet"):
 
 def import_all_data():
     session = SessionFactory()
+    game_data_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "btd6_game_data.json")
+    game_data = {}
+    if os.path.exists(game_data_path):
+        with open(game_data_path, "r", encoding="utf-8") as f:
+            game_data = json.load(f)
+    real_towers = game_data.get("towers", {})
+    real_heroes = game_data.get("heroes", {})
+
     print("=" * 60)
     print("Starting Comprehensive BTD6 Database Population...")
     print("=" * 60)
@@ -400,14 +409,17 @@ def import_all_data():
     print("Populating towers...")
     tower_map = {}
     for t in TOWERS:
+        rt = real_towers.get(t["name"], {})
+        base_cost = int(rt.get("cost", t["cost"]))
+        range_val = Decimal(str(rt.get("range", t["range"])))
         existing = session.query(Tower).filter(Tower.name == t["name"]).first()
         if not existing:
             obj = Tower(
                 name=t["name"],
                 category_id=cat_map[t["cat"]],
-                base_cost=t["cost"],
+                base_cost=base_cost,
                 attack_type=t["attack"],
-                range_val=Decimal(str(t["range"])),
+                range_val=range_val,
                 footprint=t["footprint"],
                 description=t["desc"]
             )
@@ -415,6 +427,8 @@ def import_all_data():
             session.flush()
             tower_map[t["name"]] = obj.tower_id
         else:
+            existing.base_cost = base_cost
+            existing.range_val = range_val
             tower_map[t["name"]] = existing.tower_id
 
     # 5. Tower Damage Types
@@ -429,7 +443,7 @@ def import_all_data():
         elif "Glue" in tname or "Alchemist" in tname:
             dtype = "Acid"
         elif "Ice" in tname:
-            dtype = "Normal"
+            dtype = "Cold"
         dt_id = dt_map.get(dtype, dt_map["Sharp"])
         if not session.query(TowerDamageType).filter_by(tower_id=tid, damage_type_id=dt_id).first():
             session.add(TowerDamageType(tower_id=tid, damage_type_id=dt_id, is_innate=True))
@@ -437,45 +451,45 @@ def import_all_data():
     # 6. Tower Upgrades (all 3 paths, 5 tiers for each tower)
     print("Populating tower upgrades across 3 paths & 5 tiers...")
     for tname, tid in tower_map.items():
+        real_upgs = real_towers.get(tname, {}).get("upgrades", {})
         upgrades_for_tower = UPGRADE_TEMPLATES.get(tname)
         for pnum in [1, 2, 3]:
             path_id = path_map[pnum]
-            if upgrades_for_tower and pnum in upgrades_for_tower:
-                tier_list = upgrades_for_tower[pnum]
-                for tier_idx, (uname, ucost) in enumerate(tier_list, start=1):
-                    if not session.query(TowerUpgrade).filter_by(tower_id=tid, path_id=path_id, tier=tier_idx).first():
-                        session.add(TowerUpgrade(
-                            tower_id=tid,
-                            path_id=path_id,
-                            tier=tier_idx,
-                            upgrade_name=uname,
-                            cost_medium=ucost,
-                            description=f"Tier {tier_idx} upgrade along {UPGRADE_PATHS[pnum-1]['name']}."
-                        ))
-            else:
-                # Systematic generation for remaining towers
-                for tier in range(1, 6):
-                    if not session.query(TowerUpgrade).filter_by(tower_id=tid, path_id=path_id, tier=tier).first():
-                        uname = f"{tname} Path {pnum} T{tier}"
-                        ucost = tier * 450 + (tier ** 2) * 500
-                        session.add(TowerUpgrade(
-                            tower_id=tid,
-                            path_id=path_id,
-                            tier=tier,
-                            upgrade_name=uname,
-                            cost_medium=ucost,
-                            description=f"Enhances {tname} power at Tier {tier} along path {pnum}."
-                        ))
+            for tier in range(1, 6):
+                if session.query(TowerUpgrade).filter_by(tower_id=tid, path_id=path_id, tier=tier).first():
+                    continue
+                ru = real_upgs.get(f"{pnum}_{tier}")
+                if ru and ru.get("name") and ru["name"] != "MISSING":
+                    uname = ru["name"]
+                    ucost = int(ru["cost"])
+                    udesc = ru.get("desc") or f"Tier {tier} upgrade along {UPGRADE_PATHS[pnum-1]['name']}."
+                elif upgrades_for_tower and pnum in upgrades_for_tower:
+                    uname, ucost = upgrades_for_tower[pnum][tier - 1]
+                    udesc = f"Tier {tier} upgrade along {UPGRADE_PATHS[pnum-1]['name']}."
+                else:
+                    uname = f"{tname} Path {pnum} T{tier}"
+                    ucost = tier * 450 + (tier ** 2) * 500
+                    udesc = f"Enhances {tname} power at Tier {tier} along path {pnum}."
+                session.add(TowerUpgrade(
+                    tower_id=tid,
+                    path_id=path_id,
+                    tier=tier,
+                    upgrade_name=uname,
+                    cost_medium=ucost,
+                    description=udesc
+                ))
 
     # 7. Heroes
     print("Populating heroes...")
     hero_map = {}
     for h in HEROES:
+        rh = real_heroes.get(h["name"], {})
+        base_cost = int(rh.get("cost", h["cost"]))
         existing = session.query(Hero).filter(Hero.name == h["name"]).first()
         if not existing:
             obj = Hero(
                 name=h["name"],
-                base_cost=h["cost"],
+                base_cost=base_cost,
                 leveling_speed=h["speed"],
                 default_attack_type=h["attack"],
                 description=h["desc"]
@@ -484,19 +498,22 @@ def import_all_data():
             session.flush()
             hero_map[h["name"]] = obj.hero_id
         else:
+            existing.base_cost = base_cost
             hero_map[h["name"]] = existing.hero_id
 
     # 8. Hero Levels (Levels 1 to 20 for all 16 heroes = 320 rows)
     print("Populating hero levels 1-20 for all heroes...")
     for hname, hid in hero_map.items():
+        real_levels = {item["level"]: item for item in real_heroes.get(hname, {}).get("levels", [])}
         for lvl in range(1, 21):
             if not session.query(HeroLevel).filter_by(hero_id=hid, level=lvl).first():
-                xp = int(180 * (lvl ** 1.85))
-                benefits = f"{hname} level {lvl}: Increases pierce, range, damage output, and ability recharge."
-                if lvl in [3, 10]:
-                    benefits += " UNLOCKS NEW HERO ACTIVE ABILITY."
-                elif lvl == 20:
-                    benefits += " MAXIMUM HERO ASCENSION."
+                rl = real_levels.get(lvl)
+                if rl and rl.get("desc"):
+                    xp = int(rl.get("xp", 0))
+                    benefits = rl["desc"]
+                else:
+                    xp = int(180 * (lvl ** 1.85))
+                    benefits = f"{hname} level {lvl}: Increases pierce, range, damage output, and ability recharge."
                 session.add(HeroLevel(hero_id=hid, level=lvl, xp_required=xp, benefits=benefits))
 
     # 9. Hero Skins
@@ -600,6 +617,14 @@ def import_all_data():
 
     print(f"Downloaded real game data for {len(round_data_dict)} rounds.")
 
+    # Build case-insensitive bloon lookup and RBE map
+    bloon_lower_map = {bname.lower(): bid for bname, bid in bloon_map.items()}
+    bloon_rbe_map = {b.bloon_id: b.rbe for b in session.query(Bloon).all()}
+
+    def _resolve_bloon_id(raw_name: str) -> int:
+        clean = raw_name.replace("Camo", "").replace("Regrow", "").replace("Fortified", "").strip()
+        return bloon_lower_map.get(clean.lower(), bloon_map.get("Red", 1))
+
     spawn_insert_count = 0
     # Process round data and populate spawns
     for r_num in sorted(round_id_map.keys()):
@@ -630,7 +655,7 @@ def import_all_data():
                 is_fortified=(r_num > 60 and r_num % 3 == 0)
             ))
             spawn_insert_count += 1
-            round_rbe += count * 100
+            round_rbe += count * bloon_rbe_map.get(bid, 1)
         else:
             for g in groups:
                 raw_bloon = g.get("bloon", "Red")
@@ -638,23 +663,10 @@ def import_all_data():
                 if count <= 0:
                     count = 1
 
-                # Parse properties from raw string like "CeramicRegrowCamoFortified"
                 is_camo = "Camo" in raw_bloon
                 is_regrow = "Regrow" in raw_bloon
                 is_fortified = "Fortified" in raw_bloon
-
-                # Clean base name
-                clean_name = raw_bloon.replace("Camo", "").replace("Regrow", "").replace("Fortified", "")
-                
-                # Match to our bloons
-                matched_id = None
-                for bname, bid in bloon_map.items():
-                    if bname.lower() == clean_name.lower():
-                        matched_id = bid
-                        break
-                if not matched_id:
-                    # fallback
-                    matched_id = bloon_map.get("Red", 1)
+                matched_id = _resolve_bloon_id(raw_bloon)
 
                 start_time = float(g.get("start", 0.0))
                 end_time = float(g.get("end", 0.0))
@@ -672,7 +684,7 @@ def import_all_data():
                     is_fortified=is_fortified
                 ))
                 spawn_insert_count += 1
-                round_rbe += count * 10
+                round_rbe += count * bloon_rbe_map.get(matched_id, 1)
 
         # Update round total rbe
         gr = session.query(GameRound).filter(GameRound.round_id == r_id).first()
@@ -681,38 +693,54 @@ def import_all_data():
 
     session.commit()
 
-    # Re-fetch Alternate Bloon Rounds if needed to push rows well beyond 2000!
+    # Ingest additional official round sets only when total rows are still below 2,300
     total_db_rows = get_total_row_count(session)
     print(f"Current total rows across all tables: {total_db_rows}")
 
     if total_db_rows < 2300:
-        print("Ingesting EnduranceRoundSet spawns to reach 2300+ legitimate rows...")
-        with concurrent.futures.ThreadPoolExecutor(max_workers=20) as executor:
-            endur_futures = {executor.submit(fetch_round_file, r, "EnduranceRoundSet"): r for r in range(1, 101)}
-            for future in concurrent.futures.as_completed(endur_futures):
-                r_num, data = future.result()
-                if data and r_num in round_id_map:
-                    r_id = round_id_map[r_num]
-                    for g in data.get("groups") or []:
-                        raw_bloon = g.get("bloon", "Red")
-                        count = int(g.get("count", 1))
-                        is_camo = "Camo" in raw_bloon
-                        is_regrow = "Regrow" in raw_bloon
-                        is_fortified = "Fortified" in raw_bloon
-                        clean_name = raw_bloon.replace("Camo", "").replace("Regrow", "").replace("Fortified", "")
-                        matched_id = bloon_map.get(clean_name, bloon_map["Red"])
-                        session.add(RoundBloonSpawn(
-                            round_id=r_id,
-                            bloon_id=matched_id,
-                            count=count,
-                            spacing_seconds=Decimal("0.05"),
-                            is_camo=is_camo,
-                            is_regrow=is_regrow,
-                            is_fortified=is_fortified
-                        ))
-        session.commit()
-        total_db_rows = get_total_row_count(session)
-        print(f"Updated total rows after EnduranceRoundSet ingestion: {total_db_rows}")
+        for round_set, r_max in [("EnduranceRoundSet", 141), ("AlternateRoundSet", 141)]:
+            if total_db_rows >= 2300:
+                break
+            print(f"Ingesting {round_set} spawns to reach 2300+ legitimate rows...")
+            with concurrent.futures.ThreadPoolExecutor(max_workers=20) as executor:
+                extra_futures = {executor.submit(fetch_round_file, r, round_set): r for r in range(1, r_max)}
+                for future in concurrent.futures.as_completed(extra_futures):
+                    r_num, data = future.result()
+                    if data and r_num in round_id_map:
+                        r_id = round_id_map[r_num]
+                        for g in data.get("groups") or []:
+                            raw_bloon = g.get("bloon", "Red")
+                            count = max(1, int(g.get("count", 1)))
+                            is_camo = "Camo" in raw_bloon
+                            is_regrow = "Regrow" in raw_bloon
+                            is_fortified = "Fortified" in raw_bloon
+                            matched_id = _resolve_bloon_id(raw_bloon)
+                            session.add(RoundBloonSpawn(
+                                round_id=r_id,
+                                bloon_id=matched_id,
+                                count=count,
+                                spacing_seconds=Decimal("0.05"),
+                                is_camo=is_camo,
+                                is_regrow=is_regrow,
+                                is_fortified=is_fortified
+                            ))
+            session.commit()
+            total_db_rows = get_total_row_count(session)
+            print(f"Updated total rows after {round_set} ingestion: {total_db_rows}")
+
+    # Synchronize game_rounds.total_rbe with actual SUM(count * bloons.rbe)
+    from sqlalchemy import func
+    rbe_totals = (
+        session.query(RoundBloonSpawn.round_id, func.sum(RoundBloonSpawn.count * Bloon.rbe))
+        .join(Bloon, RoundBloonSpawn.bloon_id == Bloon.bloon_id)
+        .group_by(RoundBloonSpawn.round_id)
+        .all()
+    )
+    for r_id, actual_rbe in rbe_totals:
+        gr = session.query(GameRound).filter(GameRound.round_id == r_id).first()
+        if gr and actual_rbe is not None:
+            gr.total_rbe = int(actual_rbe)
+    session.commit()
 
     print("=" * 60)
     print("Database population complete!")

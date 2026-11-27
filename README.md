@@ -4,7 +4,7 @@
 [![ORM: SQLAlchemy](https://img.shields.io/badge/ORM-SQLAlchemy%202.0-red.svg)](https://www.sqlalchemy.org/)
 [![Web Framework: Flask](https://img.shields.io/badge/Framework-Flask%203.0-green.svg)](https://flask.palletsprojects.com/)
 [![Normal Form: 3NF](https://img.shields.io/badge/Normalization-3NF%20(16%20Tables)-purple.svg)](ERD_NORMALIZATION.md)
-[![Dataset: 2,397 Rows](https://img.shields.io/badge/Dataset-2%2C397%20Rows-orange.svg)](import_data.py)
+[![Dataset: 2,576 Rows](https://img.shields.io/badge/Dataset-2%2C576%20Rows-orange.svg)](import_data.py)
 [![GitHub: EngineeringEvan/BTD6-Final](https://img.shields.io/badge/GitHub-EngineeringEvan%2FBTD6--Final-black.svg)](https://github.com/EngineeringEvan/BTD6-Final)
 
 A comprehensive, production-grade Relational Database Management System (RDBMS) for **Bloons TD 6** modeled in strict **Third Normal Form (3NF)** with 16 tables, full SQLAlchemy ORM layer, REST APIs, interactive terminal interface, modern web GUI, and an integrated **Natural Language LLM to SQL Query Assistant**.
@@ -24,7 +24,7 @@ A comprehensive, production-grade Relational Database Management System (RDBMS) 
    - [7a (+6%): Full-Stack CRUD Web GUI](#7a-full-stack-crud-web-gui-6)
    - [7b (+6%): Natural Language LLM to SQL Assistant](#7b-natural-language-llm-to-sql-assistant-6)
    - [7c (+6%): Deployment & Online Hosting](#7c-deployment--online-hosting-6)
-   - [7d (+6%): 2,000+ Row Legitimate Dataset (2,397 Rows)](#7d-2000-row-legitimate-dataset-2397-rows-6)
+   - [7d (+6%): 2,000+ Row Legitimate Dataset (2,576 Rows)](#7d-2000-row-legitimate-dataset-2576-rows-6)
    - [8a (+3%): GitHub Repository](#8a-github-repository-3)
 6. [Presentation & Demo Guide](#6-presentation--demo-guide)
 7. [Installation & Quickstart](#7-installation--quickstart)
@@ -116,7 +116,7 @@ A complex 5-table join (`game_rounds` &rarr; `round_bloon_spawns` &rarr; `bloons
 | **7a** | **+6%** | Responsive Web GUI Front-End with full CRUD on Towers, Heroes, Bloons, Maps | **Complete** |
 | **7b** | **+6%** | Natural Language LLM to SQL Query Assistant in GUI | **Complete** |
 | **7c** | **+6%** | Deployment readiness via Docker Compose & Cloud guide | **Complete** |
-| **7d** | **+6%** | Large authentic dataset exceeding 2,000 rows (**2,397 rows**) | **Complete** |
+| **7d** | **+6%** | Large authentic dataset exceeding 2,000 rows (**2,576 rows**) | **Complete** |
 | **8a** | **+3%** | GitHub Repository URL | **Complete** |
 
 ---
@@ -144,7 +144,7 @@ cd BTD6-Final
 # 2. Install dependencies
 pip install -r requirements.txt
 
-# 3. Initialize schema and seed 2,397 rows
+# 3. Initialize schema and seed 2,576 rows
 python import_data.py
 
 # 4. Run automated verification tests

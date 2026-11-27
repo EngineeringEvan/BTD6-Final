@@ -36,7 +36,7 @@
     <div class="flex items-center gap-3 text-xs">
       <div class="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 px-3 py-1.5 rounded-lg flex items-center gap-2">
         <i class="fa-solid fa-database animate-pulse"></i>
-        <span>Live DB: <strong id="stat-total-rows">2,397</strong> Rows</span>
+        <span>Live DB: <strong id="stat-total-rows">2,576</strong> Rows</span>
       </div>
       <a href="https://github.com/EngineeringEvan/BTD6-Final" target="_blank" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg border border-slate-700 flex items-center gap-2 transition">
         <i class="fa-brands fa-github text-amber-400"></i>
@@ -497,6 +497,127 @@
     </div>
   </div>
 
+  <!-- Create/Edit Hero Modal -->
+  <div id="modal-hero" class="fixed inset-0 bg-black/75 hidden items-center justify-center p-4 z-50">
+    <div class="glass-panel bg-slate-900 border border-slate-700 rounded-xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 id="modal-hero-title" class="font-bold text-lg text-white">Add New Hero</h3>
+        <button onclick="closeHeroModal()" class="text-slate-400 hover:text-white">&times;</button>
+      </div>
+      <input type="hidden" id="hero-form-id">
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Hero Name (UNIQUE)</label>
+          <input type="text" id="hero-name" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Base Cost (CHECK >= 0)</label>
+            <input type="number" id="hero-cost" value="540" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Leveling Speed</label>
+            <input type="text" id="hero-speed" value="1.0x" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Default Attack Type</label>
+          <input type="text" id="hero-attack" value="Bow & Arrow" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Description</label>
+          <textarea id="hero-desc" rows="2" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white"></textarea>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
+        <button onclick="closeHeroModal()" class="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 text-xs font-semibold">Cancel</button>
+        <button onclick="saveHero()" class="px-4 py-2 rounded-lg bg-purple-600 text-white font-bold text-xs">Save Hero</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create/Edit Bloon Modal -->
+  <div id="modal-bloon" class="fixed inset-0 bg-black/75 hidden items-center justify-center p-4 z-50">
+    <div class="glass-panel bg-slate-900 border border-slate-700 rounded-xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 id="modal-bloon-title" class="font-bold text-lg text-white">Add New Bloon</h3>
+        <button onclick="closeBloonModal()" class="text-slate-400 hover:text-white">&times;</button>
+      </div>
+      <input type="hidden" id="bloon-form-id">
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Bloon Name (UNIQUE)</label>
+          <input type="text" id="bloon-name" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Speed (CHECK > 0)</label>
+            <input type="number" id="bloon-speed" value="1.5" step="0.1" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">RBE (CHECK > 0)</label>
+            <input type="number" id="bloon-rbe" value="10" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white">
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-4 pt-1 text-xs text-slate-300">
+          <label class="flex items-center gap-1.5"><input type="checkbox" id="bloon-camo" class="rounded bg-slate-800"> Default Camo</label>
+          <label class="flex items-center gap-1.5"><input type="checkbox" id="bloon-moab" class="rounded bg-slate-800"> MOAB-Class</label>
+          <label class="flex items-center gap-1.5"><input type="checkbox" id="bloon-boss" class="rounded bg-slate-800"> Boss</label>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
+        <button onclick="closeBloonModal()" class="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 text-xs font-semibold">Cancel</button>
+        <button onclick="saveBloon()" class="px-4 py-2 rounded-lg bg-rose-600 text-white font-bold text-xs">Save Bloon</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create/Edit Map Modal -->
+  <div id="modal-map" class="fixed inset-0 bg-black/75 hidden items-center justify-center p-4 z-50">
+    <div class="glass-panel bg-slate-900 border border-slate-700 rounded-xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 id="modal-map-title" class="font-bold text-lg text-white">Add New Map</h3>
+        <button onclick="closeMapModal()" class="text-slate-400 hover:text-white">&times;</button>
+      </div>
+      <input type="hidden" id="map-form-id">
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Map Name (UNIQUE)</label>
+          <input type="text" id="map-name" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Difficulty (CHECK)</label>
+            <select id="map-difficulty" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white">
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+              <option value="Expert">Expert</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Track Length (m > 0)</label>
+            <input type="number" id="map-length" value="100.0" step="1.0" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Entrances (>= 1)</label>
+            <input type="number" id="map-entrances" value="1" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Exits (>= 1)</label>
+            <input type="number" id="map-exits" value="1" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-white">
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
+        <button onclick="closeMapModal()" class="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 text-xs font-semibold">Cancel</button>
+        <button onclick="saveMap()" class="px-4 py-2 rounded-lg bg-emerald-600 text-white font-bold text-xs">Save Map</button>
+      </div>
+    </div>
+  </div>
+
   <!-- JAVASCRIPT LOGIC -->
   <script>
     // Tab Switching
@@ -636,14 +757,71 @@
             <td class="p-3 text-slate-300">${h.leveling_speed}</td>
             <td class="p-3 text-slate-300">${h.default_attack_type}</td>
             <td class="p-3 text-xs text-slate-400 max-w-xs truncate">${h.description || ''}</td>
-            <td class="p-3 text-right">
-              <button onclick="deleteHero(${h.hero_id}, '${h.name}')" class="text-xs text-rose-400 hover:text-rose-300 p-1">
+            <td class="p-3 text-right space-x-2">
+              <button onclick="editHero(${JSON.stringify(h).replace(/"/g, '&quot;')})" class="text-xs text-sky-400 hover:text-sky-300 p-1">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+              <button onclick="deleteHero(${h.hero_id}, ${JSON.stringify(h.name).replace(/"/g, '&quot;')})" class="text-xs text-rose-400 hover:text-rose-300 p-1">
                 <i class="fa-solid fa-trash"></i>
               </button>
             </td>
           </tr>
         `;
       });
+    }
+
+    function openCreateHeroModal() {
+      document.getElementById('modal-hero-title').innerText = 'Add New Hero';
+      document.getElementById('hero-form-id').value = '';
+      document.getElementById('hero-name').value = '';
+      document.getElementById('hero-name').disabled = false;
+      document.getElementById('hero-cost').value = '540';
+      document.getElementById('hero-speed').value = '1.0x';
+      document.getElementById('hero-attack').value = 'Bow & Arrow';
+      document.getElementById('hero-desc').value = '';
+      document.getElementById('modal-hero').classList.remove('hidden');
+      document.getElementById('modal-hero').classList.add('flex');
+    }
+
+    function editHero(h) {
+      document.getElementById('modal-hero-title').innerText = 'Edit Hero: ' + h.name;
+      document.getElementById('hero-form-id').value = h.hero_id;
+      document.getElementById('hero-name').value = h.name;
+      document.getElementById('hero-name').disabled = true;
+      document.getElementById('hero-cost').value = h.base_cost;
+      document.getElementById('hero-speed').value = h.leveling_speed;
+      document.getElementById('hero-attack').value = h.default_attack_type;
+      document.getElementById('hero-desc').value = h.description || '';
+      document.getElementById('modal-hero').classList.remove('hidden');
+      document.getElementById('modal-hero').classList.add('flex');
+    }
+
+    function closeHeroModal() {
+      document.getElementById('modal-hero').classList.add('hidden');
+      document.getElementById('modal-hero').classList.remove('flex');
+    }
+
+    async function saveHero() {
+      const hid = document.getElementById('hero-form-id').value;
+      const body = {
+        name: document.getElementById('hero-name').value,
+        base_cost: parseInt(document.getElementById('hero-cost').value),
+        leveling_speed: document.getElementById('hero-speed').value,
+        default_attack_type: document.getElementById('hero-attack').value,
+        description: document.getElementById('hero-desc').value
+      };
+      const res = await fetch(hid ? `/api/heroes/${hid}` : '/api/heroes', {
+        method: hid ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json();
+      if (data.success) {
+        closeHeroModal();
+        loadHeroes();
+      } else {
+        alert('Constraint or validation error: ' + (data.error || 'Failed'));
+      }
     }
 
     async function deleteHero(id, name) {
@@ -671,12 +849,70 @@
             <td class="p-3 font-mono text-rose-400 font-bold">${b.rbe.toLocaleString()}</td>
             <td class="p-3"><span class="px-2 py-0.5 rounded text-xs border ${classBadge}">${classLabel}</span></td>
             <td class="p-3 text-xs">${b.is_camo_default ? '<span class="text-emerald-400 font-bold">YES</span>' : '<span class="text-slate-500">No</span>'}</td>
-            <td class="p-3 text-right">
-              <button onclick="deleteBloon(${b.bloon_id}, '${b.name}')" class="text-xs text-rose-400 hover:text-rose-300 p-1"><i class="fa-solid fa-trash"></i></button>
+            <td class="p-3 text-right space-x-2">
+              <button onclick="editBloon(${JSON.stringify(b).replace(/"/g, '&quot;')})" class="text-xs text-sky-400 hover:text-sky-300 p-1"><i class="fa-solid fa-pen-to-square"></i></button>
+              <button onclick="deleteBloon(${b.bloon_id}, ${JSON.stringify(b.name).replace(/"/g, '&quot;')})" class="text-xs text-rose-400 hover:text-rose-300 p-1"><i class="fa-solid fa-trash"></i></button>
             </td>
           </tr>
         `;
       });
+    }
+
+    function openCreateBloonModal() {
+      document.getElementById('modal-bloon-title').innerText = 'Add New Bloon';
+      document.getElementById('bloon-form-id').value = '';
+      document.getElementById('bloon-name').value = '';
+      document.getElementById('bloon-name').disabled = false;
+      document.getElementById('bloon-speed').value = '1.5';
+      document.getElementById('bloon-rbe').value = '10';
+      document.getElementById('bloon-camo').checked = false;
+      document.getElementById('bloon-moab').checked = false;
+      document.getElementById('bloon-boss').checked = false;
+      document.getElementById('modal-bloon').classList.remove('hidden');
+      document.getElementById('modal-bloon').classList.add('flex');
+    }
+
+    function editBloon(b) {
+      document.getElementById('modal-bloon-title').innerText = 'Edit Bloon: ' + b.name;
+      document.getElementById('bloon-form-id').value = b.bloon_id;
+      document.getElementById('bloon-name').value = b.name;
+      document.getElementById('bloon-name').disabled = true;
+      document.getElementById('bloon-speed').value = b.speed;
+      document.getElementById('bloon-rbe').value = b.rbe;
+      document.getElementById('bloon-camo').checked = !!b.is_camo_default;
+      document.getElementById('bloon-moab').checked = !!b.is_moab_class;
+      document.getElementById('bloon-boss').checked = !!b.is_boss;
+      document.getElementById('modal-bloon').classList.remove('hidden');
+      document.getElementById('modal-bloon').classList.add('flex');
+    }
+
+    function closeBloonModal() {
+      document.getElementById('modal-bloon').classList.add('hidden');
+      document.getElementById('modal-bloon').classList.remove('flex');
+    }
+
+    async function saveBloon() {
+      const bid = document.getElementById('bloon-form-id').value;
+      const body = {
+        name: document.getElementById('bloon-name').value,
+        speed: parseFloat(document.getElementById('bloon-speed').value),
+        rbe: parseInt(document.getElementById('bloon-rbe').value),
+        is_camo_default: document.getElementById('bloon-camo').checked,
+        is_moab_class: document.getElementById('bloon-moab').checked,
+        is_boss: document.getElementById('bloon-boss').checked
+      };
+      const res = await fetch(bid ? `/api/bloons/${bid}` : '/api/bloons', {
+        method: bid ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json();
+      if (data.success) {
+        closeBloonModal();
+        loadBloons();
+      } else {
+        alert('Constraint or validation error: ' + (data.error || 'Failed'));
+      }
     }
 
     async function deleteBloon(id, name) {
@@ -707,12 +943,67 @@
             <td class="p-3 font-mono text-slate-300">${m.track_length_meters}m</td>
             <td class="p-3 font-mono text-slate-400">${m.number_of_entrances}</td>
             <td class="p-3 font-mono text-slate-400">${m.number_of_exits}</td>
-            <td class="p-3 text-right">
-              <button onclick="deleteMap(${m.map_id}, '${m.name}')" class="text-xs text-rose-400 hover:text-rose-300 p-1"><i class="fa-solid fa-trash"></i></button>
+            <td class="p-3 text-right space-x-2">
+              <button onclick="editMap(${JSON.stringify(m).replace(/"/g, '&quot;')})" class="text-xs text-sky-400 hover:text-sky-300 p-1"><i class="fa-solid fa-pen-to-square"></i></button>
+              <button onclick="deleteMap(${m.map_id}, ${JSON.stringify(m.name).replace(/"/g, '&quot;')})" class="text-xs text-rose-400 hover:text-rose-300 p-1"><i class="fa-solid fa-trash"></i></button>
             </td>
           </tr>
         `;
       });
+    }
+
+    function openCreateMapModal() {
+      document.getElementById('modal-map-title').innerText = 'Add New Map';
+      document.getElementById('map-form-id').value = '';
+      document.getElementById('map-name').value = '';
+      document.getElementById('map-name').disabled = false;
+      document.getElementById('map-difficulty').value = 'Beginner';
+      document.getElementById('map-length').value = '100.0';
+      document.getElementById('map-entrances').value = '1';
+      document.getElementById('map-exits').value = '1';
+      document.getElementById('modal-map').classList.remove('hidden');
+      document.getElementById('modal-map').classList.add('flex');
+    }
+
+    function editMap(m) {
+      document.getElementById('modal-map-title').innerText = 'Edit Map: ' + m.name;
+      document.getElementById('map-form-id').value = m.map_id;
+      document.getElementById('map-name').value = m.name;
+      document.getElementById('map-name').disabled = true;
+      document.getElementById('map-difficulty').value = m.difficulty;
+      document.getElementById('map-length').value = m.track_length_meters;
+      document.getElementById('map-entrances').value = m.number_of_entrances;
+      document.getElementById('map-exits').value = m.number_of_exits;
+      document.getElementById('modal-map').classList.remove('hidden');
+      document.getElementById('modal-map').classList.add('flex');
+    }
+
+    function closeMapModal() {
+      document.getElementById('modal-map').classList.add('hidden');
+      document.getElementById('modal-map').classList.remove('flex');
+    }
+
+    async function saveMap() {
+      const mid = document.getElementById('map-form-id').value;
+      const body = {
+        name: document.getElementById('map-name').value,
+        difficulty: document.getElementById('map-difficulty').value,
+        track_length_meters: parseFloat(document.getElementById('map-length').value),
+        number_of_entrances: parseInt(document.getElementById('map-entrances').value),
+        number_of_exits: parseInt(document.getElementById('map-exits').value)
+      };
+      const res = await fetch(mid ? `/api/maps/${mid}` : '/api/maps', {
+        method: mid ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json();
+      if (data.success) {
+        closeMapModal();
+        loadMaps();
+      } else {
+        alert('Constraint or validation error: ' + (data.error || 'Failed'));
+      }
     }
 
     async function deleteMap(id, name) {
@@ -914,8 +1205,17 @@
     }
 
     // Initial load
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
       loadTowers();
+      try {
+        const res = await fetch('/api/stats');
+        const stats = await res.json();
+        if (stats.total_rows !== undefined) {
+          document.getElementById('stat-total-rows').innerText = stats.total_rows.toLocaleString();
+        }
+      } catch (e) {
+        console.warn('Could not load live stats:', e);
+      }
     });
   </script>
 </body>

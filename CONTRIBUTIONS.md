@@ -24,7 +24,7 @@
   3. **Data Ingestion & Big Dataset Extra Credit (+6%):**
      - Developed concurrent multi-threaded ingestion pipeline in `import_data.py`.
      - Extracted authentic BTD6 game assets across 140 rounds, 24 towers, 360 upgrades, 16 heroes, and 43 maps.
-     - Seeded **2,397 legitimate rows** into the database (surpassing the 2,000+ row requirement).
+     - Seeded **2,576 legitimate rows** into the database (surpassing the 2,000+ row requirement).
   4. **Full-Stack Web GUI Extra Credit (+6%):**
      - Developed Flask REST API in `app.py` with endpoints for towers, heroes, bloons, maps, and queries.
      - Built modern responsive front-end in `templates/index.html` with Tailwind CSS, modals, and tables.

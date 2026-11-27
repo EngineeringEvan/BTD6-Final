@@ -24,7 +24,7 @@
   - **16 Tables in 3rd Normal Form (3NF)** (exceeding requirement of 12+ tables).
   - Designed in **draw.io** (`btd6_erd.drawio`) and Visual Paradigm.
   - Full ORM implementation using SQLAlchemy.
-  - **2,397 Legitimate Game Rows** imported directly from official game datasets.
+  - **2,576 Legitimate Game Rows** imported directly from official game datasets.
 
 ---
 
@@ -78,11 +78,12 @@
 
 ## Slide 7: Live Demonstration (4-7 Minutes)
 1. **CHECK Constraint Demo:** Insert negative tower base cost &rarr; rejected by database.
-2. **UPDATE Query Demo:** Modify tower range or cost live &rarr; persisted in database.
-3. **Multi-Join Demo:** Filter high-threat rounds (RBE > 5,000) &rarr; multi-table aggregation.
-4. **View & Stored Procedure Demo:** Run `sp_calculate_tower_cost('Super Monkey')` &rarr; calculates $1,059,700.
-5. **Extra Credit 7a (GUI):** Interactive control center with live CRUD.
-6. **Extra Credit 7b (LLM):** Ask natural language questions &rarr; converts to SQL and displays live results.
+2. **INDEX Demo:** Run `SHOW INDEX FROM towers;` and `EXPLAIN SELECT * FROM round_bloon_spawns WHERE round_id = 63;` &rarr; shows B-tree index usage (`idx_spawns_round`).
+3. **UPDATE Query Demo:** Modify tower range or cost live &rarr; persisted in database.
+4. **Multi-Join Demo:** Filter high-threat rounds (RBE > 5,000) &rarr; multi-table aggregation.
+5. **View & Stored Procedure Demo:** Run `sp_calculate_tower_cost('Super Monkey')` &rarr; calculates $963,905.
+6. **Extra Credit 7a (GUI):** Interactive control center with live CRUD across Towers, Heroes, Bloons, and Maps.
+7. **Extra Credit 7b (LLM):** Ask natural language questions &rarr; converts to SQL and displays live results.
 
 ---
 
@@ -91,7 +92,7 @@
   - **7a (+6%):** Full-stack CRUD GUI Front-End
   - **7b (+6%):** Natural Language LLM SQL Engine
   - **7c (+6%):** Online deployment config (Docker & cloud ready)
-  - **7d (+6%):** 2,397 legitimate rows populated
+  - **7d (+6%):** 2,576 legitimate rows populated
   - **8a (+3%):** GitHub Repo: `https://github.com/EngineeringEvan/BTD6-Final`
 - **Lessons Learned:**
   - Structuring complex hierarchical upgrade trees in 3NF without losing tier progression.

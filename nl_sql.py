@@ -86,7 +86,7 @@ def call_openai_llm(prompt: str, api_key: str) -> str:
 
 
 def call_gemini_llm(prompt: str, api_key: str) -> str:
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={api_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
     headers = {"Content-Type": "application/json"}
     payload = {
         "contents": [{
@@ -195,10 +195,12 @@ def execute_nl_query(prompt: str) -> Dict[str, Any]:
     """
     sql = generate_sql_from_prompt(prompt)
     
-    # Safety verification: only SELECT allowed
+    # Safety verification: only single read-only SELECT/WITH/SHOW/DESCRIBE/EXPLAIN allowed
     clean_sql = sql.strip().strip(";").strip()
     first_token = clean_sql.split()[0].upper() if clean_sql else ""
-    if first_token not in ["SELECT", "WITH", "SHOW", "DESCRIBE", "EXPLAIN"]:
+    has_multi_stmt = ";" in clean_sql
+    has_write_kw = bool(re.search(r"\b(INSERT|UPDATE|DELETE|DROP|ALTER|TRUNCATE|CREATE|GRANT|REVOKE)\b", clean_sql, re.IGNORECASE))
+    if first_token not in ["SELECT", "WITH", "SHOW", "DESCRIBE", "EXPLAIN"] or has_multi_stmt or has_write_kw:
         return {
             "prompt": prompt,
             "sql": sql,
