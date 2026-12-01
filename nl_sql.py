@@ -42,6 +42,8 @@ def generate_sql_from_prompt(prompt: str) -> str:
     Translates natural language to SQL using LLM API if configured,
     or our built-in schema-aware semantic translator.
     """
+    global last_gemini_model
+    last_gemini_model = None
     clean_p = prompt.strip().lower()
     openai_key = os.getenv("OPENAI_API_KEY")
     gemini_key = os.getenv("GEMINI_API_KEY")
@@ -85,24 +87,59 @@ def call_openai_llm(prompt: str, api_key: str) -> str:
         return sql
 
 
+# gemini-2.5-flash returns HTTP 404 for this API key.
+GEMINI_MODELS = (
+    "gemini-3-flash-preview",
+    "gemini-3.8-flash",
+    "gemini-3.5-flash",
+    "gemini-flash-latest",
+)
+last_gemini_model = None
+
+
+def call_gemini_text(api_key: str, instruction: str) -> str:
+    """Send one prompt to the first Gemini model that responds."""
+    global last_gemini_model
+    import urllib.error
+    last_error = "Gemini request failed"
+    for model in GEMINI_MODELS:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+        payload = {
+            "contents": [{"parts": [{"text": instruction}]}],
+            "generationConfig": {"temperature": 0},
+        }
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=40) as resp:
+                res = json.loads(resp.read().decode())
+                last_gemini_model = model
+                return res["candidates"][0]["content"]["parts"][0]["text"].strip()
+        except urllib.error.HTTPError as exc:
+            last_error = f"HTTP {exc.code}: {exc.read().decode(errors='replace')[:240]}"
+            if exc.code not in (400, 404, 429, 503):
+                break
+        except Exception as exc:
+            last_error = str(exc)
+            if "timed out" not in last_error.lower() and "timeout" not in last_error.lower():
+                break
+    raise RuntimeError(last_error)
+
+
 def call_gemini_llm(prompt: str, api_key: str) -> str:
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
-    headers = {"Content-Type": "application/json"}
-    payload = {
-        "contents": [{
-            "parts": [{
-                "text": f"Generate ONLY a valid MySQL SELECT query based on schema:\n{SCHEMA_CONTEXT}\nUser question: {prompt}\nDo not return explanations or markdown ticks."
-            }]
-        }]
-    }
-    req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=headers)
-    with urllib.request.urlopen(req, timeout=10) as resp:
-        res = json.loads(resp.read().decode())
-        sql = res["candidates"][0]["content"]["parts"][0]["text"].strip()
-        sql = re.sub(r"^```sql", "", sql, flags=re.IGNORECASE)
-        sql = re.sub(r"^```", "", sql)
-        sql = re.sub(r"```$", "", sql).strip()
-        return sql
+    sql = call_gemini_text(
+        api_key,
+        "Generate ONLY a valid MySQL SELECT query based on schema:\n"
+        f"{SCHEMA_CONTEXT}\nUser question: {prompt}\n"
+        "Do not return explanations or markdown ticks. Add LIMIT 50 unless the question asks for a count.",
+    )
+    sql = re.sub(r"^```sql", "", sql, flags=re.IGNORECASE)
+    sql = re.sub(r"^```", "", sql)
+    sql = re.sub(r"```$", "", sql).strip()
+    return sql.split(";")[0].strip()
 
 
 def semantic_nl_to_sql(p: str) -> str:
@@ -232,6 +269,22 @@ def execute_nl_query(prompt: str) -> Dict[str, Any]:
                 f"Generated SQL query inspected the database for '{prompt}'. "
                 f"Successfully retrieved {len(serialized_rows)} record(s) matching your criteria."
             )
+            engine_name = "keyword-fallback"
+            used_llm = False
+            gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
+            if gemini_key and last_gemini_model:
+                engine_name = last_gemini_model
+                used_llm = True
+                preview = json.dumps(serialized_rows[:25], default=str)
+                try:
+                    explanation = call_gemini_text(
+                        gemini_key,
+                        "Answer the question using ONLY these MySQL rows. "
+                        "Do not use outside knowledge. One to three sentences, with a specific value from the rows.\n"
+                        f"Question: {prompt}\nRows: {preview}",
+                    )
+                except Exception:
+                    pass
 
             return {
                 "prompt": prompt,
@@ -241,7 +294,10 @@ def execute_nl_query(prompt: str) -> Dict[str, Any]:
                 "count": len(serialized_rows),
                 "columns": columns,
                 "rows": serialized_rows,
-                "explanation": explanation
+                "explanation": explanation,
+                "answer": explanation,
+                "engine": engine_name,
+                "used_llm": used_llm,
             }
     except Exception as e:
         return {

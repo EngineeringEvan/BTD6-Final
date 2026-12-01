@@ -416,11 +416,14 @@
 
       <!-- LLM Output Card -->
       <div id="nl-result-card" class="hidden glass-panel rounded-xl overflow-hidden border border-slate-800 space-y-4 p-5 shadow">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-2">
             <i class="fa-solid fa-terminal"></i> Generated SQL Statement
           </div>
-          <span id="nl-badge-count" class="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"></span>
+          <div class="flex items-center gap-2">
+            <span id="nl-engine-badge" class="text-xs px-2 py-0.5 rounded border"></span>
+            <span id="nl-badge-count" class="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"></span>
+          </div>
         </div>
         <pre id="nl-sql-code" class="bg-slate-950 p-3 rounded-lg border border-slate-800 text-emerald-400 font-mono text-xs overflow-x-auto"></pre>
 
@@ -1173,8 +1176,16 @@
         const card = document.getElementById('nl-result-card');
         card.classList.remove('hidden');
         document.getElementById('nl-sql-code').innerText = data.sql || '-- No SQL generated';
-        document.getElementById('nl-explanation').innerText = data.explanation || '';
+        document.getElementById('nl-explanation').innerText = data.answer || data.explanation || '';
         document.getElementById('nl-badge-count').innerText = `${data.count || 0} Records Returned`;
+        const badge = document.getElementById('nl-engine-badge');
+        if (data.used_llm) {
+          badge.className = 'text-xs px-2 py-0.5 rounded border border-emerald-500/40 bg-emerald-500/15 text-emerald-300';
+          badge.innerText = (data.engine || 'gemini') + ' · from database rows';
+        } else {
+          badge.className = 'text-xs px-2 py-0.5 rounded border border-rose-500/40 bg-rose-500/15 text-rose-300';
+          badge.innerText = 'Keyword matcher, not a language model';
+        }
 
         const thead = document.getElementById('nl-table-head');
         const tbody = document.getElementById('nl-table-body');
