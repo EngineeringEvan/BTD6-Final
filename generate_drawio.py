@@ -182,6 +182,7 @@ TABLES = [
             ("+ spawn_id : INT", "PK, AUTO_INC"),
             ("# round_id : INT", "FK -> game_rounds, INDEX"),
             ("# bloon_id : INT", "FK -> bloons, INDEX"),
+            ("  round_set : VARCHAR(50)", "INDEX, NOT NULL"),
             ("  count : INT", "CHECK > 0"),
             ("  spacing_seconds : DECIMAL(6,2)", "CHECK >= 0"),
             ("  is_camo : BOOLEAN", "DEFAULT FALSE"),
@@ -263,7 +264,7 @@ def generate_drawio():
                 root, "mxCell",
                 id=c_id,
                 value=display_val,
-                style=f"text;strokeColor=none;fillColor={bg_color};align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor={text_color};fontSize=11;fontFamily=Consolas;",
+                style=f"text;html=1;strokeColor=none;fillColor={bg_color};align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor={text_color};fontSize=11;fontFamily=Consolas;",
                 vertex="1",
                 parent=t_id
             )
