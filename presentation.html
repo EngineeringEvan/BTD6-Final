@@ -34,10 +34,9 @@
 
       <!-- SLIDE 2: Project Overview & Scope -->
       <section>
-        <h3>Project Scope & Topic</h3>
+        <h3>Project Scope &amp; Topic</h3>
         <div class="highlight-box">
-          <p><strong>Fandom Wiki:</strong> <a href="https://bloons.fandom.com/wiki/Bloons_TD_6" style="color:#f59e0b;">Bloons TD 6 (Ninja Kiwi)</a></p>
-          <p>BTD6 is a deeply strategic tower defense game with towers, 3-path upgrades, damage type affinities, hero abilities, skins, bloon archetypes with immunities, map layouts, and round-by-round spawn waves.</p>
+          <p><strong>Wiki:</strong> <a href="https://bloons.fandom.com/wiki/Bloons_TD_6" style="color:#f59e0b;">Bloons TD 6 (Ninja Kiwi)</a> &mdash; Towers, 3-path upgrades, heroes, bloons, immunities, maps, and 140 rounds.</p>
         </div>
         <div class="grid-2">
           <div>
@@ -45,18 +44,17 @@
             <ul>
               <li>16 Normalized Tables (3NF)</li>
               <li>SQLAlchemy ORM + MySQL 8.0+</li>
-              <li>Constraints (CHECK, UNIQUE) & Indexes</li>
-              <li>Multi-Join Query, Views & Stored Procedures</li>
+              <li>CHECK / UNIQUE Constraints &amp; Indexes</li>
+              <li>5-Table Join, Views &amp; Stored Procedure</li>
             </ul>
           </div>
           <div>
-            <h4 style="color:#10b981;">Extra Credits Achieved (+27%)</h4>
+            <h4 style="color:#10b981;">Extra Credit</h4>
             <ul>
-              <li><strong>7a (+6%):</strong> Full CRUD Web GUI Front-End</li>
-              <li><strong>7b (+6%):</strong> Natural Language LLM Query Assistant</li>
-              <li><strong>7c (+6%):</strong> Docker & Cloud Deployment Ready</li>
-              <li><strong>7d (+6%):</strong> 2,576 Legitimate Game Rows</li>
-              <li><strong>8a (+3%):</strong> Public GitHub Repository</li>
+              <li><strong>7a:</strong> Full CRUD Web GUI</li>
+              <li><strong>7b:</strong> Natural Language LLM to SQL</li>
+              <li><strong>7d:</strong> 2,576 Game Rows Imported</li>
+              <li><strong>8a:</strong> Public GitHub Repository</li>
             </ul>
           </div>
         </div>
@@ -64,17 +62,16 @@
 
       <!-- SLIDE 3: 3NF Relational Architecture -->
       <section>
-        <h3>Relational Model & 3NF Normalization</h3>
-        <p style="font-size:0.65em; color:#cbd5e1;">Designed in Draw.io (<code>btd6_erd.drawio</code>) & Visual Paradigm with 16 Tables</p>
+        <h3>Relational Model &amp; 3NF</h3>
         <div class="grid-2" style="font-size:0.65em;">
           <div class="highlight-box">
-            <h5 style="color:#f59e0b; margin-top:0;">Normalization Stages</h5>
-            <p><strong>1NF:</strong> Multi-valued attributes (upgrades, hero levels, skins, immunities) extracted into separate atomic child tables.</p>
-            <p><strong>2NF:</strong> Composite primary keys (<code>tower_damage_types</code>, <code>bloon_immunities</code>) eliminate partial dependencies.</p>
-            <p><strong>3NF:</strong> Transitive dependencies eliminated (e.g. <code>categories</code>, <code>upgrade_paths</code>, <code>damage_types</code> segregated into lookup tables).</p>
+            <h5 style="color:#f59e0b; margin-top:0;">Normalization</h5>
+            <p><strong>1NF:</strong> Atomic columns; upgrades, hero levels, skins &amp; spawns in child tables.</p>
+            <p><strong>2NF:</strong> Composite keys (<code>tower_damage_types</code>, <code>bloon_immunities</code>) remove partial dependencies.</p>
+            <p><strong>3NF:</strong> Lookup tables (<code>categories</code>, <code>upgrade_paths</code>, <code>damage_types</code>) remove transitive dependencies.</p>
           </div>
           <div class="highlight-box">
-            <h5 style="color:#38bdf8; margin-top:0;">16 Entity Tables</h5>
+            <h5 style="color:#38bdf8; margin-top:0;">16 Tables</h5>
             <ol style="columns: 2; -webkit-columns: 2;">
               <li>categories</li>
               <li>damage_types</li>
@@ -99,27 +96,24 @@
 
       <!-- SLIDE 4: Constraints & Indexing -->
       <section>
-        <h3>Integrity Constraints & Indexing</h3>
+        <h3>Constraints &amp; Indexing</h3>
         <div class="grid-2">
           <div class="highlight-box">
-            <h4 style="color:#f59e0b;">CHECK & UNIQUE Constraints</h4>
+            <h4 style="color:#f59e0b;">CHECK &amp; UNIQUE</h4>
             <ul>
-              <li><code>CHECK(base_cost >= 0)</code> on towers & heroes</li>
-              <li><code>CHECK(tier BETWEEN 1 AND 5)</code> on upgrades</li>
-              <li><code>CHECK(difficulty IN ('Beginner','Intermediate','Advanced','Expert'))</code></li>
-              <li><code>CHECK(speed > 0 AND rbe > 0)</code></li>
+              <li><code>CHECK(base_cost &gt;= 0)</code> on towers &amp; heroes</li>
+              <li><code>CHECK(tier BETWEEN 1 AND 5)</code></li>
+              <li><code>CHECK(speed &gt; 0 AND rbe &gt; 0)</code></li>
               <li><code>UNIQUE(tower_id, path_id, tier)</code></li>
-              <li><code>UNIQUE(hero_id, level)</code> & <code>UNIQUE(hero_id, skin_name)</code></li>
             </ul>
           </div>
           <div class="highlight-box">
-            <h4 style="color:#38bdf8;">Indexing Optimization</h4>
+            <h4 style="color:#38bdf8;">Indexes</h4>
             <ul>
-              <li><code>idx_towers_category</code>: Fast category filtering</li>
-              <li><code>idx_upgrades_cost</code>: Accelerated range scans on costs</li>
-              <li><code>idx_bloons_moab</code>: Fast filter for blimp wave analysis</li>
-              <li><code>idx_maps_diff</code>: Instant map difficulty grouping</li>
-              <li><code>idx_spawns_round</code> & <code>idx_spawns_bloon</code>: Optimizes wave spawns</li>
+              <li><code>idx_towers_category</code></li>
+              <li><code>idx_upgrades_cost</code></li>
+              <li><code>idx_bloons_moab</code> &amp; <code>idx_maps_diff</code></li>
+              <li><code>idx_spawns_round</code> &amp; <code>idx_spawns_round_set</code></li>
             </ul>
           </div>
         </div>
@@ -127,89 +121,83 @@
 
       <!-- SLIDE 5: Multi-Join Query -->
       <section>
-        <h3>Complex Query with Multiple Joins</h3>
-        <p style="font-size:0.65em;">Requirement 6b: 5 Tables Joined with Aggregation</p>
-        <pre><code class="language-sql" style="font-size:0.55em; max-height:300px;">SELECT 
-    r.round_number,
-    r.total_rbe,
-    COUNT(DISTINCT s.spawn_id) AS total_spawn_groups,
-    SUM(s.count) AS total_bloons_spawned,
-    MAX(b.speed) AS max_bloon_speed,
-    SUM(CASE WHEN s.is_camo = 1 THEN s.count ELSE 0 END) AS total_camo_bloons,
-    COALESCE(GROUP_CONCAT(DISTINCT dt.type_name SEPARATOR ', '), 'None') AS resisted_damage_types
+        <h3>5-Table Join Query (Req 6b)</h3>
+        <pre><code class="language-sql" style="font-size:0.6em; max-height:320px;">SELECT r.round_number,
+       SUM(s.count * b.rbe) AS total_rbe,
+       SUM(s.count) AS total_bloons,
+       MAX(b.speed) AS max_speed,
+       GROUP_CONCAT(DISTINCT dt.type_name) AS resisted_types
 FROM game_rounds r
 JOIN round_bloon_spawns s ON r.round_id = s.round_id
 JOIN bloons b ON s.bloon_id = b.bloon_id
 LEFT JOIN bloon_immunities bi ON b.bloon_id = bi.bloon_id
 LEFT JOIN damage_types dt ON bi.damage_type_id = dt.damage_type_id
-WHERE r.total_rbe >= 3000
-GROUP BY r.round_number, r.total_rbe, r.is_freeplay
-ORDER BY r.round_number ASC;</code></pre>
+WHERE s.round_set = 'DefaultRoundSet'
+GROUP BY r.round_number;</code></pre>
       </section>
 
       <!-- SLIDE 6: Views & Stored Procedures -->
       <section>
-        <h3>SQL Views & Stored Procedures</h3>
+        <h3>Views &amp; Stored Procedure</h3>
         <div class="grid-2">
           <div class="highlight-box">
-            <h4 style="color:#a855f7;">Views (Requirement 6c)</h4>
-            <p><strong>1. vw_tower_upgrades_summary:</strong> Joins towers, categories, and upgrades with <code>AVG()</code> and <code>MAX()</code> cost calculations.</p>
-            <p><strong>2. vw_moab_class_bloons:</strong> Aggregates blimps, RBE threat scores, and total active damage immunities.</p>
+            <h4 style="color:#a855f7;">Views (Req 6c)</h4>
+            <p><strong>vw_tower_upgrades_summary:</strong> Avg &amp; max upgrade costs per tower.</p>
+            <p><strong>vw_moab_class_bloons:</strong> MOAB/Boss RBE rankings &amp; immunity counts.</p>
           </div>
           <div class="highlight-box">
             <h4 style="color:#10b981;">Stored Procedure (Req 6d)</h4>
-            <p><strong>sp_get_round_danger_report:</strong> Accepts round number and round set (e.g. 63, <code>'DefaultRoundSet'</code>) and returns wave composition, camo/regrow/fortified flags, and immunities.</p>
+            <p><strong>sp_get_round_danger_report(round, set):</strong> Returns wave spawns, camo/regrow/fortified flags, and immunities.</p>
           </div>
         </div>
       </section>
 
       <!-- SLIDE 7: Live Demo Checklist (4-7 Min) -->
       <section>
-        <h3>Live Demonstration Checklist</h3>
+        <h3>Live Demo</h3>
         <div class="highlight-box">
           <table style="width:100%; font-size:0.75em; border-collapse: collapse;">
             <tr style="border-bottom: 1px solid #334155;">
               <th style="padding: 6px;">Feature</th>
-              <th style="padding: 6px;">Demo Action</th>
-              <th style="padding: 6px;">Expected Output</th>
+              <th style="padding: 6px;">Action</th>
+              <th style="padding: 6px;">Result</th>
             </tr>
             <tr style="border-bottom: 1px solid #334155;">
               <td style="color:#f59e0b;">Constraint</td>
-              <td>Attempt negative base cost (-500)</td>
-              <td>MySQL Error 3819 (CHECK violated)</td>
+              <td>Insert negative cost (-500)</td>
+              <td>MySQL Error 3819</td>
             </tr>
             <tr style="border-bottom: 1px solid #334155;">
-              <td style="color:#38bdf8;">UPDATE Query</td>
-              <td>Edit Dart Monkey range from 32 to 38</td>
-              <td>Database persists updated range</td>
+              <td style="color:#38bdf8;">UPDATE</td>
+              <td>Edit Dart Monkey range</td>
+              <td>Persisted in MySQL</td>
             </tr>
             <tr style="border-bottom: 1px solid #334155;">
               <td style="color:#a855f7;">Multi-Join</td>
-              <td>Filter rounds with RBE >= 5000</td>
-              <td>5-table aggregated results</td>
+              <td>Filter by Round Set &amp; RBE</td>
+              <td>5-table aggregated stats</td>
             </tr>
             <tr style="border-bottom: 1px solid #334155;">
-              <td style="color:#10b981;">Stored Procedure</td>
-              <td>Run sp_get_round_danger_report(63, 'DefaultRoundSet')</td>
-              <td>Wave spawns &amp; immunities for Round 63</td>
+              <td style="color:#10b981;">Stored Proc</td>
+              <td>Round 63 (DefaultRoundSet)</td>
+              <td>Wave spawns &amp; immunities</td>
             </tr>
             <tr>
-              <td style="color:#ec4899;">Natural Language LLM</td>
-              <td>"What bloons are immune to explosive?"</td>
-              <td>Synthesizes SQL & returns Black/Zebra/DDT</td>
+              <td style="color:#ec4899;">LLM (7b)</td>
+              <td>"Bloons immune to explosive?"</td>
+              <td>SQL + Black, Zebra, DDT</td>
             </tr>
           </table>
         </div>
       </section>
 
-      <!-- SLIDE 8: Lessons Learned & Conclusion -->
+      <!-- SLIDE 8: Challenges -->
       <section>
-        <h3>Challenges &amp; Lessons Learned</h3>
+        <h3>Challenges</h3>
         <div class="highlight-box">
-          <h4 style="color:#f59e0b;">Engineering Challenges</h4>
-          <ol>
-            <li><strong>Getting the LLM Created and Hooked Up to the App:</strong> Integrating the natural language to SQL pipeline with strict schema grounding and safe read-only execution inside the Flask web GUI.</li>
-            <li><strong>Correctly Importing Data into the Database:</strong> Parsing and normalizing game round sets, towers, upgrades, and bloon RBE values into 16 3NF tables with accurate foreign keys and constraints.</li>
+          <ol style="line-height: 1.8;">
+            <li><strong>Getting the LLM Created &amp; Hooked Up:</strong> Connecting natural language to SQL generation with schema grounding inside the Flask app.</li>
+            <li><strong>Correctly Importing Data:</strong> Parsing and normalizing round sets, towers, upgrades, and RBE values into 16 3NF tables.</li>
           </ol>
         </div>
       </section>
