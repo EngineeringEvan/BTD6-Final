@@ -204,26 +204,13 @@ ORDER BY r.round_number ASC;</code></pre>
 
       <!-- SLIDE 8: Lessons Learned & Conclusion -->
       <section>
-        <h3>Lessons Learned & Conclusion</h3>
-        <div class="grid-2">
-          <div class="highlight-box">
-            <h4 style="color:#f59e0b;">Engineering Challenges</h4>
-            <ul>
-              <li><strong>Relational Normalization:</strong> Separating multi-tiered path hierarchies without losing upgrade sequencing.</li>
-              <li><strong>Big Data Ingestion:</strong> Concurrently parsing hundreds of round waves into 2,576 legitimate rows.</li>
-              <li><strong>LLM Grounding:</strong> Strict schema prompts preventing SQL injection while answering plain-English questions.</li>
-            </ul>
-          </div>
-          <div class="highlight-box">
-            <h4 style="color:#10b981;">Summary</h4>
-            <ul>
-              <li>Full 3NF Normalized schema with 16 tables.</li>
-              <li>Python SQLAlchemy ORM + MySQL 8.0+.</li>
-              <li>Interactive GUI front end + Terminal CLI.</li>
-              <li>Natural Language LLM query integration.</li>
-              <li>GitHub: <code>EngineeringEvan/BTD6-Final</code></li>
-            </ul>
-          </div>
+        <h3>Challenges &amp; Lessons Learned</h3>
+        <div class="highlight-box">
+          <h4 style="color:#f59e0b;">Engineering Challenges</h4>
+          <ol>
+            <li><strong>Getting the LLM Created and Hooked Up to the App:</strong> Integrating the natural language to SQL pipeline with strict schema grounding and safe read-only execution inside the Flask web GUI.</li>
+            <li><strong>Correctly Importing Data into the Database:</strong> Parsing and normalizing game round sets, towers, upgrades, and bloon RBE values into 16 3NF tables with accurate foreign keys and constraints.</li>
+          </ol>
         </div>
       </section>
 
