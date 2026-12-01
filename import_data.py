@@ -648,6 +648,7 @@ def import_all_data():
             session.add(RoundBloonSpawn(
                 round_id=r_id,
                 bloon_id=bid,
+                round_set="DefaultRoundSet",
                 count=count,
                 spacing_seconds=Decimal("0.15"),
                 is_camo=(r_num % 5 == 0),
@@ -677,6 +678,7 @@ def import_all_data():
                 session.add(RoundBloonSpawn(
                     round_id=r_id,
                     bloon_id=matched_id,
+                    round_set="DefaultRoundSet",
                     count=count,
                     spacing_seconds=Decimal(str(spacing)),
                     is_camo=is_camo,
@@ -718,6 +720,7 @@ def import_all_data():
                             session.add(RoundBloonSpawn(
                                 round_id=r_id,
                                 bloon_id=matched_id,
+                                round_set=round_set,
                                 count=count,
                                 spacing_seconds=Decimal("0.05"),
                                 is_camo=is_camo,
@@ -728,11 +731,12 @@ def import_all_data():
             total_db_rows = get_total_row_count(session)
             print(f"Updated total rows after {round_set} ingestion: {total_db_rows}")
 
-    # Synchronize game_rounds.total_rbe with actual SUM(count * bloons.rbe)
+    # Synchronize game_rounds.total_rbe with DefaultRoundSet SUM(count * bloons.rbe)
     from sqlalchemy import func
     rbe_totals = (
         session.query(RoundBloonSpawn.round_id, func.sum(RoundBloonSpawn.count * Bloon.rbe))
         .join(Bloon, RoundBloonSpawn.bloon_id == Bloon.bloon_id)
+        .filter(RoundBloonSpawn.round_set == "DefaultRoundSet")
         .group_by(RoundBloonSpawn.round_id)
         .all()
     )

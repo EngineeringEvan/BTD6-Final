@@ -8,7 +8,9 @@ Provides:
 """
 
 import os
+from decimal import Decimal
 from flask import Flask, render_template, request, jsonify, send_file
+from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError, OperationalError
 from database import SessionFactory, init_views_and_procedures
 from models import Tower, Hero, Bloon, GameMap, Category
@@ -18,7 +20,7 @@ from crud import (
     get_all_bloons, create_bloon, update_bloon, delete_bloon, get_bloon_by_id,
     get_all_maps, create_map, update_map, delete_map, get_map_by_id,
     query_multi_join_round_danger, query_tower_upgrades_summary_view,
-    query_moab_class_view, call_sp_calculate_tower_cost, call_sp_get_round_danger_report
+    query_moab_class_view, call_sp_get_round_danger_report
 )
 from import_data import get_total_row_count
 from nl_sql import execute_nl_query
@@ -68,6 +70,58 @@ def get_stats():
     try:
         total = get_total_row_count(session)
         return jsonify({"total_rows": total})
+    finally:
+        session.close()
+
+
+ALLOWED_DB_TABLES = [
+    "categories", "damage_types", "towers", "upgrade_paths",
+    "tower_upgrades", "tower_damage_types", "heroes", "hero_levels",
+    "hero_skins", "bloons", "bloon_immunities", "maps",
+    "game_modes", "game_rounds", "round_bloon_spawns", "monkey_knowledge"
+]
+
+
+@app.route("/api/db/tables", methods=["GET"])
+def api_db_tables():
+    """Return all 16 tables and their live row counts."""
+    session = SessionFactory()
+    try:
+        tables = []
+        total_rows = 0
+        for tname in ALLOWED_DB_TABLES:
+            cnt = session.execute(text(f"SELECT COUNT(*) FROM `{tname}`")).scalar() or 0
+            tables.append({"name": tname, "count": int(cnt)})
+            total_rows += int(cnt)
+        return jsonify({"total_rows": total_rows, "tables": tables})
+    finally:
+        session.close()
+
+
+@app.route("/api/db/table/<table_name>", methods=["GET"])
+def api_db_table_rows(table_name):
+    """Return all columns and rows for an allowlisted table."""
+    if table_name not in ALLOWED_DB_TABLES:
+        return jsonify({"error": "Invalid table name"}), 404
+    session = SessionFactory()
+    try:
+        result = session.execute(text(f"SELECT * FROM `{table_name}`"))
+        columns = list(result.keys())
+        rows = []
+        for row in result.fetchall():
+            formatted = []
+            for val in row:
+                if isinstance(val, Decimal):
+                    formatted.append(float(val))
+                else:
+                    formatted.append(val)
+            rows.append(formatted)
+        return jsonify({
+            "table_name": table_name,
+            "columns": columns,
+            "rows": rows,
+            "total_count": len(rows)
+        })
     finally:
         session.close()
 
@@ -410,9 +464,10 @@ def api_delete_map(map_id):
 @app.route("/api/queries/multi-join", methods=["GET"])
 def api_multi_join():
     min_rbe = int(request.args.get("min_rbe", 3000))
+    round_set = request.args.get("round_set", "DefaultRoundSet")
     session = SessionFactory()
     try:
-        data = query_multi_join_round_danger(session, min_rbe=min_rbe)
+        data = query_multi_join_round_danger(session, min_rbe=min_rbe, round_set=round_set)
         # convert Decimal to float for JSON
         for r in data:
             if "max_bloon_speed" in r and r["max_bloon_speed"] is not None:
@@ -464,25 +519,14 @@ def api_view_moab():
 # REST API: Stored Procedures (Req 6d)
 # =====================================================================
 
-@app.route("/api/procedures/tower-cost", methods=["POST"])
-def api_sp_tower_cost():
-    data = request.get_json() or {}
-    tower_name = data.get("tower_name", "Super Monkey")
-    session = SessionFactory()
-    try:
-        res = call_sp_calculate_tower_cost(session, tower_name)
-        return jsonify(res)
-    finally:
-        session.close()
-
-
 @app.route("/api/procedures/round-danger", methods=["POST"])
 def api_sp_round_danger():
     data = request.get_json() or {}
     round_number = int(data.get("round_number", 63))
+    round_set = data.get("round_set", "DefaultRoundSet")
     session = SessionFactory()
     try:
-        res = call_sp_get_round_danger_report(session, round_number)
+        res = call_sp_get_round_danger_report(session, round_number, round_set=round_set)
         return jsonify(res)
     finally:
         session.close()

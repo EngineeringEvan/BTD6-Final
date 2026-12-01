@@ -51,16 +51,13 @@
 - **Action:**
   1. Click **Multi-Join Query** tab &rarr; run with RBE >= 3000.
   2. Click **SQL Views** tab &rarr; show `vw_tower_upgrades_summary`.
-  3. Click **Stored Procedures** tab &rarr; select **Super Monkey** &rarr; click **Call sp_calculate_tower_cost**.
-  4. Select **Round 63** &rarr; click **Call sp_get_round_danger_report**.
+  3. Click **Stored Procedures** tab &rarr; select **Round 63** &rarr; click **Call sp_get_round_danger_report**.
 - **Spoken:**
   > "For Requirement 6b, we built a 5-table join query connecting `game_rounds`, `round_bloon_spawns`, `bloons`, `bloon_immunities`, and `damage_types`. It aggregates total wave bloons, max speed, and resisted damage types per round.
   > 
   > For Requirement 6c, our views calculate real-time analytics. `vw_tower_upgrades_summary` computes the average and max upgrade cost across every tower.
   > 
-  > For Requirement 6d, we implemented two stored procedures. `sp_calculate_tower_cost` calculates the purchase price plus all 15 upgrade tiers. For the Super Monkey, the base cost is $2,500, upgrades total $961,405, giving a grand total investment of $963,905!
-  > 
-  > Our second procedure, `sp_get_round_danger_report`, analyzes infamous rounds like Round 63, revealing the dense Ceramic rushes and active immunities."
+  > For Requirement 6d, we implemented the stored procedure `sp_get_round_danger_report`, which analyzes infamous rounds like Round 63, revealing the dense Ceramic rushes, modifiers, and active immunities."
 
 ---
 

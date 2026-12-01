@@ -13,7 +13,6 @@ USE `bloons_td6_db`;
 -- Drop existing views and procedures if any
 DROP VIEW IF EXISTS `vw_moab_class_bloons`;
 DROP VIEW IF EXISTS `vw_tower_upgrades_summary`;
-DROP PROCEDURE IF EXISTS `sp_calculate_tower_cost`;
 DROP PROCEDURE IF EXISTS `sp_get_round_danger_report`;
 
 -- Drop child tables first
@@ -241,6 +240,7 @@ CREATE TABLE `round_bloon_spawns` (
     `spawn_id` INT AUTO_INCREMENT PRIMARY KEY,
     `round_id` INT NOT NULL,
     `bloon_id` INT NOT NULL,
+    `round_set` VARCHAR(50) NOT NULL DEFAULT 'DefaultRoundSet',
     `count` INT NOT NULL,
     `spacing_seconds` DECIMAL(6,2) NOT NULL DEFAULT 0.10,
     `is_camo` BOOLEAN NOT NULL DEFAULT FALSE,
@@ -253,7 +253,8 @@ CREATE TABLE `round_bloon_spawns` (
     CONSTRAINT `fk_spawns_bloon` FOREIGN KEY (`bloon_id`)
         REFERENCES `bloons` (`bloon_id`) ON DELETE CASCADE,
     INDEX `idx_spawns_round` (`round_id`),
-    INDEX `idx_spawns_bloon` (`bloon_id`)
+    INDEX `idx_spawns_bloon` (`bloon_id`),
+    INDEX `idx_spawns_round_set` (`round_set`)
 ) ENGINE=InnoDB;
 
 -- -------------------------------------------------------------------
@@ -313,45 +314,17 @@ ORDER BY b.`rbe` DESC;
 
 DELIMITER $$
 
--- Procedure 1: Calculate total cost to buy a tower and max out a specific path
-CREATE PROCEDURE `sp_calculate_tower_cost`(
-    IN in_tower_name VARCHAR(100),
-    OUT out_base_cost INT,
-    OUT out_all_upgrades_total INT,
-    OUT out_grand_total INT
-)
-BEGIN
-    DECLARE v_tower_id INT;
-
-    SELECT `tower_id`, `base_cost`
-      INTO v_tower_id, out_base_cost
-      FROM `towers`
-     WHERE LOWER(`name`) = LOWER(in_tower_name)
-     LIMIT 1;
-
-    IF v_tower_id IS NOT NULL THEN
-        SELECT COALESCE(SUM(`cost_medium`), 0)
-          INTO out_all_upgrades_total
-          FROM `tower_upgrades`
-         WHERE `tower_id` = v_tower_id;
-
-        SET out_grand_total = out_base_cost + out_all_upgrades_total;
-    ELSE
-        SET out_base_cost = 0;
-        SET out_all_upgrades_total = 0;
-        SET out_grand_total = 0;
-    END IF;
-END$$
-
--- Procedure 2: Get round danger report (spawns, immunities involved)
+-- Procedure: Get round danger report (spawns, immunities involved)
 CREATE PROCEDURE `sp_get_round_danger_report`(
-    IN in_round_number INT
+    IN in_round_number INT,
+    IN in_round_set VARCHAR(50)
 )
 BEGIN
     SELECT 
         r.`round_number`,
         r.`total_rbe`,
         s.`spawn_id`,
+        s.`round_set`,
         b.`name` AS `bloon_name`,
         s.`count` AS `bloon_count`,
         s.`is_camo`,
@@ -365,7 +338,8 @@ BEGIN
     LEFT JOIN `bloon_immunities` bi ON b.`bloon_id` = bi.`bloon_id`
     LEFT JOIN `damage_types` dt ON bi.`damage_type_id` = dt.`damage_type_id`
     WHERE r.`round_number` = in_round_number
-    GROUP BY r.`round_number`, r.`total_rbe`, s.`spawn_id`, b.`name`, s.`count`, s.`is_camo`, s.`is_regrow`, s.`is_fortified`, b.`is_moab_class`
+      AND (in_round_set IS NULL OR in_round_set = '' OR in_round_set = 'All' OR s.`round_set` = in_round_set)
+    GROUP BY r.`round_number`, r.`total_rbe`, s.`spawn_id`, s.`round_set`, b.`name`, s.`count`, s.`is_camo`, s.`is_regrow`, s.`is_fortified`, b.`is_moab_class`
     ORDER BY s.`spawn_id`;
 END$$
 

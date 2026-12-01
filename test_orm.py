@@ -11,7 +11,7 @@ from database import SessionFactory
 from crud import (
     get_all_towers, create_tower, update_tower, delete_tower,
     query_multi_join_round_danger, query_tower_upgrades_summary_view,
-    query_moab_class_view, call_sp_calculate_tower_cost, call_sp_get_round_danger_report
+    query_moab_class_view, call_sp_get_round_danger_report
 )
 
 def run_tests():
@@ -53,12 +53,9 @@ def run_tests():
     print("\n" + "=" * 60)
     print("4. TESTING STORED PROCEDURE EXECUTION")
     print("=" * 60)
-    sp1 = call_sp_calculate_tower_cost(session, "Super Monkey")
-    print(f"SP 1 Result (sp_calculate_tower_cost): Tower='{sp1['tower_name']}', Base=${sp1['base_cost']}, Upgrades=${sp1['all_upgrades_total']}, Grand Total=${sp1['grand_total']}")
-
-    sp2 = call_sp_get_round_danger_report(session, 63)[:3]
-    print(f"SP 2 Result (sp_get_round_danger_report for Round 63 - {len(sp2)} spawns sampled):")
-    for row in sp2:
+    sp = call_sp_get_round_danger_report(session, 63, round_set="DefaultRoundSet")[:3]
+    print(f"SP Result (sp_get_round_danger_report for Round 63 DefaultRoundSet - {len(sp)} spawns sampled):")
+    for row in sp:
         print(f"  - {row['bloon_count']}x {row['bloon_name']} (Camo={row['is_camo']}, Regrow={row['is_regrow']}, Fortified={row['is_fortified']})")
 
     session.close()

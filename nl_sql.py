@@ -33,7 +33,7 @@ Tables:
 12. maps (map_id PK, name VARCHAR UNIQUE, difficulty VARCHAR ['Beginner', 'Intermediate', 'Advanced', 'Expert'], track_length_meters DECIMAL, number_of_entrances INT, number_of_exits INT)
 13. game_modes (mode_id PK, mode_name VARCHAR UNIQUE, difficulty_category VARCHAR, starting_cash INT, starting_lives INT, end_round INT)
 14. game_rounds (round_id PK, round_number INT UNIQUE [1-200], total_rbe INT, is_freeplay BOOLEAN)
-15. round_bloon_spawns (spawn_id PK, round_id FK, bloon_id FK, count INT, spacing_seconds DECIMAL, is_camo BOOLEAN, is_regrow BOOLEAN, is_fortified BOOLEAN)
+15. round_bloon_spawns (spawn_id PK, round_id FK, bloon_id FK, round_set VARCHAR ['DefaultRoundSet', 'AlternateRoundSet', 'EnduranceRoundSet'], count INT, spacing_seconds DECIMAL, is_camo BOOLEAN, is_regrow BOOLEAN, is_fortified BOOLEAN)
 16. monkey_knowledge (knowledge_id PK, category_id FK, name VARCHAR UNIQUE, tier INT, monkey_money_cost INT, effect_description TEXT)
 """
 

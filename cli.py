@@ -12,7 +12,7 @@ from crud import (
     get_all_towers, create_tower, update_tower, delete_tower, get_tower_by_id,
     get_all_heroes, get_all_bloons, get_all_maps,
     query_multi_join_round_danger, query_tower_upgrades_summary_view,
-    query_moab_class_view, call_sp_calculate_tower_cost, call_sp_get_round_danger_report
+    query_moab_class_view, call_sp_get_round_danger_report
 )
 from import_data import get_total_row_count
 
@@ -118,13 +118,14 @@ def delete_tower_interactive(session):
 def show_multi_join_demo(session):
     print_header("QUERY WITH MULTIPLE JOINS (Requirement 6b)")
     print("Joining: game_rounds -> round_bloon_spawns -> bloons -> bloon_immunities -> damage_types")
+    round_set = input("Round set [DefaultRoundSet / AlternateRoundSet / EnduranceRoundSet / All, default DefaultRoundSet]: ").strip() or "DefaultRoundSet"
     rbe_min_str = input("Filter rounds by minimum RBE [default 3000]: ").strip() or "3000"
     try:
         rbe_min = int(rbe_min_str)
     except ValueError:
         rbe_min = 3000
 
-    results = query_multi_join_round_danger(session, min_rbe=rbe_min)
+    results = query_multi_join_round_danger(session, min_rbe=rbe_min, round_set=round_set)
     print(f"\nFound {len(results)} rounds matching criteria:\n")
     print(f"{'Round':<8} {'Total RBE':<12} {'Bloons':<10} {'Max Speed':<10} {'Resisted Damage Types'}")
     print("-" * 80)
@@ -155,32 +156,20 @@ def show_view_demo(session):
 
 
 def show_stored_procedure_demo(session):
-    print_header("ACCESS TO STORED PROCEDURES (Requirement 6d)")
-    print("1. sp_calculate_tower_cost (Calculate base + all upgrades for a tower)")
-    print("2. sp_get_round_danger_report (Extract detailed wave spawns and immunities)")
-    choice = input("Select stored procedure (1 or 2): ").strip()
-    if choice == "2":
-        r_str = input("Enter round number (e.g. 63, 76, 90, 95, 98, 100): ").strip() or "63"
-        try:
-            r_num = int(r_str)
-            sp_res = call_sp_get_round_danger_report(session, r_num)
-            print(f"\nDanger Report for Round {r_num} ({len(sp_res)} distinct spawn waves):")
-            print(f"{'Count':<8} {'Bloon Type':<16} {'Camo?':<8} {'Regrow?':<9} {'Fortified?':<12} {'Resisted Damage'}")
-            print("-" * 75)
-            for s in sp_res:
-                print(f"{s['bloon_count']:<8} {s['bloon_name']:<16} {'Yes' if s['is_camo'] else 'No':<8} {'Yes' if s['is_regrow'] else 'No':<9} {'Yes' if s['is_fortified'] else 'No':<12} {s['immune_to_damage_types']}")
-        except Exception as e:
-            print(f"Error calling stored procedure: {e}")
-    else:
-        tower_name = input("Enter tower name (e.g. Super Monkey, Dart Monkey, Banana Farm): ").strip() or "Super Monkey"
-        try:
-            sp_res = call_sp_calculate_tower_cost(session, tower_name)
-            print(f"\n[STORED PROCEDURE RESULT] for '{sp_res['tower_name']}':")
-            print(f"  - Base Tower Purchase Cost : ${sp_res['base_cost']:,}")
-            print(f"  - Total of All Upgrades    : ${sp_res['all_upgrades_total']:,}")
-            print(f"  - Grand Total Investment   : ${sp_res['grand_total']:,}")
-        except Exception as e:
-            print(f"Error calling stored procedure: {e}")
+    print_header("ACCESS TO STORED PROCEDURE (Requirement 6d)")
+    print("sp_get_round_danger_report (Extract detailed wave spawns and immunities)")
+    r_str = input("Enter round number (e.g. 63, 76, 90, 95, 98, 100): ").strip() or "63"
+    round_set = input("Round set [DefaultRoundSet / AlternateRoundSet / EnduranceRoundSet / All, default DefaultRoundSet]: ").strip() or "DefaultRoundSet"
+    try:
+        r_num = int(r_str)
+        sp_res = call_sp_get_round_danger_report(session, r_num, round_set=round_set)
+        print(f"\nDanger Report for Round {r_num} ({len(sp_res)} distinct spawn waves):")
+        print(f"{'Count':<8} {'Bloon Type':<16} {'Camo?':<8} {'Regrow?':<9} {'Fortified?':<12} {'Resisted Damage'}")
+        print("-" * 75)
+        for s in sp_res:
+            print(f"{s['bloon_count']:<8} {s['bloon_name']:<16} {'Yes' if s['is_camo'] else 'No':<8} {'Yes' if s['is_regrow'] else 'No':<9} {'Yes' if s['is_fortified'] else 'No':<12} {s['immune_to_damage_types']}")
+    except Exception as e:
+        print(f"Error calling stored procedure: {e}")
 
 
 def demo_constraints(session):

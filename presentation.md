@@ -70,8 +70,7 @@
 - **Views (Requirement 6c):**
   - `vw_tower_upgrades_summary`: Precomputed tower overview with upgrade count, average cost, and maximum tier-5 investment.
   - `vw_moab_class_bloons`: High-threat blimp and boss ranking with active damage immunities.
-- **Stored Procedures (Requirement 6d):**
-  - `sp_calculate_tower_cost`: Calculates base cost, sum of all 15 upgrade tiers, and total purchase investment.
+- **Stored Procedure (Requirement 6d):**
   - `sp_get_round_danger_report`: Accepts round number input (e.g. 63) and returns all bloon waves with immunities.
 
 ---
@@ -81,7 +80,7 @@
 2. **INDEX Demo:** Run `SHOW INDEX FROM towers;` and `EXPLAIN SELECT * FROM round_bloon_spawns WHERE round_id = 63;` &rarr; shows B-tree index usage (`idx_spawns_round`).
 3. **UPDATE Query Demo:** Modify tower range or cost live &rarr; persisted in database.
 4. **Multi-Join Demo:** Filter high-threat rounds (RBE > 5,000) &rarr; multi-table aggregation.
-5. **View & Stored Procedure Demo:** Run `sp_calculate_tower_cost('Super Monkey')` &rarr; calculates $963,905.
+5. **View & Stored Procedure Demo:** Run `sp_get_round_danger_report(63)` &rarr; returns wave spawns and immunities.
 6. **Extra Credit 7a (GUI):** Interactive control center with live CRUD across Towers, Heroes, Bloons, and Maps.
 7. **Extra Credit 7b (LLM):** Ask natural language questions &rarr; converts to SQL and displays live results.
 

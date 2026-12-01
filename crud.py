@@ -287,7 +287,11 @@ def delete_map(db: Session, map_id: int) -> bool:
 # 5. MULTIPLE JOINS QUERY (Requirement 6b)
 # =====================================================================
 
-def query_multi_join_round_danger(db: Session, min_rbe: int = 1000) -> List[Dict[str, Any]]:
+def query_multi_join_round_danger(
+    db: Session,
+    min_rbe: int = 1000,
+    round_set: str = "DefaultRoundSet"
+) -> List[Dict[str, Any]]:
     """
     Complex Query with Multiple Joins:
     Joins 5 tables:
@@ -296,31 +300,65 @@ def query_multi_join_round_danger(db: Session, min_rbe: int = 1000) -> List[Dict
       - bloons (b)
       - bloon_immunities (bi)
       - damage_types (dt)
-    Aggregates total bloons, max speed, and immune damage types per round.
+    Aggregates RBE, total bloons, max speed, and immune damage types per round
+    for a specific round_set (or 'All' combined) without duplicate counting
+    from multi-immunity bloons.
     """
-    sql = text("""
+    filter_by_set = bool(round_set and round_set != "All")
+    set_clause = "WHERE s.round_set = :round_set" if filter_by_set else ""
+
+    sql = text(f"""
         SELECT 
             r.round_number,
-            r.total_rbe,
+            agg.total_rbe,
             r.is_freeplay,
-            COUNT(DISTINCT s.spawn_id) AS total_spawn_groups,
-            SUM(s.count) AS total_bloons_spawned,
-            MAX(b.speed) AS max_bloon_speed,
-            SUM(CASE WHEN s.is_camo = 1 THEN s.count ELSE 0 END) AS total_camo_bloons,
-            SUM(CASE WHEN s.is_fortified = 1 THEN s.count ELSE 0 END) AS total_fortified_bloons,
-            COALESCE(GROUP_CONCAT(DISTINCT dt.type_name ORDER BY dt.type_name SEPARATOR ', '), 'None') AS resisted_damage_types
+            agg.total_spawn_groups,
+            agg.total_bloons_spawned,
+            agg.max_bloon_speed,
+            agg.total_camo_bloons,
+            agg.total_fortified_bloons,
+            COALESCE(imm.resisted_damage_types, 'None') AS resisted_damage_types
         FROM game_rounds r
-        JOIN round_bloon_spawns s ON r.round_id = s.round_id
-        JOIN bloons b ON s.bloon_id = b.bloon_id
-        LEFT JOIN bloon_immunities bi ON b.bloon_id = bi.bloon_id
-        LEFT JOIN damage_types dt ON bi.damage_type_id = dt.damage_type_id
-        WHERE r.total_rbe >= :min_rbe
-        GROUP BY r.round_number, r.total_rbe, r.is_freeplay
+        JOIN (
+            SELECT 
+                s.round_id,
+                SUM(s.count * b.rbe) AS total_rbe,
+                COUNT(DISTINCT s.spawn_id) AS total_spawn_groups,
+                SUM(s.count) AS total_bloons_spawned,
+                MAX(b.speed) AS max_bloon_speed,
+                SUM(CASE WHEN s.is_camo = 1 THEN s.count ELSE 0 END) AS total_camo_bloons,
+                SUM(CASE WHEN s.is_fortified = 1 THEN s.count ELSE 0 END) AS total_fortified_bloons
+            FROM round_bloon_spawns s
+            JOIN bloons b ON s.bloon_id = b.bloon_id
+            {set_clause}
+            GROUP BY s.round_id
+        ) agg ON r.round_id = agg.round_id
+        LEFT JOIN (
+            SELECT 
+                s.round_id,
+                GROUP_CONCAT(DISTINCT dt.type_name ORDER BY dt.type_name SEPARATOR ', ') AS resisted_damage_types
+            FROM round_bloon_spawns s
+            JOIN bloons b ON s.bloon_id = b.bloon_id
+            JOIN bloon_immunities bi ON b.bloon_id = bi.bloon_id
+            JOIN damage_types dt ON bi.damage_type_id = dt.damage_type_id
+            {set_clause}
+            GROUP BY s.round_id
+        ) imm ON r.round_id = imm.round_id
+        WHERE agg.total_rbe >= :min_rbe
         ORDER BY r.round_number ASC;
     """)
 
-    result = db.execute(sql, {"min_rbe": min_rbe}).mappings().all()
-    return [dict(row) for row in result]
+    params: Dict[str, Any] = {"min_rbe": min_rbe}
+    if filter_by_set:
+        params["round_set"] = round_set
+
+    result = db.execute(sql, params).mappings().all()
+    out = []
+    for row in result:
+        d = dict(row)
+        d["total_rbe"] = int(d["total_rbe"]) if d["total_rbe"] is not None else 0
+        out.append(d)
+    return out
 
 
 # =====================================================================
@@ -367,30 +405,16 @@ def query_moab_class_view(db: Session) -> List[Dict[str, Any]]:
 # 7. ACCESS TO A STORED PROCEDURE (Requirement 6d)
 # =====================================================================
 
-def call_sp_calculate_tower_cost(db: Session, tower_name: str) -> Dict[str, Any]:
-    """
-    Executes stored procedure sp_calculate_tower_cost to compute base cost,
-    all upgrades total, and grand total.
-    """
-    with db.connection().connection.cursor() as cursor:
-        cursor.execute("SET @base = 0, @upgrades = 0, @grand = 0;")
-        cursor.execute("CALL sp_calculate_tower_cost(%s, @base, @upgrades, @grand);", (tower_name,))
-        cursor.execute("SELECT @base AS base_cost, @upgrades AS all_upgrades_total, @grand AS grand_total;")
-        row = cursor.fetchone()
-        return {
-            "tower_name": tower_name,
-            "base_cost": row[0] if row else 0,
-            "all_upgrades_total": row[1] if row else 0,
-            "grand_total": row[2] if row else 0
-        }
-
-
-def call_sp_get_round_danger_report(db: Session, round_number: int) -> List[Dict[str, Any]]:
+def call_sp_get_round_danger_report(
+    db: Session,
+    round_number: int,
+    round_set: str = "DefaultRoundSet"
+) -> List[Dict[str, Any]]:
     """
     Executes stored procedure sp_get_round_danger_report to get full bloon spawn breakdown.
     """
     with db.connection().connection.cursor() as cursor:
-        cursor.execute("CALL sp_get_round_danger_report(%s);", (round_number,))
+        cursor.execute("CALL sp_get_round_danger_report(%s, %s);", (round_number, round_set))
         columns = [col[0] for col in cursor.description]
         rows = cursor.fetchall()
         return [dict(zip(columns, row)) for row in rows]

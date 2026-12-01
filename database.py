@@ -91,47 +91,19 @@ def init_views_and_procedures():
         """))
 
         conn.execute(text("DROP PROCEDURE IF EXISTS sp_calculate_tower_cost"))
-        conn.execute(text("""
-        CREATE PROCEDURE sp_calculate_tower_cost(
-            IN in_tower_name VARCHAR(100),
-            OUT out_base_cost INT,
-            OUT out_all_upgrades_total INT,
-            OUT out_grand_total INT
-        )
-        BEGIN
-            DECLARE v_tower_id INT;
-
-            SELECT tower_id, base_cost
-              INTO v_tower_id, out_base_cost
-              FROM towers
-             WHERE LOWER(name) = LOWER(in_tower_name)
-             LIMIT 1;
-
-            IF v_tower_id IS NOT NULL THEN
-                SELECT COALESCE(SUM(cost_medium), 0)
-                  INTO out_all_upgrades_total
-                  FROM tower_upgrades
-                 WHERE tower_id = v_tower_id;
-
-                SET out_grand_total = out_base_cost + out_all_upgrades_total;
-            ELSE
-                SET out_base_cost = 0;
-                SET out_all_upgrades_total = 0;
-                SET out_grand_total = 0;
-            END IF;
-        END
-        """))
 
         conn.execute(text("DROP PROCEDURE IF EXISTS sp_get_round_danger_report"))
         conn.execute(text("""
         CREATE PROCEDURE sp_get_round_danger_report(
-            IN in_round_number INT
+            IN in_round_number INT,
+            IN in_round_set VARCHAR(50)
         )
         BEGIN
             SELECT
                 r.round_number,
                 r.total_rbe,
                 s.spawn_id,
+                s.round_set,
                 b.name AS bloon_name,
                 s.count AS bloon_count,
                 s.is_camo,
@@ -145,7 +117,8 @@ def init_views_and_procedures():
             LEFT JOIN bloon_immunities bi ON b.bloon_id = bi.bloon_id
             LEFT JOIN damage_types dt ON bi.damage_type_id = dt.damage_type_id
             WHERE r.round_number = in_round_number
-            GROUP BY r.round_number, r.total_rbe, s.spawn_id, b.name, s.count,
+              AND (in_round_set IS NULL OR in_round_set = '' OR in_round_set = 'All' OR s.round_set = in_round_set)
+            GROUP BY r.round_number, r.total_rbe, s.spawn_id, s.round_set, b.name, s.count,
                      s.is_camo, s.is_regrow, s.is_fortified, b.is_moab_class
             ORDER BY s.spawn_id;
         END

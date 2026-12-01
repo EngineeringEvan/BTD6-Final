@@ -157,9 +157,8 @@ ORDER BY r.round_number ASC;</code></pre>
             <p><strong>2. vw_moab_class_bloons:</strong> Aggregates blimps, RBE threat scores, and total active damage immunities.</p>
           </div>
           <div class="highlight-box">
-            <h4 style="color:#10b981;">Stored Procedures (Req 6d)</h4>
-            <p><strong>1. sp_calculate_tower_cost:</strong> Computes base cost, sum of all 15 upgrade tiers, and grand total investment via OUT parameters.</p>
-            <p><strong>2. sp_get_round_danger_report:</strong> Accepts round number (e.g. 63) and returns wave composition and immunities.</p>
+            <h4 style="color:#10b981;">Stored Procedure (Req 6d)</h4>
+            <p><strong>sp_get_round_danger_report:</strong> Accepts round number (e.g. 63) and returns wave composition, camo/regrow/fortified flags, and immunities.</p>
           </div>
         </div>
       </section>
@@ -191,8 +190,8 @@ ORDER BY r.round_number ASC;</code></pre>
             </tr>
             <tr style="border-bottom: 1px solid #334155;">
               <td style="color:#10b981;">Stored Procedure</td>
-              <td>Run sp_calculate_tower_cost('Super Monkey')</td>
-              <td>Grand total: $963,905 computed</td>
+              <td>Run sp_get_round_danger_report(63)</td>
+              <td>Wave spawns &amp; immunities for Round 63</td>
             </tr>
             <tr>
               <td style="color:#ec4899;">Natural Language LLM</td>

@@ -274,6 +274,7 @@ class RoundBloonSpawn(Base):
     spawn_id = Column(Integer, primary_key=True, autoincrement=True)
     round_id = Column(Integer, ForeignKey("game_rounds.round_id", ondelete="CASCADE"), nullable=False)
     bloon_id = Column(Integer, ForeignKey("bloons.bloon_id", ondelete="CASCADE"), nullable=False)
+    round_set = Column(String(50), nullable=False, default="DefaultRoundSet")
     count = Column(Integer, nullable=False)
     spacing_seconds = Column(Numeric(6, 2), nullable=False, default=0.10)
     is_camo = Column(Boolean, nullable=False, default=False)
@@ -285,6 +286,7 @@ class RoundBloonSpawn(Base):
         CheckConstraint("spacing_seconds >= 0", name="chk_spawn_spacing"),
         Index("idx_spawns_round", "round_id"),
         Index("idx_spawns_bloon", "bloon_id"),
+        Index("idx_spawns_round_set", "round_set"),
     )
 
     round = relationship("GameRound", back_populates="spawns")

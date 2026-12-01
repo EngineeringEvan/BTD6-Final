@@ -103,8 +103,7 @@ A complex 5-table join (`game_rounds` &rarr; `round_bloon_spawns` &rarr; `bloons
 - `vw_tower_upgrades_summary`: Precomputed overview with total available upgrades, average cost, and maximum tier-5 single upgrade cost.
 - `vw_moab_class_bloons`: Ranking of MOABs and Bosses by RBE threat score and active damage immunities.
 
-### D. Stored Procedures (Req 6d)
-- `sp_calculate_tower_cost(IN tower_name, OUT base, OUT upgrades, OUT grand_total)`: Calculates purchase price plus all 15 upgrades.
+### D. Stored Procedure (Req 6d)
 - `sp_get_round_danger_report(IN round_number)`: Generates full wave spawns and damage resistance breakdown for any round (e.g. Round 63).
 
 ---
