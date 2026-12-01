@@ -158,7 +158,7 @@ ORDER BY r.round_number ASC;</code></pre>
           </div>
           <div class="highlight-box">
             <h4 style="color:#10b981;">Stored Procedure (Req 6d)</h4>
-            <p><strong>sp_get_round_danger_report:</strong> Accepts round number (e.g. 63) and returns wave composition, camo/regrow/fortified flags, and immunities.</p>
+            <p><strong>sp_get_round_danger_report:</strong> Accepts round number and round set (e.g. 63, <code>'DefaultRoundSet'</code>) and returns wave composition, camo/regrow/fortified flags, and immunities.</p>
           </div>
         </div>
       </section>
@@ -190,7 +190,7 @@ ORDER BY r.round_number ASC;</code></pre>
             </tr>
             <tr style="border-bottom: 1px solid #334155;">
               <td style="color:#10b981;">Stored Procedure</td>
-              <td>Run sp_get_round_danger_report(63)</td>
+              <td>Run sp_get_round_danger_report(63, 'DefaultRoundSet')</td>
               <td>Wave spawns &amp; immunities for Round 63</td>
             </tr>
             <tr>
