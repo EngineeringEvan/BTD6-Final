@@ -37,6 +37,21 @@ Tables:
 16. monkey_knowledge (knowledge_id PK, category_id FK, name VARCHAR UNIQUE, tier INT, monkey_money_cost INT, effect_description TEXT)
 """
 
+SQL_RULES = """
+Write one MySQL SELECT that answers the question.
+Rules:
+- Use only tables and columns from the schema. Output the SQL only, no markdown and no explanation.
+- Select names and the numbers the question is about. Skip *_id columns unless the user asked for ids.
+- Join lookup tables so the result shows names (category, damage type, tower, bloon, map) instead of foreign keys.
+- Alias columns in plain words: tower, category, cost, bloon, rbe, speed, map, difficulty.
+- One winner (most, least, highest, lowest, fastest, slowest, cheapest, longest, shortest): ORDER BY that column and LIMIT 1, and include the ranking column.
+- "Top N": LIMIT N. A filtered list: ORDER BY the most relevant column and LIMIT 25.
+- "How many" or "count": one row, COUNT(*) AS total (or SUM of a count column when they want a total of spawned bloons).
+- Tower price is towers.base_cost. Upgrade price is tower_upgrades.cost_medium. Hero price is heroes.base_cost.
+- Round questions: filter game_rounds.round_number. Unless the user names another set, also filter round_bloon_spawns.round_set = 'DefaultRoundSet'.
+- Category names are exactly Primary, Military, Magic, Support, Hero.
+"""
+
 def generate_sql_from_prompt(prompt: str) -> str:
     """
     Translates natural language to SQL using LLM API if configured,
@@ -72,7 +87,7 @@ def call_openai_llm(prompt: str, api_key: str) -> str:
     payload = {
         "model": "gpt-4o-mini",
         "messages": [
-            {"role": "system", "content": f"You are an expert MySQL SQL generator for Bloons TD 6. Generate ONLY valid executable MySQL SELECT query based on schema:\n{SCHEMA_CONTEXT}\nOutput ONLY the SQL code without markdown backticks or commentary."},
+            {"role": "system", "content": f"You are an expert MySQL generator for a Bloons TD 6 database.\n{SCHEMA_CONTEXT}\n{SQL_RULES}"},
             {"role": "user", "content": prompt}
         ],
         "temperature": 0.0
@@ -97,16 +112,41 @@ GEMINI_MODELS = (
 last_gemini_model = None
 
 
-def call_gemini_text(api_key: str, instruction: str) -> str:
+def call_openai_text(api_key: str, instruction: str, json_mode: bool = False) -> str:
+    url = "https://api.openai.com/v1/chat/completions"
+    payload = {
+        "model": "gpt-4o-mini",
+        "messages": [
+            {"role": "system", "content": "You answer from the database rows you are given. You do not invent facts."},
+            {"role": "user", "content": instruction},
+        ],
+        "temperature": 0.2,
+    }
+    if json_mode:
+        payload["response_format"] = {"type": "json_object"}
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
+    )
+    with urllib.request.urlopen(req, timeout=40) as resp:
+        res = json.loads(resp.read().decode())
+        return res["choices"][0]["message"]["content"].strip()
+
+
+def call_gemini_text(api_key: str, instruction: str, json_mode: bool = False) -> str:
     """Send one prompt to the first Gemini model that responds."""
     global last_gemini_model
     import urllib.error
     last_error = "Gemini request failed"
     for model in GEMINI_MODELS:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+        generation = {"temperature": 0.2 if json_mode else 0}
+        if json_mode:
+            generation["responseMimeType"] = "application/json"
         payload = {
             "contents": [{"parts": [{"text": instruction}]}],
-            "generationConfig": {"temperature": 0},
+            "generationConfig": generation,
         }
         req = urllib.request.Request(
             url,
@@ -132,9 +172,8 @@ def call_gemini_text(api_key: str, instruction: str) -> str:
 def call_gemini_llm(prompt: str, api_key: str) -> str:
     sql = call_gemini_text(
         api_key,
-        "Generate ONLY a valid MySQL SELECT query based on schema:\n"
-        f"{SCHEMA_CONTEXT}\nUser question: {prompt}\n"
-        "Do not return explanations or markdown ticks. Add LIMIT 50 unless the question asks for a count.",
+        "Generate a MySQL SELECT for this Bloons TD 6 question.\n"
+        f"{SCHEMA_CONTEXT}\n{SQL_RULES}\nUser question: {prompt}\n"
     )
     sql = re.sub(r"^```sql", "", sql, flags=re.IGNORECASE)
     sql = re.sub(r"^```", "", sql)
@@ -222,6 +261,300 @@ def semantic_nl_to_sql(p: str) -> str:
     return "SELECT t.tower_id, t.name, c.category_name, t.base_cost, t.attack_type, t.range_val FROM towers t JOIN categories c ON t.category_id = c.category_id ORDER BY t.base_cost DESC LIMIT 15;"
 
 
+def _pretty_col(name: str) -> str:
+    return name.replace("_", " ")
+
+
+def _pretty_value(value: Any) -> str:
+    if value is None or value == "":
+        return "none"
+    if isinstance(value, bool):
+        return "yes" if value else "no"
+    if isinstance(value, str) and value in ("True", "False"):
+        return "yes" if value == "True" else "no"
+    if isinstance(value, float):
+        if value.is_integer():
+            return f"{int(value):,}"
+        return f"{value:g}"
+    if isinstance(value, int):
+        return f"{value:,}"
+    return str(value)
+
+
+def _is_id_column(name: str) -> bool:
+    low = name.lower()
+    return low == "id" or low.endswith("_id")
+
+
+def _label_column(columns: List[str]) -> str:
+    best = columns[0] if columns else ""
+    best_score = -1
+    for col in columns:
+        if _is_id_column(col):
+            continue
+        low = col.lower()
+        score = 0
+        if low in ("name", "tower", "hero", "bloon", "map", "upgrade"):
+            score += 6
+        if low.endswith("_name") or low == "name":
+            score += 4
+        elif "name" in low:
+            score += 2
+        if score > best_score:
+            best = col
+            best_score = score
+    return best
+
+
+def _fact_columns(columns: List[str], label: str) -> List[str]:
+    hints = ("cost", "rbe", "speed", "count", "tier", "level", "range", "length", "xp", "difficulty")
+
+    def sort_key(col: str):
+        low = col.lower()
+        for index, hint in enumerate(hints):
+            if hint in low:
+                return index
+        return len(hints)
+
+    usable = [col for col in columns if col != label and not _is_id_column(col)]
+    return sorted(usable, key=sort_key)
+
+
+def _pretty_cell(column: str, value: Any) -> str:
+    if column.lower().startswith("is_") and value in (0, 1, 0.0, 1.0, "0", "1", "True", "False", True, False):
+        return "yes" if value in (1, 1.0, "1", "True", True) else "no"
+    return _pretty_value(value)
+
+
+def _fact_phrase(column: str, value: Any, short: bool = False) -> str:
+    shown = _pretty_cell(column, value)
+    low = column.lower().replace("_", " ")
+    if short:
+        if "cost" in low:
+            return f"cost {shown}"
+        return f"{low} {shown}"
+    if "cost" in low:
+        return f"a cost of {shown}"
+    if low == "rbe" or low.endswith(" rbe"):
+        return f"an RBE of {shown}"
+    if "speed" in low:
+        return f"a speed of {shown}"
+    if low == "category" or low.endswith(" category"):
+        return f"it is in the {shown} category"
+    if "difficulty" in low:
+        return f"{shown} difficulty"
+    return f"{low} {shown}"
+
+
+def _row_facts(row: Dict[str, Any], columns: List[str], short: bool = False) -> List[str]:
+    facts = []
+    for col in columns:
+        value = row.get(col)
+        if value is None or value == "":
+            continue
+        if len(str(value)) > 80:
+            continue
+        facts.append(_fact_phrase(col, value, short=short))
+    return facts
+
+
+def _winner_phrase(question: str) -> str:
+    options = (
+        ("cheap", "the cheapest"),
+        ("expensive", "the most expensive"),
+        ("fastest", "the fastest"),
+        ("slowest", "the slowest"),
+        ("longest", "the longest"),
+        ("shortest", "the shortest"),
+        ("highest", "the highest"),
+        ("lowest", "the lowest"),
+        ("toughest", "the toughest"),
+    )
+    for needle, phrase in options:
+        if needle in question:
+            return phrase
+    return ""
+
+
+def _join_phrases(items: List[str]) -> str:
+    if not items:
+        return ""
+    if len(items) == 1:
+        return items[0]
+    if len(items) == 2:
+        return f"{items[0]} and {items[1]}"
+    return ", ".join(items[:-1]) + f", and {items[-1]}"
+
+
+def draft_answer(prompt: str, columns: List[str], rows: List[Dict[str, Any]]) -> Dict[str, str]:
+    """A concrete answer built only from the returned rows, before any model rewrite."""
+    if not rows or not columns:
+        return {
+            "headline": "Nothing in the database matches that.",
+            "detail": "The query finished and returned no rows.",
+        }
+
+    label = _label_column(columns)
+    facts_cols = _fact_columns(columns, label)
+    question = prompt.lower()
+    wants_total = bool(re.search(r"\b(how many|number of|total)\b", question))
+    count_col = next((col for col in columns if col.lower() in ("count", "bloon_count", "total", "cnt")), None)
+
+    if wants_total and count_col and len(rows) > 1:
+        total = 0.0
+        for row in rows:
+            try:
+                total += float(row.get(count_col) or 0)
+            except (TypeError, ValueError):
+                pass
+        shown = _pretty_value(int(total) if total.is_integer() else total)
+        names = _join_phrases([_pretty_value(row.get(label)) for row in rows[:4]])
+        return {
+            "headline": f"{shown} total, across {len(rows)} groups.",
+            "detail": f"The groups include {names}.",
+        }
+
+    if len(rows) == 1:
+        name = _pretty_value(rows[0].get(label))
+        facts = _row_facts(rows[0], facts_cols)
+        if len(columns) == 1:
+            return {"headline": f"{name}.", "detail": ""}
+        winner = _winner_phrase(question)
+        if facts and winner:
+            headline = f"{name} is {winner}, with {facts[0]}."
+        elif facts:
+            headline = f"{name}, with {facts[0]}."
+        else:
+            headline = f"{name}."
+        extra = []
+        for phrase in facts[1:4]:
+            sentence = phrase[0].upper() + phrase[1:]
+            extra.append(sentence if sentence.endswith(".") else sentence + ".")
+        return {"headline": headline, "detail": " ".join(extra)}
+
+    snippets = []
+    for row in rows[:5]:
+        name = _pretty_value(row.get(label))
+        facts = _row_facts(row, facts_cols[:1], short=True)
+        snippets.append(f"{name} ({facts[0]})" if facts else name)
+    listed = _join_phrases(snippets)
+    extra = len(rows) - len(snippets)
+    if extra > 0:
+        headline = f"{len(rows)} matches: {listed}, and {extra} more."
+    else:
+        headline = f"{len(rows)} matches: {listed}."
+    return {"headline": headline, "detail": ""}
+
+
+def _parse_answer_json(text: str) -> Dict[str, str]:
+    cleaned = text.strip()
+    cleaned = re.sub(r"^```(?:json)?", "", cleaned, flags=re.IGNORECASE).strip()
+    cleaned = re.sub(r"```$", "", cleaned).strip()
+    payload = None
+    try:
+        payload = json.loads(cleaned)
+    except json.JSONDecodeError:
+        match = re.search(r"\{.*\}", cleaned, re.DOTALL)
+        if match:
+            try:
+                payload = json.loads(match.group(0))
+            except json.JSONDecodeError:
+                payload = None
+    if isinstance(payload, dict):
+        return {
+            "headline": str(payload.get("headline") or "").strip(),
+            "detail": str(payload.get("detail") or "").strip(),
+        }
+    parts = re.split(r"(?<=[.!?])\s+", cleaned, maxsplit=1)
+    return {"headline": parts[0].strip(), "detail": parts[1].strip() if len(parts) > 1 else ""}
+
+
+def _answer_is_grounded(headline: str, columns: List[str], rows: List[Dict[str, Any]]) -> bool:
+    if not headline or len(headline) < 8 or len(headline) > 240:
+        return False
+    lowered = headline.lower()
+    if any(phrase in lowered for phrase in ("the query", "retrieved", "inspected the database", "based on the", "the rows show", "according to")):
+        return False
+    if not rows:
+        return any(word in lowered for word in ("nothing", "no ", "none", "zero"))
+
+    label = _label_column(columns)
+    for row in rows[:8]:
+        value = row.get(label)
+        if value and str(value).lower() in lowered:
+            return True
+        for cell in row.values():
+            if isinstance(cell, (int, float)) and not isinstance(cell, bool):
+                token = str(int(cell)) if float(cell).is_integer() else str(cell)
+                if len(token) < 2:
+                    continue
+                if re.search(rf"(?<!\d){re.escape(token)}(?!\d)", headline.replace(",", "")):
+                    return True
+    return False
+
+
+def _compact_rows(rows: List[Dict[str, Any]], limit: int = 30) -> List[Dict[str, Any]]:
+    compact = []
+    for row in rows[:limit]:
+        item = {}
+        for key, value in row.items():
+            if _is_id_column(key):
+                continue
+            if isinstance(value, str) and len(value) > 160:
+                value = value[:157] + "..."
+            item[key] = value
+        compact.append(item)
+    return compact
+
+
+def polish_answer(prompt: str, columns: List[str], rows: List[Dict[str, Any]], draft: Dict[str, str]) -> Dict[str, Any]:
+    """Ask the configured model to rewrite the draft into a direct answer. Keep the draft if it wanders."""
+    gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
+    openai_key = os.getenv("OPENAI_API_KEY", "").strip()
+    sql_model = last_gemini_model or ""
+    if not gemini_key and not openai_key:
+        return {**draft, "engine": "keyword-fallback", "used_llm": False}
+
+    preview = json.dumps(_compact_rows(rows), default=str)
+    omitted = max(0, len(rows) - 30)
+    instruction = (
+        "Answer the question using only the database rows. Do not add outside Bloons knowledge.\n"
+        "Return JSON only, with no markdown:\n"
+        '{"headline":"...","detail":"..."}\n'
+        "headline: one sentence a person can read from across the room. It must contain the actual answer "
+        "(the name, the number, or the short list), not a description of how you searched.\n"
+        "detail: one or two sentences of supporting names and numbers from the rows. "
+        "Do not mention SQL, queries, or rows.\n"
+        "If you cannot improve the draft, return the draft unchanged.\n"
+        f"Question: {prompt}\n"
+        f"Matching row count: {len(rows)}\n"
+        f"Rows: {preview}\n"
+        + (f"{omitted} additional rows were omitted from this sample.\n" if omitted else "")
+        + f"Draft headline: {draft['headline']}\nDraft detail: {draft['detail']}"
+    )
+    try:
+        if gemini_key:
+            raw = call_gemini_text(gemini_key, instruction, json_mode=True)
+            engine_name = last_gemini_model or sql_model or "gemini"
+        else:
+            raw = call_openai_text(openai_key, instruction, json_mode=True)
+            engine_name = "gpt-4o-mini"
+        parsed = _parse_answer_json(raw)
+    except Exception as exc:
+        print(f"Answer rewrite failed, using the row summary: {exc}")
+        return {**draft, "engine": sql_model or "keyword-fallback", "used_llm": bool(sql_model)}
+
+    headline = parsed["headline"]
+    detail = parsed["detail"]
+    if not _answer_is_grounded(headline, columns, rows):
+        headline = draft["headline"]
+    if not detail or any(phrase in detail.lower() for phrase in ("the query", "retrieved", "inspected the database")):
+        detail = draft["detail"]
+    if headline == detail:
+        detail = draft["detail"] if draft["detail"] != headline else ""
+    return {"headline": headline, "detail": detail, "engine": engine_name, "used_llm": True}
+
+
 def execute_nl_query(prompt: str) -> Dict[str, Any]:
     """
     Executes a natural language query:
@@ -245,7 +578,10 @@ def execute_nl_query(prompt: str) -> Dict[str, Any]:
             "error": "Security Restriction: Only read-only queries (SELECT) are permitted via Natural Language LLM interface.",
             "columns": [],
             "rows": [],
-            "explanation": "Query execution blocked for database safety."
+            "headline": "That question was blocked.",
+            "detail": "Only read-only SELECT questions can run here.",
+            "explanation": "Query execution blocked for database safety.",
+            "answer": "That question was blocked.",
         }
 
     try:
@@ -265,26 +601,9 @@ def execute_nl_query(prompt: str) -> Dict[str, Any]:
                         row_dict[col] = str(val) if val is not None else None
                 serialized_rows.append(row_dict)
 
-            explanation = (
-                f"Generated SQL query inspected the database for '{prompt}'. "
-                f"Successfully retrieved {len(serialized_rows)} record(s) matching your criteria."
-            )
-            engine_name = "keyword-fallback"
-            used_llm = False
-            gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
-            if gemini_key and last_gemini_model:
-                engine_name = last_gemini_model
-                used_llm = True
-                preview = json.dumps(serialized_rows[:25], default=str)
-                try:
-                    explanation = call_gemini_text(
-                        gemini_key,
-                        "Answer the question using ONLY these MySQL rows. "
-                        "Do not use outside knowledge. One to three sentences, with a specific value from the rows.\n"
-                        f"Question: {prompt}\nRows: {preview}",
-                    )
-                except Exception:
-                    pass
+            written = polish_answer(prompt, columns, serialized_rows, draft_answer(prompt, columns, serialized_rows))
+            headline = written["headline"]
+            detail = written["detail"]
 
             return {
                 "prompt": prompt,
@@ -294,10 +613,12 @@ def execute_nl_query(prompt: str) -> Dict[str, Any]:
                 "count": len(serialized_rows),
                 "columns": columns,
                 "rows": serialized_rows,
-                "explanation": explanation,
-                "answer": explanation,
-                "engine": engine_name,
-                "used_llm": used_llm,
+                "headline": headline,
+                "detail": detail,
+                "explanation": detail or headline,
+                "answer": headline,
+                "engine": written["engine"],
+                "used_llm": written["used_llm"],
             }
     except Exception as e:
         return {
@@ -307,7 +628,10 @@ def execute_nl_query(prompt: str) -> Dict[str, Any]:
             "error": str(e),
             "columns": [],
             "rows": [],
-            "explanation": f"Database execution error: {e}"
+            "headline": "The database could not answer that.",
+            "detail": str(e),
+            "explanation": f"Database execution error: {e}",
+            "answer": "The database could not answer that.",
         }
 
 

@@ -406,26 +406,37 @@
       </div>
 
       <!-- LLM Output Card -->
-      <div id="nl-result-card" class="hidden glass-panel rounded-xl overflow-hidden border border-slate-800 space-y-4 p-5 shadow">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-2">
-            <i class="fa-solid fa-terminal"></i> Generated SQL Statement
-          </div>
-          <div class="flex items-center gap-2">
+      <div id="nl-result-card" class="hidden space-y-4">
+        <div id="nl-answer-box" class="rounded-xl border-2 border-amber-400 bg-amber-400/10 p-6 shadow-lg shadow-amber-500/10">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div class="text-xs font-black uppercase tracking-[0.2em] text-amber-300 flex items-center gap-2">
+              <i class="fa-solid fa-comment-dots"></i> Answer
+            </div>
             <span id="nl-engine-badge" class="text-xs px-2 py-0.5 rounded border"></span>
+          </div>
+          <p id="nl-answer" class="text-xl sm:text-2xl font-bold text-white leading-snug"></p>
+          <p id="nl-explanation" class="text-base text-slate-200 mt-3 leading-relaxed"></p>
+        </div>
+
+        <div id="nl-rows-card" class="glass-panel rounded-xl overflow-hidden border border-slate-800">
+          <div class="px-4 py-3 flex items-center justify-between border-b border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Rows behind this answer</div>
             <span id="nl-badge-count" class="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"></span>
           </div>
+          <div class="table-container overflow-x-auto max-h-[350px]">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead id="nl-table-head" class="bg-slate-800/80 sticky top-0 text-slate-300 text-xs uppercase border-b border-slate-700"></thead>
+              <tbody id="nl-table-body" class="divide-y divide-slate-800/60 font-mono text-xs"></tbody>
+            </table>
+          </div>
         </div>
-        <pre id="nl-sql-code" class="bg-slate-950 p-3 rounded-lg border border-slate-800 text-emerald-400 font-mono text-xs overflow-x-auto"></pre>
 
-        <p id="nl-explanation" class="text-xs text-slate-300 italic"></p>
-
-        <div class="table-container overflow-x-auto max-h-[350px] rounded-lg border border-slate-800">
-          <table class="w-full text-left border-collapse text-sm">
-            <thead id="nl-table-head" class="bg-slate-800/80 sticky top-0 text-slate-300 text-xs uppercase border-b border-slate-700"></thead>
-            <tbody id="nl-table-body" class="divide-y divide-slate-800/60 font-mono text-xs"></tbody>
-          </table>
-        </div>
+        <details class="glass-panel rounded-xl border border-slate-800">
+          <summary class="cursor-pointer px-4 py-3 text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+            <i class="fa-solid fa-terminal"></i> Generated SQL
+          </summary>
+          <pre id="nl-sql-code" class="bg-slate-950 mx-4 mb-4 p-3 rounded-lg border border-slate-800 text-emerald-400 font-mono text-xs overflow-x-auto"></pre>
+        </details>
       </div>
     </section>
 
@@ -1208,38 +1219,54 @@
 
         const card = document.getElementById('nl-result-card');
         card.classList.remove('hidden');
+        const answerBox = document.getElementById('nl-answer-box');
+        answerBox.className = data.success === false
+          ? 'rounded-xl border-2 border-rose-400 bg-rose-500/10 p-6 shadow-lg'
+          : 'rounded-xl border-2 border-amber-400 bg-amber-400/10 p-6 shadow-lg shadow-amber-500/10';
+        document.getElementById('nl-answer').innerText = data.headline || data.answer || data.explanation || '';
+        const detailEl = document.getElementById('nl-explanation');
+        const detail = (data.detail && data.detail !== (data.headline || data.answer)) ? data.detail : '';
+        detailEl.innerText = detail;
+        detailEl.classList.toggle('hidden', !detail);
         document.getElementById('nl-sql-code').innerText = data.sql || '-- No SQL generated';
-        document.getElementById('nl-explanation').innerText = data.answer || data.explanation || '';
-        document.getElementById('nl-badge-count').innerText = `${data.count || 0} Records Returned`;
+        document.getElementById('nl-badge-count').innerText = `${data.count || 0} records`;
         const badge = document.getElementById('nl-engine-badge');
         if (data.used_llm) {
           badge.className = 'text-xs px-2 py-0.5 rounded border border-emerald-500/40 bg-emerald-500/15 text-emerald-300';
-          badge.innerText = (data.engine || 'gemini') + ' · from database rows';
+          badge.innerText = (data.engine || 'model') + ' · from the rows below';
         } else {
-          badge.className = 'text-xs px-2 py-0.5 rounded border border-rose-500/40 bg-rose-500/15 text-rose-300';
-          badge.innerText = 'Keyword matcher, not a language model';
+          badge.className = 'text-xs px-2 py-0.5 rounded border border-slate-500/40 bg-slate-800 text-slate-300';
+          badge.innerText = 'Summarized from the rows below';
         }
 
         const thead = document.getElementById('nl-table-head');
         const tbody = document.getElementById('nl-table-body');
+        const rowsCard = document.getElementById('nl-rows-card');
         thead.innerHTML = '';
         tbody.innerHTML = '';
 
         if (data.columns && data.columns.length > 0) {
+          rowsCard.classList.remove('hidden');
           let headHtml = '<tr>';
           data.columns.forEach(c => { headHtml += `<th class="p-2.5">${c}</th>`; });
           headHtml += '</tr>';
           thead.innerHTML = headHtml;
 
-          data.rows.forEach(r => {
+          if (!data.rows || data.rows.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="${data.columns.length}" class="p-4 text-center text-slate-400">No matching rows.</td></tr>`;
+          }
+          (data.rows || []).forEach(r => {
             let rowHtml = '<tr class="hover:bg-slate-800/40">';
             data.columns.forEach(c => {
-              rowHtml += `<td class="p-2.5 text-slate-200">${r[c] !== null ? r[c] : '<span class="text-slate-600">NULL</span>'}</td>`;
+              rowHtml += `<td class="p-2.5 text-slate-200">${r[c] !== null && r[c] !== undefined ? r[c] : '<span class="text-slate-600">NULL</span>'}</td>`;
             });
             rowHtml += '</tr>';
             tbody.innerHTML += rowHtml;
           });
+        } else {
+          rowsCard.classList.add('hidden');
         }
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       } catch (e) {
         alert('AI Query error: ' + e);
       } finally {
